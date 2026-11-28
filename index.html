@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
-    <title>DEEPA STORE</title>
+    <title>Deepa Store - Selected Work</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,6 +94,14 @@
         }
         .platform-item:hover::before { transform: translateX(100%); }
 
+        @keyframes floatDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+        .animate-float-down {
+            animation: floatDown 2s ease-in-out infinite;
+        }
+
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 4px; }
@@ -147,11 +155,11 @@
             </h1>
         </main>
 
-        <!-- 2. ABOUT VIEW (ROYAL LOYALTY CARD) -->
-        <section id="about-view" class="view-section hidden w-full mx-auto font-mono py-1 flex flex-col items-center">
+        <!-- 2. ABOUT VIEW (ROYAL LOYALTY CARD & TESTIMONI) -->
+        <section id="about-view" class="view-section hidden w-full mx-auto font-mono py-2 flex flex-col items-center max-h-[82vh] overflow-y-auto px-1">
             
             <!-- A. GERBANG LOGIN MEMBER -->
-            <div id="member-auth-card" class="royal-card-frame w-full max-w-[320px] mx-auto rounded-2xl p-5 relative overflow-hidden text-center text-slate-100">
+            <div id="member-auth-card" class="royal-card-frame w-full max-w-[320px] mx-auto rounded-2xl p-5 relative overflow-hidden text-center text-slate-100 shrink-0">
                 <div class="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
 
                 <div class="w-10 h-10 rounded-xl royal-gold-shimmer text-slate-950 flex items-center justify-center mx-auto mb-3 border border-amber-200/50">
@@ -199,7 +207,7 @@
             </div>
 
             <!-- B. ROYAL STAMP CARD PRIBADI MEMBER -->
-            <div id="member-stamp-dashboard" class="hidden royal-card-frame w-full max-w-[360px] mx-auto rounded-2xl p-4 relative overflow-hidden text-slate-100">
+            <div id="member-stamp-dashboard" class="hidden royal-card-frame w-full max-w-[360px] mx-auto rounded-2xl p-4 relative overflow-hidden text-slate-100 shrink-0">
                 <div class="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
 
                 <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-700/70">
@@ -280,6 +288,34 @@
                     </form>
                 </div>
             </div>
+
+            <!-- C. TANDA PANAH TRANSPARAN KE BAWAH (TEKS: TESTIMONI) -->
+            <div class="mt-4 flex flex-col items-center shrink-0">
+                <button type="button" onclick="toggleTestimonialsSection()" id="testi-arrow-btn" title="TESTIMONI" class="group flex flex-col items-center gap-1 focus:outline-none">
+                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-800/75 dark:text-slate-200/75 group-hover:text-slate-950 dark:group-hover:text-white transition-colors">
+                        TESTIMONI
+                    </span>
+                    <div class="w-9 h-9 rounded-full bg-white/25 dark:bg-white/10 hover:bg-white/45 dark:hover:bg-white/20 backdrop-blur-md border border-white/40 dark:border-white/15 flex items-center justify-center text-slate-800 dark:text-white transition-all duration-300 animate-float-down">
+                        <svg id="testi-arrow-icon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+
+            <!-- D. GALERI TESTIMONI GOOGLE DRIVE (CUSTOM GRID TANPA LOGIN GOOGLE) -->
+            <div id="testimoni-section" class="hidden w-full max-w-3xl mx-auto mt-4 transition-all duration-500">
+                <div class="futuristic-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-3.5 pb-2.5 border-b border-slate-300/50 dark:border-slate-700/60">
+                        <h3 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic">TESTIMONI</h3>
+                        <span id="testi-count-badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-[9px] font-bold">
+                            0 Foto
+                        </span>
+                    </div>
+
+                    <div id="testimoni-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3"></div>
+                </div>
+            </div>
         </section>
 
         <!-- 3. JAJAN CATALOG VIEW -->
@@ -352,6 +388,16 @@
     <!-- Footer Tanggal Mobile -->
     <footer class="lg:hidden w-full py-3 text-center z-40 font-mono text-[9px] uppercase tracking-widest current-date-display opacity-70 pointer-events-none shrink-0"></footer>
 
+    <!-- LIGHTBOX PREVIEW MODAL UNTUK FOTO TESTIMONI -->
+    <div id="testi-preview-modal" onclick="closeTestiPreview()" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 hidden">
+        <div onclick="event.stopPropagation()" class="relative max-w-lg w-full flex flex-col items-center">
+            <button type="button" onclick="closeTestiPreview()" class="self-end mb-2 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <img id="testi-preview-img" src="" alt="TESTIMONI" class="max-h-[75vh] w-auto rounded-2xl border border-white/20 shadow-2xl object-contain bg-slate-900">
+        </div>
+    </div>
+
     <!-- PRODUCT VARIANT MODAL POP-UP -->
     <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 hidden">
         <div id="modal-box" class="bg-sky-50 dark:bg-slate-900 w-full max-w-md rounded-xl p-5 sm:p-6 shadow-2xl border border-sky-200 dark:border-slate-800 relative font-mono modal-enter max-h-[90vh] overflow-y-auto overflow-x-hidden">
@@ -407,10 +453,78 @@
     <script>
         const PROXY_API_URL = "/api/products";
         const ROYAL_API_URL = "/api/products";
-        const apiHeaders = {
-            "Content-Type": "application/json",
-            "Prefer": "return=representation"
-        };
+
+        // ==========================================
+        // TESTIMONI DARI 1 FOLDER GOOGLE DRIVE (OPSI 2)
+        // ==========================================
+        let testimonialsLoaded = false;
+
+        async function loadTestimonialsFromDrive() {
+            const grid = document.getElementById("testimoni-grid");
+            const badge = document.getElementById("testi-count-badge");
+            if (!grid) return;
+
+            grid.innerHTML = `<div class="col-span-full text-center py-6 text-[10px] text-slate-600 dark:text-slate-400">Sebentar ya...</div>`;
+
+            try {
+                const res = await fetch(`${PROXY_API_URL}?action=testimonials&_t=${Date.now()}`, {
+                    cache: "no-store"
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error || "Gagal memuat testimoni");
+                }
+
+                const photos = Array.isArray(data.photos) ? data.photos : [];
+                if (badge) badge.textContent = `${photos.length} Foto`;
+
+                if (photos.length === 0) {
+                    grid.innerHTML = `<div class="col-span-full text-center py-6 text-[10px] text-slate-600 dark:text-slate-400">Belum ada foto di folder testimoni.</div>`;
+                    return;
+                }
+
+                grid.innerHTML = photos.map((photo) => `
+                    <div onclick="openTestiPreview('${photo.url}')" class="group relative aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/20 dark:bg-slate-950/60 border border-white/40 dark:border-slate-700/70 cursor-pointer">
+                        <img src="${photo.url}" alt="TESTIMONI" loading="lazy" referrerpolicy="no-referrer"
+                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                `).join("");
+
+                testimonialsLoaded = true;
+            } catch (err) {
+                grid.innerHTML = `<div class="col-span-full text-center py-6 px-3 text-[10px] text-rose-500 font-bold">${err.message}</div>`;
+            }
+        }
+
+        function toggleTestimonialsSection() {
+            const section = document.getElementById("testimoni-section");
+            const icon = document.getElementById("testi-arrow-icon");
+            const isHidden = section.classList.contains("hidden");
+
+            if (isHidden) {
+                if (!testimonialsLoaded) loadTestimonialsFromDrive();
+                section.classList.remove("hidden");
+                icon.style.transform = "rotate(180deg)";
+                setTimeout(() => {
+                    section.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 80);
+            } else {
+                section.classList.add("hidden");
+                icon.style.transform = "rotate(0deg)";
+            }
+        }
+
+        function openTestiPreview(imgSrc) {
+            const modal = document.getElementById("testi-preview-modal");
+            document.getElementById("testi-preview-img").src = imgSrc;
+            modal.classList.remove("hidden");
+        }
+
+        function closeTestiPreview() {
+            document.getElementById("testi-preview-modal").classList.add("hidden");
+            document.getElementById("testi-preview-img").src = "";
+        }
 
         // ==========================================
         // WAKTU & TEMA OTOMATIS
