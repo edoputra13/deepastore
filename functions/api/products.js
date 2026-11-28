@@ -1,416 +1,200 @@
 import { neon } from '@neondatabase/serverless';
 
 export async function onRequest(context) {
-    const { request, env } = context;
-    const url = new URL(request.url);
-    const action = url.searchParams.get('action');
+  const { request, env } = context;
+  const url = new URL(request.url);
+  const action = url.searchParams.get('action');
 
-    const baseHeaders = {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, POST, PATCH, PUT, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Prefer, Authorization',
-        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
-        'Pragma': 'no-cache',
-        'Expires': '0'
-    };
+  const corsHeaders = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Prefer',
+    'Content-Type': 'application/json',
+  };
 
-    const jsonResponse = (data, status = 200) => {
-        return new Response(JSON.stringify(data), { status, headers: baseHeaders });
-    };
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
 
-    if (request.method === 'OPTIONS') {
-        return new Response(null, { status: 204, headers: baseHeaders });
-    }
-
-    if (!env.DATABASE_URL) {
-        return jsonResponse({
-            error: 'Environment variable DATABASE_URL belum diatur di Cloudflare Pages (Settings > Environment Variables).'
-        }, 500);
-    }
-
-    const sql = neon(env.DATABASE_URL);
-
+  // =========================================================
+  // ENDPOINT TESTIMONI DARI 1 FOLDER GOOGLE DRIVE (OPSI 2)
+  // =========================================================
+  if (action === 'testimonials' && request.method === 'GET') {
     try {
-        // Pastikan tabel otomatis tersedia di Neon PostgreSQL
-        await sql`
-            CREATE TABLE IF NOT EXISTS products (
-                id SERIAL PRIMARY KEY,
-                name VARCHAR(255) NOT NULL,
-                category VARCHAR(100) DEFAULT 'Digital',
-                price NUMERIC DEFAULT 0,
-                price_3d NUMERIC DEFAULT 0,
-                price_7d NUMERIC DEFAULT 0,
-                price_1m NUMERIC DEFAULT 0,
-                stock INTEGER DEFAULT 0,
-                description TEXT DEFAULT '',
-                image TEXT DEFAULT '',
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-        `;
+      const apiKey = env.GOOGLE_DRIVE_API_KEY;
+      const rawFolder = env.TESTIMONIAL_FOLDER_ID || '';
+      const folderMatch = rawFolder.match(/\/folders\/([a-zA-Z0-9_-]+)/) || rawFolder.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const folderId = folderMatch ? folderMatch[1] : rawFolder.trim();
 
-        await sql`
-            CREATE TABLE IF NOT EXISTS royal_members (
-                id SERIAL PRIMARY KEY,
-                username VARCHAR(100) UNIQUE NOT NULL,
-                password VARCHAR(255) NOT NULL,
-                stamps INTEGER DEFAULT 0,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-        `;
+      if (!apiKey || !folderId) {
+        return new Response(
+          JSON.stringify({ error: 'GOOGLE_DRIVE_API_KEY atau TESTIMONIAL_FOLDER_ID belum diatur di Cloudflare.' }),
+          { status: 500, headers: corsHeaders }
+        );
+      }
 
-        await sql`
-            CREATE TABLE IF NOT EXISTS royal_stamp_codes (
-                id SERIAL PRIMARY KEY,
-                code VARCHAR(50) UNIQUE NOT NULL,
-                is_used BOOLEAN DEFAULT FALSE,
-                used_by VARCHAR(100),
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-        `;
+      const query = encodeURIComponent(`'${folderId}' in parents and mimeType contains 'image/' and trashed = false`);
+      const driveApiUrl = `https://www.googleapis.com/drive/v3/files?q=${query}&fields=files(id,name,createdTime)&orderBy=createdTime%20desc&pageSize=100&key=${apiKey}`;
 
-        let body = {};
-        if (['POST', 'PATCH', 'PUT', 'DELETE'].includes(request.method)) {
-            try {
-                body = await request.json();
-            } catch (e) {
-                body = {};
-            }
-        }
+      const driveRes = await fetch(driveApiUrl);
+      const driveData = await driveRes.json();
 
-        // ============================================================
-        // 1. ROYAL LOYALTY CARD ENDPOINTS (MEMBER & ADMIN)
-        // ============================================================
-        if (action) {
-            // A. Validasi & Profil Member (Auto-Logout saat dihapus admin)
-            if (action === 'get_member_profile' && request.method === 'GET') {
-                const username = String(url.searchParams.get('username') || '').trim().toLowerCase();
-                if (!username) {
-                    return jsonResponse({ error: 'Username wajib diisi' }, 400);
-                }
+      if (!driveRes.ok) {
+        return new Response(
+          JSON.stringify({ error: driveData.error?.message || 'Gagal membaca folder Google Drive' }),
+          { status: driveRes.status, headers: corsHeaders }
+        );
+      }
 
-                const rows = await sql`
-                    SELECT id, username, stamps 
-                    FROM royal_members 
-                    WHERE LOWER(username) = ${username} 
-                    LIMIT 1
-                `;
+      const photos = (driveData.files || []).map((file) => ({
+        id: file.id,
+        url: `https://lh3.googleusercontent.com/d/${file.id}`,
+      }));
 
-                if (!rows || rows.length === 0) {
-                    return jsonResponse({
-                        error: 'Akun member tidak ditemukan atau telah dihapus oleh admin.',
-                        deleted: true
-                    }, 404);
-                }
-
-                return jsonResponse(rows[0], 200);
-            }
-
-            // B. Login Member
-            if (action === 'login_member' && request.method === 'POST') {
-                const cleanUser = String(body.username || '').trim().toLowerCase();
-                const cleanPass = String(body.password || '');
-
-                if (!cleanUser || !cleanPass) {
-                    return jsonResponse({ error: 'Username dan password wajib diisi!' }, 400);
-                }
-
-                const rows = await sql`
-                    SELECT id, username, password, stamps 
-                    FROM royal_members 
-                    WHERE LOWER(username) = ${cleanUser} 
-                    LIMIT 1
-                `;
-
-                if (!rows || rows.length === 0 || rows[0].password !== cleanPass) {
-                    return jsonResponse({ error: 'Username atau password salah!' }, 401);
-                }
-
-                return jsonResponse({
-                    id: rows[0].id,
-                    username: rows[0].username,
-                    stamps: rows[0].stamps || 0
-                }, 200);
-            }
-
-            // C. Ubah Password Member
-            if (action === 'change_password' && request.method === 'PATCH') {
-                const cleanUser = String(body.username || '').trim().toLowerCase();
-                const { oldPassword, newPassword } = body;
-
-                if (!cleanUser || !oldPassword || !newPassword) {
-                    return jsonResponse({ error: 'Data tidak lengkap!' }, 400);
-                }
-
-                const rows = await sql`
-                    SELECT id, password 
-                    FROM royal_members 
-                    WHERE LOWER(username) = ${cleanUser} 
-                    LIMIT 1
-                `;
-
-                if (!rows || rows.length === 0) {
-                    return jsonResponse({ error: 'Akun member tidak ditemukan atau telah dihapus.' }, 404);
-                }
-
-                if (rows[0].password !== String(oldPassword)) {
-                    return jsonResponse({ error: 'Password lama salah!' }, 401);
-                }
-
-                await sql`
-                    UPDATE royal_members 
-                    SET password = ${String(newPassword)} 
-                    WHERE id = ${rows[0].id}
-                `;
-
-                return jsonResponse({ success: true, message: 'Password berhasil diperbarui' }, 200);
-            }
-
-            // D. Klaim Kode Stamp (Expired otomatis dalam 1 Hari / 24 Jam)
-            if (action === 'claim_stamp' && request.method === 'POST') {
-                const cleanUser = String(body.username || '').trim().toLowerCase();
-                const cleanCode = String(body.code || '').trim().toUpperCase();
-
-                if (!cleanUser || !cleanCode) {
-                    return jsonResponse({ error: 'Username dan kode wajib diisi!' }, 400);
-                }
-
-                const memberRows = await sql`
-                    SELECT id, username, stamps 
-                    FROM royal_members 
-                    WHERE LOWER(username) = ${cleanUser} 
-                    LIMIT 1
-                `;
-
-                if (!memberRows || memberRows.length === 0) {
-                    return jsonResponse({ error: 'Akun member tidak ditemukan atau telah dihapus oleh admin.' }, 404);
-                }
-
-                const codeRows = await sql`
-                    SELECT id, is_used, created_at,
-                           (created_at < NOW() - INTERVAL '1 day') AS is_expired
-                    FROM royal_stamp_codes 
-                    WHERE UPPER(code) = ${cleanCode} 
-                    LIMIT 1
-                `;
-
-                if (!codeRows || codeRows.length === 0) {
-                    return jsonResponse({ error: 'Kode redeem tidak valid!' }, 400);
-                }
-
-                if (codeRows[0].is_used) {
-                    return jsonResponse({ error: 'Kode redeem sudah pernah digunakan!' }, 400);
-                }
-
-                if (codeRows[0].is_expired) {
-                    return jsonResponse({ error: 'Kode redeem sudah kedaluwarsa (batas waktu 1 hari telah habis)!' }, 400);
-                }
-
-                const currentStamps = Number(memberRows[0].stamps) || 0;
-                const updatedStamps = Math.min(currentStamps + 1, 10);
-
-                await sql`
-                    UPDATE royal_stamp_codes 
-                    SET is_used = TRUE, used_by = ${memberRows[0].username} 
-                    WHERE id = ${codeRows[0].id}
-                `;
-
-                const updatedMember = await sql`
-                    UPDATE royal_members 
-                    SET stamps = ${updatedStamps} 
-                    WHERE id = ${memberRows[0].id} 
-                    RETURNING id, username, stamps
-                `;
-
-                return jsonResponse({
-                    success: true,
-                    stamps: updatedMember[0].stamps
-                }, 200);
-            }
-
-            // E. Klaim Hadiah 10 Stamp & Reset ke 0
-            if (action === 'redeem_reward' && request.method === 'POST') {
-                const cleanUser = String(body.username || '').trim().toLowerCase();
-
-                const memberRows = await sql`
-                    SELECT id, stamps 
-                    FROM royal_members 
-                    WHERE LOWER(username) = ${cleanUser} 
-                    LIMIT 1
-                `;
-
-                if (!memberRows || memberRows.length === 0) {
-                    return jsonResponse({ error: 'Akun member tidak ditemukan.' }, 404);
-                }
-
-                await sql`
-                    UPDATE royal_members 
-                    SET stamps = 0 
-                    WHERE id = ${memberRows[0].id}
-                `;
-
-                return jsonResponse({ success: true, stamps: 0 }, 200);
-            }
-
-            // F. Endpoint Admin: List / Create / Update / Delete Member & Kode
-            if (action === 'list_members' && request.method === 'GET') {
-                const members = await sql`
-                    SELECT id, username, password, stamps, created_at 
-                    FROM royal_members 
-                    ORDER BY id DESC
-                `;
-                return jsonResponse(members, 200);
-            }
-
-            if (action === 'create_member' && request.method === 'POST') {
-                const cleanUser = String(body.username || '').trim().toLowerCase().replace(/^@/, '');
-                const password = String(body.password || '');
-                if (!cleanUser || !password) {
-                    return jsonResponse({ error: 'Username dan password wajib diisi' }, 400);
-                }
-
-                const inserted = await sql`
-                    INSERT INTO royal_members (username, password, stamps)
-                    VALUES (${cleanUser}, ${password}, ${Number(body.stamps) || 0})
-                    RETURNING id, username, password, stamps
-                `;
-                return jsonResponse(inserted[0], 201);
-            }
-
-            if (action === 'update_member' && request.method === 'PATCH') {
-                if (!body.id) return jsonResponse({ error: 'ID member wajib diisi' }, 400);
-
-                const updated = await sql`
-                    UPDATE royal_members
-                    SET 
-                        username = COALESCE(${body.username ? String(body.username).trim().toLowerCase().replace(/^@/, '') : null}, username),
-                        password = COALESCE(${body.password ? String(body.password) : null}, password),
-                        stamps = COALESCE(${body.stamps !== undefined ? Number(body.stamps) : null}, stamps)
-                    WHERE id = ${Number(body.id)}
-                    RETURNING id, username, password, stamps
-                `;
-                if (!updated || updated.length === 0) {
-                    return jsonResponse({ error: 'Member tidak ditemukan' }, 404);
-                }
-                return jsonResponse(updated[0], 200);
-            }
-
-            if (action === 'delete_member' && request.method === 'DELETE') {
-                const targetId = url.searchParams.get('id') || body.id;
-                const targetUser = url.searchParams.get('username') || body.username;
-
-                if (targetId) {
-                    await sql`DELETE FROM royal_members WHERE id = ${Number(targetId)}`;
-                } else if (targetUser) {
-                    await sql`DELETE FROM royal_members WHERE LOWER(username) = ${String(targetUser).trim().toLowerCase()}`;
-                } else {
-                    return jsonResponse({ error: 'Parameter id atau username wajib disertakan' }, 400);
-                }
-
-                return jsonResponse({ success: true, deleted: true }, 200);
-            }
-
-            if (action === 'list_codes' && request.method === 'GET') {
-                const codes = await sql`
-                    SELECT id, code, is_used, used_by, created_at,
-                           (created_at + INTERVAL '1 day') AS expires_at,
-                           (NOT is_used AND created_at < NOW() - INTERVAL '1 day') AS is_expired
-                    FROM royal_stamp_codes 
-                    ORDER BY id DESC
-                `;
-                return jsonResponse(codes, 200);
-            }
-
-            if (action === 'create_code' && request.method === 'POST') {
-                const cleanCode = String(body.code || '').trim().toUpperCase();
-                if (!cleanCode) return jsonResponse({ error: 'Kode tidak boleh kosong' }, 400);
-
-                const inserted = await sql`
-                    INSERT INTO royal_stamp_codes (code, is_used, created_at)
-                    VALUES (${cleanCode}, FALSE, CURRENT_TIMESTAMP)
-                    RETURNING id, code, is_used, used_by, created_at,
-                              (created_at + INTERVAL '1 day') AS expires_at,
-                              FALSE AS is_expired
-                `;
-                return jsonResponse(inserted[0], 201);
-            }
-
-            if (action === 'delete_code' && request.method === 'DELETE') {
-                const targetId = url.searchParams.get('id') || body.id;
-                if (!targetId) return jsonResponse({ error: 'ID kode wajib disertakan' }, 400);
-
-                await sql`DELETE FROM royal_stamp_codes WHERE id = ${Number(targetId)}`;
-                return jsonResponse({ success: true }, 200);
-            }
-
-            return jsonResponse({ error: `Action '${action}' tidak dikenali` }, 400);
-        }
-
-        // ============================================================
-        // 2. KATALOG PRODUK ENDPOINTS (CRUD DEFAULT)
-        // ============================================================
-        if (request.method === 'GET') {
-            const products = await sql`
-                SELECT * FROM products ORDER BY id ASC
-            `;
-            return jsonResponse(products || [], 200);
-        }
-
-        if (request.method === 'POST') {
-            const { name, category, price, price_3d, price_7d, price_1m, stock, description, image } = body;
-            const inserted = await sql`
-                INSERT INTO products (name, category, price, price_3d, price_7d, price_1m, stock, description, image)
-                VALUES (
-                    ${name},
-                    ${category || 'Digital'},
-                    ${Number(price) || 0},
-                    ${Number(price_3d) || 0},
-                    ${Number(price_7d) || 0},
-                    ${Number(price_1m) || 0},
-                    ${Number(stock) || 0},
-                    ${description || ''},
-                    ${image || ''}
-                )
-                RETURNING *
-            `;
-            return jsonResponse(inserted, 201);
-        }
-
-        if (request.method === 'PATCH' || request.method === 'PUT') {
-            const queryId = url.searchParams.get('id');
-            const rawId = queryId ? String(queryId).replace('eq.', '') : body.id;
-            if (!rawId) return jsonResponse({ error: 'ID produk wajib disertakan' }, 400);
-
-            const { name, category, price, price_3d, price_7d, price_1m, stock, description, image } = body;
-            const updated = await sql`
-                UPDATE products
-                SET
-                    name = COALESCE(${name ?? null}, name),
-                    category = COALESCE(${category ?? null}, category),
-                    price = COALESCE(${price !== undefined ? Number(price) : null}, price),
-                    price_3d = COALESCE(${price_3d !== undefined ? Number(price_3d) : null}, price_3d),
-                    price_7d = COALESCE(${price_7d !== undefined ? Number(price_7d) : null}, price_7d),
-                    price_1m = COALESCE(${price_1m !== undefined ? Number(price_1m) : null}, price_1m),
-                    stock = COALESCE(${stock !== undefined ? Number(stock) : null}, stock),
-                    description = COALESCE(${description ?? null}, description),
-                    image = COALESCE(${image ?? null}, image)
-                WHERE id = ${Number(rawId)}
-                RETURNING *
-            `;
-            return jsonResponse(updated, 200);
-        }
-
-        if (request.method === 'DELETE') {
-            const queryId = url.searchParams.get('id');
-            const rawId = queryId ? String(queryId).replace('eq.', '') : body.id;
-            if (!rawId) return jsonResponse({ error: 'ID produk wajib disertakan' }, 400);
-
-            await sql`DELETE FROM products WHERE id = ${Number(rawId)}`;
-            return jsonResponse({ success: true }, 200);
-        }
-
-        return jsonResponse({ error: 'Method tidak diizinkan' }, 405);
-    } catch (error) {
-        return jsonResponse({ error: error.message || 'Terjadi kesalahan pada server Cloudflare' }, 500);
+      return new Response(JSON.stringify({ photos }), { status: 200, headers: corsHeaders });
+    } catch (err) {
+      return new Response(JSON.stringify({ error: err.message }), { status: 500, headers: corsHeaders });
     }
+  }
+
+  // =========================================================
+  // DATABASE NEON (PRODUK, MEMBER & KODE STAMP)
+  // =========================================================
+  const sql = neon(env.DATABASE_URL);
+
+  try {
+    // --- MEMBER & STAMP ENDPOINTS ---
+    if (action === 'get_member_profile') {
+      const username = (url.searchParams.get('username') || '').trim();
+      const rows = await sql`SELECT id, username, stamps FROM members WHERE LOWER(username) = LOWER(${username}) LIMIT 1`;
+      if (!rows.length) return new Response(JSON.stringify({ deleted: true, error: 'Member tidak ditemukan' }), { status: 404, headers: corsHeaders });
+      return new Response(JSON.stringify(rows[0]), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'login_member' && request.method === 'POST') {
+      const { username, password } = await request.json();
+      const rows = await sql`SELECT id, username, stamps FROM members WHERE LOWER(username) = LOWER(${username.trim()}) AND password = ${password} LIMIT 1`;
+      if (!rows.length) return new Response(JSON.stringify({ error: 'Username atau password salah!' }), { status: 401, headers: corsHeaders });
+      return new Response(JSON.stringify(rows[0]), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'change_password' && request.method === 'PATCH') {
+      const { username, oldPassword, newPassword } = await request.json();
+      const rows = await sql`SELECT id FROM members WHERE LOWER(username) = LOWER(${username}) AND password = ${oldPassword} LIMIT 1`;
+      if (!rows.length) return new Response(JSON.stringify({ error: 'Password lama salah!' }), { status: 400, headers: corsHeaders });
+      await sql`UPDATE members SET password = ${newPassword} WHERE id = ${rows[0].id}`;
+      return new Response(JSON.stringify({ success: true }), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'claim_stamp' && request.method === 'POST') {
+      const { username, code } = await request.json();
+      const members = await sql`SELECT id, stamps FROM members WHERE LOWER(username) = LOWER(${username}) LIMIT 1`;
+      if (!members.length) return new Response(JSON.stringify({ error: 'Member tidak ditemukan' }), { status: 404, headers: corsHeaders });
+
+      const codes = await sql`SELECT * FROM stamp_codes WHERE UPPER(code) = UPPER(${code}) LIMIT 1`;
+      if (!codes.length) return new Response(JSON.stringify({ error: 'Kode tidak valid!' }), { status: 404, headers: corsHeaders });
+
+      const stampCode = codes[0];
+      if (stampCode.is_used) return new Response(JSON.stringify({ error: 'Kode sudah pernah digunakan!' }), { status: 400, headers: corsHeaders });
+
+      const createdAt = new Date(stampCode.created_at).getTime();
+      if (Date.now() - createdAt > 24 * 60 * 60 * 1000) {
+        return new Response(JSON.stringify({ error: 'Kode sudah kedaluwarsa (lebih dari 1 hari)!' }), { status: 400, headers: corsHeaders });
+      }
+
+      const newStamps = Math.min((members[0].stamps || 0) + 1, 10);
+      await sql`UPDATE members SET stamps = ${newStamps} WHERE id = ${members[0].id}`;
+      await sql`UPDATE stamp_codes SET is_used = true, used_by = ${username} WHERE id = ${stampCode.id}`;
+
+      return new Response(JSON.stringify({ stamps: newStamps }), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'redeem_reward' && request.method === 'POST') {
+      const { username } = await request.json();
+      await sql`UPDATE members SET stamps = 0 WHERE LOWER(username) = LOWER(${username})`;
+      return new Response(JSON.stringify({ stamps: 0 }), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'list_members') {
+      const rows = await sql`SELECT id, username, password, stamps FROM members ORDER BY id DESC`;
+      return new Response(JSON.stringify(rows), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'create_member' && request.method === 'POST') {
+      const { username, password, stamps } = await request.json();
+      await sql`INSERT INTO members (username, password, stamps) VALUES (${username.trim()}, ${password}, ${stamps || 0})`;
+      return new Response(JSON.stringify({ success: true }), { status: 201, headers: corsHeaders });
+    }
+
+    if (action === 'update_member' && request.method === 'PATCH') {
+      const { id, stamps } = await request.json();
+      await sql`UPDATE members SET stamps = ${stamps} WHERE id = ${id}`;
+      return new Response(JSON.stringify({ success: true }), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'delete_member' && request.method === 'DELETE') {
+      const id = url.searchParams.get('id');
+      await sql`DELETE FROM members WHERE id = ${id}`;
+      return new Response(JSON.stringify({ success: true }), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'list_codes') {
+      const rows = await sql`SELECT id, code, is_used, used_by, created_at FROM stamp_codes ORDER BY id DESC`;
+      const mapped = rows.map(r => ({
+        ...r,
+        is_expired: !r.is_used && (Date.now() - new Date(r.created_at).getTime() > 24 * 60 * 60 * 1000)
+      }));
+      return new Response(JSON.stringify(mapped), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'create_code' && request.method === 'POST') {
+      const { code } = await request.json();
+      await sql`INSERT INTO stamp_codes (code, is_used, created_at) VALUES (${code.trim().toUpperCase()}, false, NOW())`;
+      return new Response(JSON.stringify({ success: true }), { status: 201, headers: corsHeaders });
+    }
+
+    if (action === 'delete_code' && request.method === 'DELETE') {
+      const id = url.searchParams.get('id');
+      await sql`DELETE FROM stamp_codes WHERE id = ${id}`;
+      return new Response(JSON.stringify({ success: true }), { status: 200, headers: corsHeaders });
+    }
+
+    // --- PRODUCTS CRUD ---
+    if (request.method === 'GET') {
+      const products = await sql`SELECT * FROM products ORDER BY id ASC`;
+      return new Response(JSON.stringify(products), { status: 200, headers: corsHeaders });
+    }
+
+    if (request.method === 'POST') {
+      const b = await request.json();
+      await sql`
+        INSERT INTO products (name, category, stock, price, price_3d, price_7d, price_1m, image, description)
+        VALUES (${b.name}, ${b.category}, ${b.stock}, ${b.price}, ${b.price_3d || 0}, ${b.price_7d || 0}, ${b.price_1m || 0}, ${b.image || ''}, ${b.description || ''})
+      `;
+      return new Response(JSON.stringify({ success: true }), { status: 201, headers: corsHeaders });
+    }
+
+    if (request.method === 'PATCH') {
+      const id = url.searchParams.get('id');
+      const b = await request.json();
+      await sql`
+        UPDATE products SET
+          name = ${b.name}, category = ${b.category}, stock = ${b.stock},
+          price = ${b.price}, price_3d = ${b.price_3d || 0}, price_7d = ${b.price_7d || 0},
+          price_1m = ${b.price_1m || 0}, image = ${b.image || ''}, description = ${b.description || ''}
+        WHERE id = ${id}
+      `;
+      return new Response(JSON.stringify({ success: true }), { status: 200, headers: corsHeaders });
+    }
+
+    if (request.method === 'DELETE') {
+      const id = url.searchParams.get('id');
+      await sql`DELETE FROM products WHERE id = ${id}`;
+      return new Response(JSON.stringify({ success: true }), { status: 200, headers: corsHeaders });
+    }
+
+    return new Response(JSON.stringify({ error: 'Method tidak didukung' }), { status: 405, headers: corsHeaders });
+  } catch (err) {
+    return new Response(JSON.stringify({ error: err.message }), { status: 500, headers: corsHeaders });
+  }
 }
