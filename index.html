@@ -142,7 +142,7 @@
     </header>
 
     <!-- MAIN VIEW CONTAINER -->
-    <div class="relative z-40 flex-1 flex flex-col justify-center items-center w-full px-4 sm:px-6 py-2">
+    <div class="relative z-40 flex-1 flex flex-col justify-center items-center w-full px-2 sm:px-4 py-2">
 
         <!-- 1. HOME VIEW -->
         <main id="home-view" class="view-section flex flex-col items-center justify-center text-center">
@@ -156,7 +156,7 @@
         </main>
 
         <!-- 2. ABOUT VIEW (ROYAL LOYALTY CARD & TESTIMONI) -->
-        <section id="about-view" class="view-section hidden w-full mx-auto font-mono py-2 flex flex-col items-center max-h-[82vh] overflow-y-auto px-1">
+        <section id="about-view" class="view-section hidden w-full mx-auto font-mono py-2 flex flex-col items-center max-h-[82vh] overflow-y-auto px-0">
             
             <!-- A. GERBANG LOGIN MEMBER -->
             <div id="member-auth-card" class="royal-card-frame w-full max-w-[320px] mx-auto rounded-2xl p-5 relative overflow-hidden text-center text-slate-100 shrink-0">
@@ -289,13 +289,13 @@
                 </div>
             </div>
 
-            <!-- C. TANDA PANAH TRANSPARAN KE BAWAH (TEKS: TESTIMONI) -->
+            <!-- C. TANDA PANAH KE BAWAH TANPA LINGKARAN (TEKS: TESTIMONI) -->
             <div class="mt-4 flex flex-col items-center shrink-0">
                 <button type="button" onclick="toggleTestimonialsSection()" id="testi-arrow-btn" title="TESTIMONI" class="group flex flex-col items-center gap-1 focus:outline-none">
                     <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-800/75 dark:text-slate-200/75 group-hover:text-slate-950 dark:group-hover:text-white transition-colors">
                         TESTIMONI
                     </span>
-                    <div class="w-9 h-9 rounded-full bg-white/25 dark:bg-white/10 hover:bg-white/45 dark:hover:bg-white/20 backdrop-blur-md border border-white/40 dark:border-white/15 flex items-center justify-center text-slate-800 dark:text-white transition-all duration-300 animate-float-down">
+                    <div class="flex items-center justify-center text-slate-800 dark:text-white transition-all duration-300 animate-float-down pt-0.5">
                         <svg id="testi-arrow-icon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
@@ -303,17 +303,17 @@
                 </button>
             </div>
 
-            <!-- D. GALERI TESTIMONI GOOGLE DRIVE (CUSTOM GRID TANPA LOGIN GOOGLE) -->
-            <div id="testimoni-section" class="hidden w-full max-w-3xl mx-auto mt-4 transition-all duration-500">
-                <div class="futuristic-card rounded-2xl p-4 sm:p-5">
-                    <div class="flex items-center justify-between mb-3.5 pb-2.5 border-b border-slate-300/50 dark:border-slate-700/60">
-                        <h3 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic">TESTIMONI</h3>
-                        <span id="testi-count-badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-[9px] font-bold">
+            <!-- D. GALERI TESTIMONI GOOGLE DRIVE (JARAK GRID & FRAME TIPIS) -->
+            <div id="testimoni-section" class="hidden w-full max-w-4xl mx-auto mt-3.5 transition-all duration-500">
+                <div class="futuristic-card rounded-xl p-2 sm:p-2.5">
+                    <div class="flex items-center justify-between px-1 mb-2 pb-1.5 border-b border-slate-300/50 dark:border-slate-700/60">
+                        <h3 class="text-[11px] sm:text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic">TESTIMONI</h3>
+                        <span id="testi-count-badge" class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-[9px] font-bold">
                             0 Foto
                         </span>
                     </div>
 
-                    <div id="testimoni-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3"></div>
+                    <div id="testimoni-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5"></div>
                 </div>
             </div>
         </section>
@@ -485,7 +485,7 @@
                 }
 
                 grid.innerHTML = photos.map((photo) => `
-                    <div onclick="openTestiPreview('${photo.url}')" class="group relative aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/20 dark:bg-slate-950/60 border border-white/40 dark:border-slate-700/70 cursor-pointer">
+                    <div onclick="openTestiPreview('${photo.url}')" class="group relative aspect-[3/4] rounded-lg overflow-hidden bg-slate-900/20 dark:bg-slate-950/60 border border-white/40 dark:border-slate-700/70 cursor-pointer">
                         <img src="${photo.url}" alt="TESTIMONI" loading="lazy" referrerpolicy="no-referrer"
                              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                     </div>
