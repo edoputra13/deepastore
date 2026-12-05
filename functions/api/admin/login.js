@@ -9,7 +9,6 @@ export async function onRequestPost(context) {
       return Response.json({ error: 'PIN wajib diisi' }, { status: 400 });
     }
 
-    // Ambil PIN yang tersimpan di Cloudflare D1
     const row = await env.DB.prepare(
       "SELECT value FROM admin_config WHERE key = 'admin_pin'"
     ).first();
@@ -18,11 +17,9 @@ export async function onRequestPost(context) {
       return Response.json({ error: 'PIN salah' }, { status: 401 });
     }
 
-    // Buat token sesi acak yang berlaku selama 12 jam
     const token = crypto.randomUUID();
     const expiresAt = Date.now() + 12 * 60 * 60 * 1000;
 
-    // Hapus sesi kedaluwarsa & simpan sesi baru
     await env.DB.prepare('DELETE FROM admin_sessions WHERE expires_at < ?')
       .bind(Date.now())
       .run();
@@ -36,5 +33,21 @@ export async function onRequestPost(context) {
     return Response.json({ ok: true, token, expiresAt });
   } catch (err) {
     return Response.json({ error: 'Gagal memproses login' }, { status: 500 });
+  }
+}
+
+export async function onRequestDelete(context) {
+  const { request, env } = context;
+  try {
+    const authHeader = request.headers.get('Authorization') || '';
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (token) {
+      await env.DB.prepare('DELETE FROM admin_sessions WHERE token = ?')
+        .bind(token)
+        .run();
+    }
+    return Response.json({ ok: true });
+  } catch (err) {
+    return Response.json({ ok: true });
   }
 }
