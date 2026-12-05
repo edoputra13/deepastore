@@ -24,6 +24,7 @@
       --terminal-shadow: 0 24px 60px -15px rgba(5, 8, 25, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       --glass-bg: rgba(16, 20, 48, 0.68);
       --glass-border: rgba(120, 140, 195, 0.18);
+      --dropdown-bg: rgba(13, 17, 42, 0.96);
       --input-bg: #0d0f26;
       --input-border: rgba(255, 255, 255, 0.16);
       --text-primary: #f8fafc;
@@ -44,7 +45,7 @@
       --divider-color: rgba(255, 255, 255, 0.1);
       --neon-grad: linear-gradient(90deg, #4285f4 0%, #9b72cb 35%, #d96570 68%, #f48c55 100%);
       --store-grad: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 38%, #d946ef 68%, #f97316 100%);
-      --brand-solid: #f8fafc;
+      --brand-solid: #000000;
       --dino-outline: #090d1f;
 
       /* Katalog Card & Modal Tokens (Dark Mode) */
@@ -85,6 +86,7 @@
       --terminal-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
       --glass-bg: rgba(255, 255, 255, 0.82);
       --glass-border: rgba(15, 23, 42, 0.09);
+      --dropdown-bg: rgba(255, 255, 255, 0.98);
       --input-bg: #ffffff;
       --input-border: rgba(15, 23, 42, 0.14);
       --text-primary: #111827;
@@ -105,7 +107,7 @@
       --divider-color: rgba(15, 23, 42, 0.1);
       --neon-grad: linear-gradient(90deg, #2563eb 0%, #7c3aed 35%, #db2777 68%, #ea580c 100%);
       --store-grad: linear-gradient(90deg, #2563eb 0%, #7c3aed 38%, #c026d3 68%, #ea580c 100%);
-      --brand-solid: #0b132b;
+      --brand-solid: #000000;
       --dino-outline: #1e293b;
 
       /* Katalog Card & Modal Tokens (Light Mode) */
@@ -163,8 +165,7 @@
     }
 
     .brand-solid-text {
-      color: var(--brand-solid);
-      transition: color 0.35s ease;
+      color: #000000;
     }
 
     .brand-store-gradient {
@@ -187,6 +188,14 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .admin-dropdown-menu {
+      background: var(--dropdown-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 34px -8px rgba(5, 10, 28, 0.32);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .terminal-card {
@@ -344,10 +353,10 @@
       display: inline-block;
       width: 2px;
       height: 1.05em;
-      background-color: #3b82f6;
+      background-color: #000000;
       margin-left: 3px;
       vertical-align: -2px;
-      animation: blinkCursor 0.8s infinite;
+      animation: blinkCursor 0.85s infinite;
     }
 
     ::-webkit-scrollbar {
@@ -400,7 +409,7 @@
     </div>
   </div>
 
-  <!-- Top Navigation Bar (Otomatis Siang/Malam Sesuai Jam Tanpa Tombol Mode) -->
+  <!-- Top Navigation Bar (Tanpa Jam, Ikon 3 Baris untuk Menampilkan Menu Admin) -->
   <header class="site-header sticky top-0 z-40">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
       <nav class="flex items-center gap-1 sm:gap-2 font-mono-code text-[11px] sm:text-xs tracking-wider uppercase overflow-x-auto no-scrollbar">
@@ -418,29 +427,36 @@
         </button>
       </nav>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div id="clockBadge" class="hidden min-[400px]:inline-flex items-center gap-1.5 px-2 py-1 rounded-md glass-panel font-mono-code text-[10px] sm:text-[11px] text-theme-secondary">
-          <span id="themeIcon" aria-hidden="true">☀️</span>
-          <span id="liveClock">09:00</span>
-        </div>
-
-        <button type="button" data-view="admin" title="Panel Admin Katalog" class="nav-btn px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent font-mono-code text-[11px] sm:text-xs tracking-wider uppercase transition-colors whitespace-nowrap">
-          <span class="text-emerald-500 font-bold">[X]</span> ADMIN
+      <!-- Tombol Ikon 3 Baris (Hamburger) untuk Menampilkan Navbar Admin -->
+      <div class="relative shrink-0">
+        <button type="button" id="adminMenuToggleBtn" aria-label="Menu Admin" aria-expanded="false" class="p-2 rounded-lg border border-transparent hover:border-slate-400/25 text-theme-primary hover:bg-slate-500/10 transition-colors flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
         </button>
+
+        <div id="adminMenuDropdown" class="hidden admin-dropdown-menu absolute right-0 mt-2 w-44 rounded-lg p-1.5 z-50">
+          <button type="button" data-view="admin" id="dropdownAdminBtn" class="nav-btn w-full px-3 py-2 rounded-md border border-transparent font-mono-code text-xs tracking-wider uppercase transition-colors flex items-center gap-2 text-left">
+            <span class="text-emerald-500 font-bold">[X]</span>
+            <span>ADMIN</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- 1. HALAMAN KHUSUS HOME: DEEPA STORE -->
+  <!-- 1. HALAMAN KHUSUS HOME: DEEPA STORE (Full Hitam & Ucapan Waktu Berhenti) -->
   <section id="homePage" class="view-animate max-w-6xl mx-auto px-4 sm:px-6 min-h-[calc(100dvh-56px)] flex flex-col items-center justify-center text-center py-10">
     <div class="w-full space-y-4 sm:space-y-5">
       <p class="font-mono-code text-[11px] sm:text-xs font-medium tracking-[0.22em] sm:tracking-[0.26em] uppercase text-theme-muted min-h-[1.25rem]">
-        <span id="typingGreeting"></span><span class="typing-cursor" aria-hidden="true"></span>
+        <span id="typingGreeting"></span><span id="typingCursor" class="typing-cursor" aria-hidden="true"></span>
       </p>
 
-      <h1 class="font-brand-display text-[1.95rem] min-[380px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold uppercase leading-tight select-none flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4">
+      <h1 class="font-brand-display text-[1.95rem] min-[380px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold uppercase leading-tight select-none flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4 text-black">
         <span class="brand-solid-text">DEEPA</span>
-        <span class="brand-store-gradient">STORE</span>
+        <span class="brand-solid-text">STORE</span>
       </h1>
     </div>
   </section>
@@ -450,12 +466,11 @@
     <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4"></div>
   </section>
 
-  <!-- MODAL PILIH VARIAN PRODUK (Radius Kecil, Warna Solid, Paket Default 1P 1U, Tombol BELI, Spasi Rapat) -->
+  <!-- MODAL PILIH VARIAN PRODUK -->
   <div id="variantModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-sm">
     <div class="cat-modal-surface modal-sheet-animate w-full sm:max-w-[420px] rounded-t-xl sm:rounded-xl p-4 sm:p-5 space-y-2.5 relative max-h-[90dvh] overflow-y-auto">
       <div class="w-8 h-1 rounded bg-slate-400/35 mx-auto sm:hidden -mt-0.5 mb-0.5" aria-hidden="true"></div>
 
-      <!-- Baris Atas: Ikon, Nama Produk, Badge Kategori, Tombol Tutup X -->
       <div class="flex items-start justify-between gap-2.5">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div id="modalProductIcon" class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-[#111318] flex items-center justify-center overflow-hidden shrink-0 shadow-sm"></div>
@@ -476,7 +491,6 @@
         </button>
       </div>
 
-      <!-- Kotak Deskripsi -->
       <div class="cat-desc-box rounded-lg p-2.5 sm:p-3 space-y-1.5">
         <p id="modalProductDesc" class="font-mono-code text-xs leading-relaxed text-theme-secondary whitespace-pre-line">
           1P 1U Premium Plan
@@ -489,7 +503,6 @@
         </button>
       </div>
 
-      <!-- PILIH PAKET -->
       <div class="space-y-1.5">
         <div class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-theme-secondary">
           PILIH PAKET
@@ -497,7 +510,6 @@
         <div id="modalPackageList" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- PILIH DURASI -->
       <div class="space-y-1.5">
         <div class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-theme-secondary">
           PILIH DURASI
@@ -505,7 +517,6 @@
         <div id="modalDurationList" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- Kotak Ringkasan HARGA -->
       <div class="cat-price-summary rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
         <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-theme-secondary">
           HARGA
@@ -515,7 +526,6 @@
         </span>
       </div>
 
-      <!-- Tombol Solid Hijau BELI -->
       <button type="button" id="modalOrderWhatsappBtn" class="w-full py-2.5 px-4 rounded-lg bg-[#10b981] hover:bg-[#0ea572] active:scale-[0.99] text-white font-mono-code text-xs sm:text-[13px] font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.31-5.09-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.16 1.41z"/>
@@ -1046,40 +1056,93 @@ untuk label sistem, nomor baris, dan blok kode.`
     const promptEditor = document.getElementById('promptEditor');
     const toggleEditBtn = document.getElementById('toggleEditBtn');
 
-    // Typewriter Effect for "HELLO, CUSTOMER"
+    // =========================================================================
+    // DROPDOWN MENU IKON 3 BARIS UNTUK ADMIN
+    // =========================================================================
+    const adminMenuToggleBtn = document.getElementById('adminMenuToggleBtn');
+    const adminMenuDropdown = document.getElementById('adminMenuDropdown');
+
+    function closeAdminDropdown() {
+      adminMenuDropdown.classList.add('hidden');
+      adminMenuToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    adminMenuToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = adminMenuDropdown.classList.contains('hidden');
+      if (isHidden) {
+        adminMenuDropdown.classList.remove('hidden');
+        adminMenuToggleBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeAdminDropdown();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!adminMenuDropdown.contains(e.target) && !adminMenuToggleBtn.contains(e.target)) {
+        closeAdminDropdown();
+      }
+    });
+
+    // =========================================================================
+    // GREETING TRANSITION: HELLO, CUSTOMER -> UCAPAN WAKTU LALU BERHENTI
+    // =========================================================================
     const greetingTargetEl = document.getElementById('typingGreeting');
-    const GREETING_TEXT = 'HELLO, CUSTOMER';
+    const typingCursorEl = document.getElementById('typingCursor');
     let typingTimer = null;
+
+    function getTimeBasedGreeting(date = new Date()) {
+      const hour = date.getHours();
+      if (hour >= 4 && hour < 11) return 'SELAMAT PAGI';
+      if (hour >= 11 && hour < 15) return 'SELAMAT SIANG';
+      if (hour >= 15 && hour < 18) return 'SELAMAT SORE';
+      return 'SELAMAT MALAM';
+    }
 
     function startTypingAnimation() {
       clearTimeout(typingTimer);
+      const firstGreeting = 'HELLO, CUSTOMER';
+      const timeGreeting = getTimeBasedGreeting(new Date());
+
+      let stage = 0; // 0: ketik HELLO, CUSTOMER | 1: hapus | 2: ketik ucapan waktu & berhenti
       let index = 0;
-      let isDeleting = false;
+
       greetingTargetEl.textContent = '';
+      if (typingCursorEl) typingCursorEl.style.display = 'inline-block';
 
       function tick() {
-        if (!isDeleting) {
-          greetingTargetEl.textContent = GREETING_TEXT.slice(0, index + 1);
+        if (stage === 0) {
+          greetingTargetEl.textContent = firstGreeting.slice(0, index + 1);
           index++;
-          if (index === GREETING_TEXT.length) {
-            isDeleting = true;
-            typingTimer = setTimeout(tick, 2400);
+          if (index === firstGreeting.length) {
+            stage = 1;
+            // Durasi jeda sebelum berganti dibuat sedikit lebih lama (3.6 detik)
+            typingTimer = setTimeout(tick, 3600);
             return;
           }
-          typingTimer = setTimeout(tick, 95);
-        } else {
-          greetingTargetEl.textContent = GREETING_TEXT.slice(0, index - 1);
+          typingTimer = setTimeout(tick, 110);
+        } else if (stage === 1) {
+          greetingTargetEl.textContent = firstGreeting.slice(0, index - 1);
           index--;
           if (index === 0) {
-            isDeleting = false;
-            typingTimer = setTimeout(tick, 550);
+            stage = 2;
+            typingTimer = setTimeout(tick, 750);
             return;
           }
-          typingTimer = setTimeout(tick, 45);
+          typingTimer = setTimeout(tick, 55);
+        } else if (stage === 2) {
+          greetingTargetEl.textContent = timeGreeting.slice(0, index + 1);
+          index++;
+          if (index === timeGreeting.length) {
+            // Berhenti setelah ucapan waktu selesai ditampilkan
+            if (typingCursorEl) typingCursorEl.style.display = 'none';
+            return;
+          }
+          typingTimer = setTimeout(tick, 115);
         }
       }
 
-      typingTimer = setTimeout(tick, 250);
+      typingTimer = setTimeout(tick, 350);
     }
 
     function formatRupiahCompact(num) {
@@ -1687,21 +1750,12 @@ untuk label sistem, nomor baris, dan blok kode.`
       return (hour >= 6 && hour < 18) ? 'day' : 'night';
     }
 
-    function formatTimeHHMM(date = new Date()) {
-      const h = String(date.getHours()).padStart(2, '0');
-      const m = String(date.getMinutes()).padStart(2, '0');
-      return `${h}:${m}`;
-    }
-
     function applyTheme() {
       const now = new Date();
       const targetTheme = getAutoThemeByHour(now);
 
       state.resolvedTheme = targetTheme;
       document.documentElement.setAttribute('data-theme', targetTheme);
-
-      document.getElementById('liveClock').textContent = formatTimeHHMM(now);
-      document.getElementById('themeIcon').textContent = targetTheme === 'day' ? '☀️' : '🌙';
 
       const themeText = targetTheme === 'day' ? 'Siang' : 'Malam';
       document.getElementById('metaThemeStatus').textContent = `Auto · ${themeText}`;
@@ -1805,6 +1859,7 @@ untuk label sistem, nomor baris, dan blok kode.`
     }
 
     function switchNavigation(viewType, sectionId) {
+      closeAdminDropdown();
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       homePageEl.classList.add('hidden');
       jajanPageEl.classList.add('hidden');
