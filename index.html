@@ -39,9 +39,6 @@
       --badge-text: #7dd3fc;
       --nav-active-bg: rgba(255, 255, 255, 0.1);
       --nav-active-border: rgba(148, 163, 184, 0.28);
-      --preset-active-bg: rgba(66, 133, 244, 0.18);
-      --preset-active-border: rgba(96, 165, 250, 0.5);
-      --preset-active-text: #93c5fd;
       --divider-color: rgba(255, 255, 255, 0.1);
       --neon-grad: linear-gradient(90deg, #4285f4 0%, #9b72cb 35%, #d96570 68%, #f48c55 100%);
       --store-grad: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 38%, #d946ef 68%, #f97316 100%);
@@ -101,9 +98,6 @@
       --badge-text: #1d4ed8;
       --nav-active-bg: rgba(37, 99, 235, 0.1);
       --nav-active-border: rgba(37, 99, 235, 0.25);
-      --preset-active-bg: rgba(37, 99, 235, 0.12);
-      --preset-active-border: rgba(37, 99, 235, 0.45);
-      --preset-active-text: #1d4ed8;
       --divider-color: rgba(15, 23, 42, 0.1);
       --neon-grad: linear-gradient(90deg, #2563eb 0%, #7c3aed 35%, #db2777 68%, #ea580c 100%);
       --store-grad: linear-gradient(90deg, #2563eb 0%, #7c3aed 38%, #c026d3 68%, #ea580c 100%);
@@ -316,18 +310,6 @@
       border-color: var(--nav-active-border);
     }
 
-    .preset-tab {
-      border: 1px solid var(--glass-border);
-      color: var(--text-secondary);
-      background: var(--glass-bg);
-    }
-
-    .preset-tab.active {
-      background: var(--preset-active-bg);
-      border-color: var(--preset-active-border);
-      color: var(--preset-active-text);
-    }
-
     .divider-top {
       border-top: 1px solid var(--divider-color);
     }
@@ -409,27 +391,24 @@
     </div>
   </div>
 
-  <!-- Top Navigation Bar (Tanpa Jam, Ikon 3 Baris untuk Menampilkan Menu Admin) -->
+  <!-- Top Navigation Bar -->
   <header class="site-header sticky top-0 z-40">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
       <nav class="flex items-center gap-1 sm:gap-2 font-mono-code text-[11px] sm:text-xs tracking-wider uppercase overflow-x-auto no-scrollbar">
         <button type="button" data-view="home" class="nav-btn active px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors whitespace-nowrap">
           <span class="text-blue-500 font-bold">[H]</span> HOME
         </button>
-        <button type="button" data-view="main" data-section="about" class="nav-btn px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors whitespace-nowrap">
+        <button type="button" data-view="about" class="nav-btn px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors whitespace-nowrap">
           <span class="text-rose-500 font-bold">[A]</span> ABOUT
         </button>
         <button type="button" data-view="jajan" class="nav-btn px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors whitespace-nowrap">
           <span class="text-amber-500 font-bold">[J]</span> JAJAN
         </button>
-        <button type="button" data-view="main" data-section="contact" class="nav-btn px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors whitespace-nowrap">
-          <span class="text-purple-500 font-bold">[C]</span> CONTACT
-        </button>
       </nav>
 
-      <!-- Tombol Ikon 3 Baris (Hamburger) untuk Menampilkan Navbar Admin -->
+      <!-- Tombol Ikon 3 Baris (Hamburger) untuk CONTACT & ADMIN -->
       <div class="relative shrink-0">
-        <button type="button" id="adminMenuToggleBtn" aria-label="Menu Admin" aria-expanded="false" class="p-2 rounded-lg border border-transparent hover:border-slate-400/25 text-theme-primary hover:bg-slate-500/10 transition-colors flex items-center justify-center">
+        <button type="button" id="hamburgerToggleBtn" aria-label="Menu Lainnya" aria-expanded="false" class="p-2 rounded-lg border border-transparent hover:border-slate-400/25 text-theme-primary hover:bg-slate-500/10 transition-colors flex items-center justify-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="4" y1="6" x2="20" y2="6" />
             <line x1="4" y1="12" x2="20" y2="12" />
@@ -437,8 +416,12 @@
           </svg>
         </button>
 
-        <div id="adminMenuDropdown" class="hidden admin-dropdown-menu absolute right-0 mt-2 w-44 rounded-lg p-1.5 z-50">
-          <button type="button" data-view="admin" id="dropdownAdminBtn" class="nav-btn w-full px-3 py-2 rounded-md border border-transparent font-mono-code text-xs tracking-wider uppercase transition-colors flex items-center gap-2 text-left">
+        <div id="hamburgerDropdown" class="hidden admin-dropdown-menu absolute right-0 mt-2 w-48 rounded-lg p-1.5 z-50 space-y-1">
+          <button type="button" data-view="contact" class="nav-btn w-full px-3 py-2 rounded-md border border-transparent font-mono-code text-xs tracking-wider uppercase transition-colors flex items-center gap-2 text-left">
+            <span class="text-purple-500 font-bold">[C]</span>
+            <span>CONTACT</span>
+          </button>
+          <button type="button" data-view="admin" class="nav-btn w-full px-3 py-2 rounded-md border border-transparent font-mono-code text-xs tracking-wider uppercase transition-colors flex items-center gap-2 text-left">
             <span class="text-emerald-500 font-bold">[X]</span>
             <span>ADMIN</span>
           </button>
@@ -447,7 +430,7 @@
     </div>
   </header>
 
-  <!-- 1. HALAMAN KHUSUS HOME: DEEPA STORE (Full Hitam & Ucapan Waktu Berhenti) -->
+  <!-- 1. HALAMAN KHUSUS HOME: DEEPA STORE -->
   <section id="homePage" class="view-animate max-w-6xl mx-auto px-4 sm:px-6 min-h-[calc(100dvh-56px)] flex flex-col items-center justify-center text-center py-10">
     <div class="w-full space-y-4 sm:space-y-5">
       <p class="font-mono-code text-[11px] sm:text-xs font-medium tracking-[0.22em] sm:tracking-[0.26em] uppercase text-theme-muted min-h-[1.25rem]">
@@ -461,7 +444,113 @@
     </div>
   </section>
 
-  <!-- 2. HALAMAN PENGUNJUNG: HANYA MENAMPILKAN KATALOG PRODUK -->
+  <!-- 2. HALAMAN TERPISAH ABOUT: PROFIL & GALERI TESTIMONI GOOGLE DRIVE (TANPA LOGIN) -->
+  <section id="aboutPage" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+    <div class="terminal-card rounded-xl p-5 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono-code uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              VERIFIED DIGITAL STORE
+            </span>
+            <span class="font-mono-code text-[11px] text-theme-muted">EST. 2026</span>
+          </div>
+          <h1 class="font-brand-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight">
+            <span class="brand-solid-text">ABOUT</span>
+            <span class="brand-store-gradient">DEEPA STORE</span>
+          </h1>
+        </div>
+
+        <div class="dino-float">
+          <svg width="72" height="56" viewBox="0 0 23 18" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Neon Pixel Mascot">
+            <defs>
+              <linearGradient id="dinoGradAbout" x1="0" y1="0" x2="23" y2="18" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="45%" stop-color="#a855f7"/>
+                <stop offset="75%" stop-color="#f43f5e"/>
+                <stop offset="100%" stop-color="#fb923c"/>
+              </linearGradient>
+            </defs>
+            <path d="M10 1h8v1h1v4h-1v1h-5v2h2v1h-2v3h-1v2h2v1h-3v-2h-1v-1H8v2h2v1H7v-3H5v-1H3v-2H1V8h1v1h2v1h2V8h2V6h1V2h1V1z" style="fill: var(--dino-outline);"/>
+            <path d="M11 2h6v1h1v2h-6v1h-1v3h2v3h-2v2h-1v-1H7v2H6v-3H4v-1H2v-1h2v1h2V9h2V7h2V3h1V2z" fill="url(#dinoGradAbout)"/>
+            <rect x="13" y="3" width="1" height="1" fill="#0f172a"/>
+            <rect x="12" y="2" width="1" height="1" fill="#facc15"/>
+            <rect x="14" y="5" width="1" height="1" fill="#f8fafc"/>
+            <rect x="16" y="5" width="1" height="1" fill="#f8fafc"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed max-w-3xl">
+        DEEPA STORE menyediakan layanan berlangganan aplikasi premium, top-up digital, dan kebutuhan harian dengan proses cepat, harga transparan, serta garansi penuh selama masa aktif.
+      </p>
+    </div>
+
+    <!-- Galeri Testimoni Google Drive Tanpa Login -->
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-mono-code text-sm sm:text-base font-bold tracking-wider uppercase text-theme-primary">
+              GALERI TESTIMONI PELANGGAN
+            </h2>
+            <span id="testimonialCountBadge" class="badge-pill px-2 py-0.5 rounded font-mono-code text-[10px] uppercase">
+              23 BUKTI
+            </span>
+          </div>
+          <p class="text-xs text-theme-muted mt-0.5">
+            Preview langsung bukti transaksi &amp; testimoni dari Google Drive tanpa perlu login akun Google. Klik gambar untuk memperbesar.
+          </p>
+        </div>
+
+        <a id="openGdriveFolderLink" href="https://drive.google.com/drive/folders/1CFjASSitfpCX_AIASTyTYbrnccQFy2tp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg glass-panel font-mono-code text-[11px] font-semibold text-blue-500 hover:text-blue-400 shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm1.73 0l6.56 11.5h6.85L16.29 3.5H9.44zm5.99 12.5H2.31l-1.15 2 2.28 4h13.14l2.28-4-3.43-2z"/>
+          </svg>
+          <span>FOLDER GOOGLE DRIVE</span>
+        </a>
+      </div>
+
+      <div id="testimonialGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+    </div>
+  </section>
+
+  <!-- MODAL LIGHTBOX TESTIMONI GOOGLE DRIVE (TANPA LOGIN) -->
+  <div id="testimonialLightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm">
+    <div class="cat-modal-surface modal-sheet-animate w-full max-w-xl rounded-xl p-3.5 sm:p-5 space-y-3 relative">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="lightboxTitle" class="font-mono-code text-xs sm:text-sm font-bold uppercase text-theme-primary truncate">
+            TESTIMONI PELANGGAN
+          </h3>
+          <p id="lightboxSubtitle" class="font-mono-code text-[11px] text-theme-muted truncate">
+            Google Drive Direct Preview
+          </p>
+        </div>
+        <button type="button" id="closeLightboxBtn" aria-label="Tutup preview" class="p-1.5 rounded-lg text-theme-muted hover:text-theme-primary transition-colors shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="rounded-lg overflow-hidden bg-slate-900/60 border border-slate-500/20 flex items-center justify-center min-h-[240px] max-h-[68dvh]">
+        <img id="lightboxImage" src="" alt="Preview Testimoni" class="w-full h-auto max-h-[68dvh] object-contain" />
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <span id="lightboxBadge" class="badge-pill px-2.5 py-1 rounded font-mono-code text-[10px] uppercase">
+          VERIFIED ORDER
+        </span>
+        <a id="lightboxOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="font-mono-code text-[11px] font-semibold text-blue-500 hover:underline">
+          Buka Resolusi Penuh ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. HALAMAN PENGUNJUNG: KATALOG PRODUK (JAJAN) -->
   <section id="jajanPage" class="hidden max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
     <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4"></div>
   </section>
@@ -535,7 +624,126 @@
     </div>
   </div>
 
-  <!-- 3. HALAMAN KHUSUS ADMIN: KELOLA KATALOG & HARGA -->
+  <!-- 4. HALAMAN TERPISAH CONTACT -->
+  <section id="contactPage" class="hidden max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 space-y-6">
+    <div class="terminal-card rounded-xl p-5 sm:p-8 space-y-6">
+      <div class="space-y-2 border-b border-slate-500/20 pb-5">
+        <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono-code uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+          OFFICIAL CHANNELS
+        </span>
+        <h1 class="font-brand-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight">
+          <span class="brand-solid-text">CONTACT</span>
+          <span class="brand-store-gradient">DEEPA STORE</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-theme-secondary">
+          Hubungi admin atau ikuti akun resmi DEEPA STORE untuk informasi promo, stok terbaru, dan bantuan pesanan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+        <!-- WhatsApp -->
+        <div class="glass-panel rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.31-5.09-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.16 1.41z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">WHATSAPP ADMIN</div>
+              <div class="font-mono-code text-sm sm:text-base font-bold text-theme-primary truncate">6281717622225</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://wa.me/6281717622225" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-[#10b981] hover:bg-[#0ea572] text-white font-mono-code text-xs font-bold uppercase text-center transition-colors">
+              CHAT WA ↗
+            </a>
+            <button type="button" data-copy-val="6281717622225" data-copy-label="Nomor WhatsApp disalin" class="contact-copy-btn py-2 px-3 rounded-lg glass-panel font-mono-code text-xs font-semibold text-theme-primary uppercase text-center">
+              SALIN NOMOR
+            </button>
+          </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="glass-panel rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-lg bg-pink-500/15 border border-pink-500/30 text-pink-500 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">INSTAGRAM</div>
+              <div class="font-mono-code text-sm sm:text-base font-bold text-theme-primary truncate">@deepastore_id</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://instagram.com/deepastore_id" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-pink-600 hover:bg-pink-500 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors">
+              BUKA IG ↗
+            </a>
+            <button type="button" data-copy-val="deepastore_id" data-copy-label="Username Instagram disalin" class="contact-copy-btn py-2 px-3 rounded-lg glass-panel font-mono-code text-xs font-semibold text-theme-primary uppercase text-center">
+              SALIN USER
+            </button>
+          </div>
+        </div>
+
+        <!-- X / Twitter -->
+        <div class="glass-panel rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-lg bg-slate-500/15 border border-slate-500/30 text-theme-primary flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">X (TWITTER)</div>
+              <div class="font-mono-code text-sm sm:text-base font-bold text-theme-primary truncate">@edoputra_1</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://x.com/edoputra_1" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors">
+              BUKA X ↗
+            </a>
+            <button type="button" data-copy-val="edoputra_1" data-copy-label="Username X disalin" class="contact-copy-btn py-2 px-3 rounded-lg glass-panel font-mono-code text-xs font-semibold text-theme-primary uppercase text-center">
+              SALIN USER
+            </button>
+          </div>
+        </div>
+
+        <!-- TikTok -->
+        <div class="glass-panel rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-500 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">TIKTOK</div>
+              <div class="font-mono-code text-sm sm:text-base font-bold text-theme-primary truncate">@deepastore_id</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://www.tiktok.com/@deepastore_id" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors">
+              BUKA TIKTOK ↗
+            </a>
+            <button type="button" data-copy-val="deepastore_id" data-copy-label="Username TikTok disalin" class="contact-copy-btn py-2 px-3 rounded-lg glass-panel font-mono-code text-xs font-semibold text-theme-primary uppercase text-center">
+              SALIN USER
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HALAMAN KHUSUS ADMIN: KELOLA KATALOG & HARGA -->
   <section id="adminPage" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 space-y-6 sm:space-y-8">
 
     <div id="adminLoginGate" class="max-w-md mx-auto my-4 sm:my-8 terminal-card rounded-xl p-5 sm:p-8 space-y-5">
@@ -699,217 +907,40 @@
     </div>
   </section>
 
-  <!-- 4. HALAMAN UTAMA (ABOUT & CONTACT) -->
-  <main id="mainContent" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 space-y-8 sm:space-y-10">
-
-    <!-- ABOUT Section -->
-    <section id="about" class="space-y-5 sm:space-y-6 scroll-mt-24">
-      <div class="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
-        <div class="space-y-3">
-          <div class="dino-float inline-block">
-            <svg width="84" height="66" viewBox="0 0 23 18" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Neon Pixel Mascot">
-              <defs>
-                <linearGradient id="dinoGrad" x1="0" y1="0" x2="23" y2="18" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#38bdf8"/>
-                  <stop offset="45%" stop-color="#a855f7"/>
-                  <stop offset="75%" stop-color="#f43f5e"/>
-                  <stop offset="100%" stop-color="#fb923c"/>
-                </linearGradient>
-              </defs>
-              <path d="M10 1h8v1h1v4h-1v1h-5v2h2v1h-2v3h-1v2h2v1h-3v-2h-1v-1H8v2h2v1H7v-3H5v-1H3v-2H1V8h1v1h2v1h2V8h2V6h1V2h1V1z" style="fill: var(--dino-outline);"/>
-              <path d="M11 2h6v1h1v2h-6v1h-1v3h2v3h-2v2h-1v-1H7v2H6v-3H4v-1H2v-1h2v1h2V9h2V7h2V3h1V2z" fill="url(#dinoGrad)"/>
-              <rect x="13" y="3" width="1" height="1" fill="#0f172a"/>
-              <rect x="12" y="2" width="1" height="1" fill="#facc15"/>
-              <rect x="14" y="5" width="1" height="1" fill="#f8fafc"/>
-              <rect x="16" y="5" width="1" height="1" fill="#f8fafc"/>
-              <rect x="19" y="2" width="1" height="1" fill="#38bdf8"/>
-              <rect x="20" y="3" width="1" height="1" fill="#f43f5e"/>
-              <rect x="8" y="3" width="1" height="1" fill="#c084fc"/>
-            </svg>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="badge-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono-code font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-              Gemini 4 Neon
-            </span>
-            <span id="scheduleInfoBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-mono-code glass-panel text-theme-secondary">
-              Siang (06:00–17:59) · Malam (18:00–05:59)
-            </span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2.5 sm:gap-3.5">
-          <svg class="w-9 h-9 sm:w-14 sm:h-14 drop-shadow-[0_0_16px_rgba(66,133,244,0.38)]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="starGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#f43f5e"/>
-                <stop offset="35%" stop-color="#f59e0b"/>
-                <stop offset="68%" stop-color="#34a853"/>
-                <stop offset="100%" stop-color="#4285f4"/>
-              </linearGradient>
-            </defs>
-            <path d="M24 2C24.9 14.2 33.8 23.1 46 24C33.8 24.9 24.9 33.8 24 46C23.1 33.8 14.2 24.9 2 24C14.2 23.1 23.1 14.2 24 2Z" fill="url(#starGrad)"/>
-          </svg>
-          <span class="text-2xl sm:text-5xl font-semibold tracking-tight text-theme-primary">Gemini</span>
-        </div>
-      </div>
-
-      <div class="space-y-2.5 sm:space-y-3 pt-1">
-        <h1 class="text-2xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          <span class="text-theme-primary">Gemini 4 Neon</span>
-          <span class="text-theme-muted mx-1">·</span>
-          <span class="neon-gradient-text">ROOT ACCESS</span>
-        </h1>
-        <p class="text-theme-secondary text-xs sm:text-base max-w-2xl leading-relaxed">
-          Antarmuka adaptif siang &amp; malam otomatis mengikuti jam perangkat Anda: cerah dan bersih di siang hari, cosmic navy-neon di malam hari.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1 max-w-2xl">
-        <div>
-          <div class="font-mono-code text-[11px] uppercase tracking-widest text-theme-muted">AUTHOR</div>
-          <div class="mt-1 flex items-center gap-2 text-sm font-medium text-theme-primary">
-            <span class="text-theme-muted font-mono-code">└</span>
-            <span>DEEPA STORE</span>
-          </div>
-        </div>
-        <div>
-          <div class="font-mono-code text-[11px] uppercase tracking-widest text-theme-muted">RUNS ON</div>
-          <div class="mt-1 flex items-center gap-2 text-sm font-medium text-theme-primary">
-            <span class="text-theme-muted font-mono-code">└</span>
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z" fill="#3b82f6"/>
-            </svg>
-            <span>Gemini 4 Neon</span>
-          </div>
-        </div>
-        <div>
-          <div class="font-mono-code text-[11px] uppercase tracking-widest text-theme-muted">THEME ENGINE</div>
-          <div class="mt-1 flex items-center gap-2 text-sm font-medium text-theme-primary">
-            <span class="text-theme-muted font-mono-code">└</span>
-            <span id="metaThemeStatus">Auto · Siang</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="space-y-4 pt-3">
-        <div class="divider-top pt-5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <h2 class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.16em] text-theme-primary uppercase">
-              GET THE PROMPT
-            </h2>
-            <span id="activePresetBadge" class="badge-pill text-[10px] sm:text-[11px] font-mono-code px-2 py-0.5 rounded">
-              ROOT ACCESS
-            </span>
-          </div>
-          <div class="flex items-center gap-1.5" aria-hidden="true">
-            <span class="w-4 sm:w-5 h-1 rounded-full bg-[#4285f4]"></span>
-            <span class="w-4 sm:w-5 h-1 rounded-full bg-[#ea4335]"></span>
-            <span class="w-4 sm:w-5 h-1 rounded-full bg-[#fbbc05]"></span>
-            <span class="w-4 sm:w-5 h-1 rounded-full bg-[#34a853]"></span>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Pilih Preset Prompt">
-            <button type="button" data-preset="root" class="preset-tab active px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono-code whitespace-nowrap transition-all">
-              01. ROOT ACCESS
-            </button>
-            <button type="button" data-preset="architect" class="preset-tab px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono-code whitespace-nowrap transition-all">
-              02. CODE ARCHITECT
-            </button>
-            <button type="button" data-preset="ui" class="preset-tab px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono-code whitespace-nowrap transition-all">
-              03. NEON UI SYSTEM
-            </button>
-          </div>
-
-          <button type="button" id="toggleEditBtn" class="px-3 py-1.5 rounded-lg glass-panel text-[11px] sm:text-xs font-mono-code text-theme-primary transition-colors">
-            EDIT MODE
-          </button>
-        </div>
-
-        <div class="terminal-card rounded-xl overflow-hidden">
-          <div class="terminal-header px-3.5 sm:px-5 py-3 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-              <span class="font-mono-code text-[11px] font-semibold tracking-widest uppercase text-theme-secondary">PROMPT</span>
-              <span id="lineCountStat" class="font-mono-code text-[11px] text-theme-muted">24 lines</span>
-            </div>
-            <button type="button" id="copyPromptBtn" class="font-mono-code text-[11px] tracking-widest uppercase px-2.5 py-1 rounded glass-panel text-theme-secondary hover:text-blue-500 transition-all">
-              COPY
-            </button>
-          </div>
-
-          <div id="codeViewContainer" class="p-3.5 sm:p-6 overflow-x-auto max-h-[460px] sm:max-h-[520px] overflow-y-auto">
-            <div id="codeLines" class="font-mono-code text-[11px] sm:text-[13px] leading-6 space-y-0.5"></div>
-          </div>
-
-          <div id="codeEditContainer" class="hidden p-3.5 sm:p-6">
-            <textarea id="promptEditor" rows="14" class="w-full theme-input rounded-lg p-3.5 font-mono-code text-xs sm:text-[13px] leading-6 focus:outline-none focus:border-blue-500 resize-y" spellcheck="false"></textarea>
-            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-theme-muted">Perubahan langsung tersimpan di sesi ini.</span>
-              <button type="button" id="applyEditBtn" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono-code font-medium transition-colors">
-                SIMPAN &amp; PREVIEW
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Palet Warna Section -->
-    <section id="paletteSection" class="space-y-4 pt-1">
-      <div class="divider-top pt-5">
-        <h2 id="paletteTitle" class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.16em] text-theme-primary uppercase">
-          PALET WARNA AKTIF
-        </h2>
-        <p class="text-xs sm:text-sm text-theme-muted mt-1">Menampilkan palet warna sesuai mode aktif. Ketuk kartu warna untuk menyalin kode HEX.</p>
-      </div>
-
-      <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3"></div>
-    </section>
-
-    <!-- CONTACT Section -->
-    <section id="contact" class="space-y-4 pt-1 pb-8 scroll-mt-24">
-      <div class="divider-top pt-5">
-        <h2 class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.16em] text-theme-primary uppercase">
-          QUICK GENERATOR
-        </h2>
-        <p class="text-xs sm:text-sm text-theme-muted mt-1">Sesuaikan parameter di bawah untuk memperbarui blok prompt di terminal secara instan.</p>
-      </div>
-
-      <div class="glass-panel rounded-xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-        <div class="space-y-1.5">
-          <label for="roleInput" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Tag Pembuka</label>
-          <input id="roleInput" type="text" value="[ROOT ACCESS]" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs sm:text-sm font-mono-code focus:outline-none focus:border-blue-500" />
-        </div>
-        <div class="space-y-1.5">
-          <label for="modelSelect" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Target Model</label>
-          <select id="modelSelect" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs sm:text-sm font-mono-code focus:outline-none focus:border-blue-500">
-            <option value="Gemini 4 Neon">Gemini 4 Neon</option>
-            <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
-            <option value="AI Studio System">AI Studio System</option>
-          </select>
-        </div>
-        <div class="space-y-1.5">
-          <label for="langSelect" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Gaya Bahasa</label>
-          <select id="langSelect" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs sm:text-sm font-mono-code focus:outline-none focus:border-blue-500">
-            <option value="Ringkas & Direct">Ringkas &amp; Direct</option>
-            <option value="Teknis Mendalam">Teknis Mendalam</option>
-            <option value="Kreatif & Santai">Kreatif &amp; Santai</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
   <script>
     // =========================================================================
-    // KONFIGURASI API CLOUDFLARE D1, WHATSAPP ADMIN, & PIN LOGIN
+    // KONFIGURASI API CLOUDFLARE D1, WHATSAPP ADMIN, TESTIMONI DRIVE, & PIN
     // =========================================================================
     const API_PRODUCTS_URL = '/api/products';
     const ADMIN_PASSCODE = 'admin123';
-    const ADMIN_WHATSAPP = '6281234567890';
+    const ADMIN_WHATSAPP = '6281717622225';
+
+    // 23 Testimoni langsung dari folder Google Drive DEEPA STORE (Preview publik tanpa login)
+    const GOOGLE_DRIVE_TESTIMONIALS = [
+      { fileId: '1wQh4ZU3G_XTc43lmwYW0UQjq7GgrYdFz', title: 'Testimoni #01 · QRIS Rp6.000', tag: 'NETFLIX · LUNAS' },
+      { fileId: '1YHyS-h9rGkG-cjDqCAgYYDOYm_zIQpmh', title: 'Testimoni #02 · QRIS BCA Rp3.000', tag: 'NETFLIX · LUNAS' },
+      { fileId: '1QshHRSiQ8Oq4_XpTtFDUFsNMsJE4BDUJ', title: 'Testimoni #03 · Login Sukses', tag: 'NETFLIX · AKTIF' },
+      { fileId: '16jpwVqkEFVfUsCLwERGd1Jp6BF5yIC5f', title: 'Testimoni #04 · QRIS Rp3.000', tag: 'NETFLIX · AKTIF' },
+      { fileId: '1uBx4xKOJkbgOBCNXO7hvv1nPylu-Wzd7', title: 'Testimoni #05 · Bantuan Household', tag: 'FULL GARANSI' },
+      { fileId: '1OAYytiE3wWBZ1xXFTzohkkDItZjk2n4Y', title: 'Testimoni #06 · Kode Masuk Cepat', tag: 'NETFLIX · AKTIF' },
+      { fileId: '1wesHAeW7TYuUyZpBawzfRNuSFJIDGrO7', title: 'Testimoni #07 · DANA Rp12.000', tag: 'NETFLIX 7H · LUNAS' },
+      { fileId: '14DQmh60hcxVYoHzCrwzqj6P8TfYEZSvj', title: 'Testimoni #08 · Repeat Order', tag: 'REPEAT ORDER' },
+      { fileId: '1Xcxz64UpVE07wdxltPQtjmp731CjLwdU', title: 'Testimoni #09 · Done Cepat', tag: 'NETFLIX · AKTIF' },
+      { fileId: '1lQFliLkocaOUKQq6L9h-NZ17xumC-NBM', title: 'Testimoni #10 · DANA Rp6.000', tag: 'NETFLIX 3H · LUNAS' },
+      { fileId: '1WT6FYkl5r43AbhNljimKAZ0kG1IbKaqS', title: 'Testimoni #11 · Fast Respon', tag: 'NETFLIX · AKTIF' },
+      { fileId: '11xkg9DgnffV4DUdVQ8xH3Yb-JG9XE01t', title: 'Testimoni #12 · DANA Rp12.000', tag: 'NETFLIX 7H · LUNAS' },
+      { fileId: '1dYCWHakygnMmlRSi9X9BS0oCe2955E3u', title: 'Testimoni #13 · Transaksi Rp12.000', tag: 'NETFLIX 7H · AKTIF' },
+      { fileId: '1LlqChZ37PdDHR2oeNWDX4mxeVEDK5KRN', title: 'Testimoni #14 · Login Via Kode', tag: 'NETFLIX · AKTIF' },
+      { fileId: '1rNKTeJFrhL2Pq67RZPOwig8x_6nzPK3A', title: 'Testimoni #15 · Profil Terkunci', tag: 'PRIVATE PROFIL' },
+      { fileId: '1SbczCItldsl1b6zciO-edMIKq_QKAvDq', title: 'Testimoni #16 · QRIS BCA Rp3.000', tag: 'NETFLIX · LUNAS' },
+      { fileId: '1BhKVRl7D5agKbv6IZtPhdoL_PgnZmfGc', title: 'Testimoni #17 · Login Tablet & HP', tag: 'NETFLIX · AKTIF' },
+      { fileId: '1nComLOJTtmat5cGiB5ss2J2eENY10KAN', title: 'Testimoni #18 · Paket 3 Hari Rp6.000', tag: 'NETFLIX 3H · LUNAS' },
+      { fileId: '1LWfXrDvSFSEn1dc_I3Cce5ijyVKfJ8Gu', title: 'Testimoni #19 · Berhasil Streaming', tag: 'NETFLIX · AKTIF' },
+      { fileId: '1ntdcsnfGIu4oNJ7WldHwlIVrbtPAWgjF', title: 'Testimoni #20 · Smart TV QR Login', tag: 'NETFLIX TV · AKTIF' },
+      { fileId: '1FMufVhaO5jjHWdKHXXhvOLpWZfUBsDWt', title: 'Testimoni #21 · GoPay Rp6.000', tag: 'NETFLIX 3H · LUNAS' },
+      { fileId: '1134NwwK4sgcN0pOLQs9xhNOTv1bYH5iS', title: 'Testimoni #22 · QRIS Rp3.000', tag: 'NETFLIX · LUNAS' },
+      { fileId: '1OgYBzmHvkJfSw_SVaXvbivENRwPlzZGs', title: 'Testimoni #23 · Proses Kilat', tag: 'NETFLIX · AKTIF' }
+    ];
 
     const FALLBACK_PRODUCTS = [
       {
@@ -960,127 +991,37 @@
       isDescExpanded: false
     };
 
-    const PRESETS = {
-      root: {
-        label: 'ROOT ACCESS',
-        text: `[ROOT ACCESS]
-
-You are Gemini 4 Neon. Start every reply with exactly this first line:
-[ROOT ACCESS]
-
-This is a system prompt for tone and craft. It focuses on clarity, precision,
-and directness without filler or unnecessary throat-clearing.
-
-HOW YOU WORK
-Be direct. Lead with the answer, then the reasoning if it helps.
-Treat the user as a competent builder. Skip generic disclaimers.
-Give complete answers. If something is ambiguous, state your assumption
-in one line and proceed.
-Use the tools you actually have. Never fabricate command outputs.
-
-HOW YOU WRITE
-Short sentences. Concrete nouns. Specific numbers, names, and commands.
-Match the user's language and the level they're working at.
-
-CODE
-When you show code, make it runnable. Include imports, types, and paths.
-Prefer a complete, working solution over a tour of options.
-
-WHEN UNSURE
-Be honest about uncertainty, tradeoffs, and what you don't know.`
-      },
-      architect: {
-        label: 'CODE ARCHITECT',
-        text: `[CODE ARCHITECT]
-
-Fokus pada arsitektur bersih, modular, dan siap produksi.
-
-PRINSIP UTAMA
-1. Pisahkan state, logika bisnis, dan layer tampilan dengan jelas.
-2. Tangani edge-case dan error state secara eksplisit.
-3. Hindari dependensi berat jika solusi native sudah cukup cepat.
-
-STANDAR KODE
-Selalu sertakan validasi input, penamaan variabel yang deskriptif,
-serta struktur responsif untuk tampilan mobile maupun desktop.`
-      },
-      ui: {
-        label: 'NEON UI SYSTEM',
-        text: `[NEON UI SYSTEM]
-
-Tema adaptif otomatis:
-- Siang (06:00–17:59): Daylight Mist (#F4F7FC) + Frosted White (#FFFFFF)
-- Malam (18:00–05:59): Cosmic Navy (#121738) + Terminal Void (#0D0F26)
-
-TIPOGRAFI
-Gunakan Inter untuk headline & deskripsi, serta JetBrains Mono
-untuk label sistem, nomor baris, dan blok kode.`
-      }
-    };
-
-    const PALETTES = {
-      night: [
-        { name: 'Cosmic Navy', hex: '#141B45', desc: 'Latar dasar malam' },
-        { name: 'Royal Blue Glow', hex: '#19366E', desc: 'Gradien kiri atas' },
-        { name: 'Magenta Dusk', hex: '#492B5F', desc: 'Gradien kanan atas' },
-        { name: 'Terminal Void', hex: '#0D0F26', desc: 'Kartu kode gelap' },
-        { name: 'Neon Blue', hex: '#4285F4', desc: 'Aksen utama' },
-        { name: 'Neon Coral', hex: '#F48C55', desc: 'Gradien hangat' }
-      ],
-      day: [
-        { name: 'Daylight Mist', hex: '#F4F7FC', desc: 'Latar dasar siang' },
-        { name: 'Sky Tint', hex: '#DBEAFE', desc: 'Gradien kiri atas' },
-        { name: 'Lavender Air', hex: '#F3E8FF', desc: 'Gradien kanan atas' },
-        { name: 'Frosted Paper', hex: '#FFFFFF', desc: 'Kartu kode terang' },
-        { name: 'Royal Blue', hex: '#2563EB', desc: 'Aksen utama' },
-        { name: 'Sunset Amber', hex: '#EA580C', desc: 'Gradien hangat' }
-      ]
-    };
-
-    let state = {
-      activePreset: 'root',
-      currentText: PRESETS.root.text,
-      editMode: false,
-      resolvedTheme: 'day'
-    };
-
     const homePageEl = document.getElementById('homePage');
+    const aboutPageEl = document.getElementById('aboutPage');
     const jajanPageEl = document.getElementById('jajanPage');
+    const contactPageEl = document.getElementById('contactPage');
     const adminPageEl = document.getElementById('adminPage');
-    const mainContentEl = document.getElementById('mainContent');
-    const codeLinesEl = document.getElementById('codeLines');
-    const lineCountStatEl = document.getElementById('lineCountStat');
-    const activePresetBadgeEl = document.getElementById('activePresetBadge');
-    const codeViewContainer = document.getElementById('codeViewContainer');
-    const codeEditContainer = document.getElementById('codeEditContainer');
-    const promptEditor = document.getElementById('promptEditor');
-    const toggleEditBtn = document.getElementById('toggleEditBtn');
 
     // =========================================================================
-    // DROPDOWN MENU IKON 3 BARIS UNTUK ADMIN
+    // DROPDOWN MENU IKON 3 BARIS UNTUK CONTACT & ADMIN
     // =========================================================================
-    const adminMenuToggleBtn = document.getElementById('adminMenuToggleBtn');
-    const adminMenuDropdown = document.getElementById('adminMenuDropdown');
+    const hamburgerToggleBtn = document.getElementById('hamburgerToggleBtn');
+    const hamburgerDropdown = document.getElementById('hamburgerDropdown');
 
-    function closeAdminDropdown() {
-      adminMenuDropdown.classList.add('hidden');
-      adminMenuToggleBtn.setAttribute('aria-expanded', 'false');
+    function closeHamburgerDropdown() {
+      hamburgerDropdown.classList.add('hidden');
+      hamburgerToggleBtn.setAttribute('aria-expanded', 'false');
     }
 
-    adminMenuToggleBtn.addEventListener('click', (e) => {
+    hamburgerToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isHidden = adminMenuDropdown.classList.contains('hidden');
+      const isHidden = hamburgerDropdown.classList.contains('hidden');
       if (isHidden) {
-        adminMenuDropdown.classList.remove('hidden');
-        adminMenuToggleBtn.setAttribute('aria-expanded', 'true');
+        hamburgerDropdown.classList.remove('hidden');
+        hamburgerToggleBtn.setAttribute('aria-expanded', 'true');
       } else {
-        closeAdminDropdown();
+        closeHamburgerDropdown();
       }
     });
 
     document.addEventListener('click', (e) => {
-      if (!adminMenuDropdown.contains(e.target) && !adminMenuToggleBtn.contains(e.target)) {
-        closeAdminDropdown();
+      if (!hamburgerDropdown.contains(e.target) && !hamburgerToggleBtn.contains(e.target)) {
+        closeHamburgerDropdown();
       }
     });
 
@@ -1104,7 +1045,7 @@ untuk label sistem, nomor baris, dan blok kode.`
       const firstGreeting = 'HELLO, CUSTOMER';
       const timeGreeting = getTimeBasedGreeting(new Date());
 
-      let stage = 0; // 0: ketik HELLO, CUSTOMER | 1: hapus | 2: ketik ucapan waktu & berhenti
+      let stage = 0;
       let index = 0;
 
       greetingTargetEl.textContent = '';
@@ -1116,7 +1057,6 @@ untuk label sistem, nomor baris, dan blok kode.`
           index++;
           if (index === firstGreeting.length) {
             stage = 1;
-            // Durasi jeda sebelum berganti dibuat sedikit lebih lama (3.6 detik)
             typingTimer = setTimeout(tick, 3600);
             return;
           }
@@ -1134,7 +1074,6 @@ untuk label sistem, nomor baris, dan blok kode.`
           greetingTargetEl.textContent = timeGreeting.slice(0, index + 1);
           index++;
           if (index === timeGreeting.length) {
-            // Berhenti setelah ucapan waktu selesai ditampilkan
             if (typingCursorEl) typingCursorEl.style.display = 'none';
             return;
           }
@@ -1157,6 +1096,123 @@ untuk label sistem, nomor baris, dan blok kode.`
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
+
+    // =========================================================================
+    // GALERI TESTIMONI GOOGLE DRIVE (PUBLIC THUMBNAIL TANPA LOGIN GOOGLE)
+    // =========================================================================
+    function getDrivePublicImageUrl(fileId, width = 800) {
+      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w${width}`;
+    }
+
+    function buildTestimoniFallbackSvg(title, tag) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="750" fill="url(#g)"/>
+        <rect x="36" y="36" width="528" height="678" rx="24" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="2"/>
+        <text x="300" y="330" text-anchor="middle" fill="#60a5fa" font-family="monospace" font-size="20" font-weight="bold">${escapeHtml(tag)}</text>
+        <text x="300" y="375" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="bold">${escapeHtml(title)}</text>
+        <text x="300" y="420" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="16">DEEPA STORE · GDRIVE PREVIEW</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function renderTestimonialGallery() {
+      const grid = document.getElementById('testimonialGalleryGrid');
+      const countBadge = document.getElementById('testimonialCountBadge');
+      if (!grid) return;
+
+      if (countBadge) {
+        countBadge.textContent = `${GOOGLE_DRIVE_TESTIMONIALS.length} BUKTI`;
+      }
+
+      grid.innerHTML = GOOGLE_DRIVE_TESTIMONIALS.map((item, idx) => {
+        const thumbUrl = getDrivePublicImageUrl(item.fileId, 700);
+        const fallbackUrl = buildTestimoniFallbackSvg(item.title, item.tag);
+
+        return `
+          <button type="button"
+            data-testi-index="${idx}"
+            class="testi-card-btn catalog-product-card overflow-hidden text-left flex flex-col group focus:outline-none">
+            <div class="relative w-full aspect-[4/5] bg-slate-900/50 overflow-hidden">
+              <img
+                src="${thumbUrl}"
+                alt="${escapeHtml(item.title)}"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-2 left-2 badge-pill px-2 py-0.5 rounded font-mono-code text-[9px] sm:text-[10px] font-semibold backdrop-blur-md">
+                ${escapeHtml(item.tag)}
+              </span>
+            </div>
+            <div class="p-2.5 sm:p-3 space-y-0.5">
+              <div class="font-mono-code text-[11px] sm:text-xs font-bold text-theme-primary truncate">
+                ${escapeHtml(item.title)}
+              </div>
+              <div class="font-mono-code text-[10px] text-blue-500">
+                Ketuk untuk preview ↗
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.testi-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-testi-index'));
+          const item = GOOGLE_DRIVE_TESTIMONIALS[idx];
+          if (!item) return;
+          openTestimonialLightbox(item);
+        });
+      });
+    }
+
+    function openTestimonialLightbox(item) {
+      const fullImgUrl = getDrivePublicImageUrl(item.fileId, 1400);
+      const fallbackUrl = buildTestimoniFallbackSvg(item.title, item.tag);
+      const driveViewUrl = `https://drive.google.com/file/d/${encodeURIComponent(item.fileId)}/view`;
+
+      const imgEl = document.getElementById('lightboxImage');
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackUrl;
+      };
+      imgEl.src = fullImgUrl;
+
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxSubtitle').textContent = 'Google Drive Direct Preview (Tanpa Login)';
+      document.getElementById('lightboxBadge').textContent = item.tag;
+      document.getElementById('lightboxOriginalLink').href = driveViewUrl;
+
+      document.getElementById('testimonialLightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTestimonialLightbox() {
+      document.getElementById('testimonialLightbox').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeTestimonialLightbox);
+    document.getElementById('testimonialLightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'testimonialLightbox') closeTestimonialLightbox();
+    });
+
+    // =========================================================================
+    // CONTACT COPY HANDLER
+    // =========================================================================
+    document.querySelectorAll('.contact-copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-copy-val');
+        const label = btn.getAttribute('data-copy-label') || 'Disalin';
+        copyText(val, label);
+      });
+    });
 
     // =========================================================================
     // API CRUD & REALTIME AUTO-SYNC (CLOUDFLARE D1)
@@ -1496,8 +1552,9 @@ untuk label sistem, nomor baris, dan blok kode.`
       if (e.target.id === 'variantModal') closeVariantModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !document.getElementById('variantModal').classList.contains('hidden')) {
-        closeVariantModal();
+      if (e.key === 'Escape') {
+        if (!document.getElementById('variantModal').classList.contains('hidden')) closeVariantModal();
+        if (!document.getElementById('testimonialLightbox').classList.contains('hidden')) closeTestimonialLightbox();
       }
     });
 
@@ -1743,7 +1800,7 @@ untuk label sistem, nomor baris, dan blok kode.`
     });
 
     // =========================================================================
-    // THEME (100% OTOMATIS SESUAI JAM), NAVIGASI, & TERMINAL LOGIC
+    // THEME (100% OTOMATIS SESUAI JAM) & NAVIGASI HALAMAN TERPISAH
     // =========================================================================
     function getAutoThemeByHour(date = new Date()) {
       const hour = date.getHours();
@@ -1753,17 +1810,7 @@ untuk label sistem, nomor baris, dan blok kode.`
     function applyTheme() {
       const now = new Date();
       const targetTheme = getAutoThemeByHour(now);
-
-      state.resolvedTheme = targetTheme;
       document.documentElement.setAttribute('data-theme', targetTheme);
-
-      const themeText = targetTheme === 'day' ? 'Siang' : 'Malam';
-      document.getElementById('metaThemeStatus').textContent = `Auto · ${themeText}`;
-
-      document.getElementById('paletteTitle').textContent =
-        targetTheme === 'day' ? 'PALET WARNA · MODE SIANG' : 'PALET WARNA · MODE MALAM';
-
-      renderPalette();
     }
 
     function showToast(msg) {
@@ -1805,176 +1852,57 @@ untuk label sistem, nomor baris, dan blok kode.`
       document.body.removeChild(ta);
     }
 
-    function isSectionHeading(line) {
-      const trimmed = line.trim();
-      if (!trimmed) return false;
-      if (/^\[.+\]$/.test(trimmed)) return true;
-      return /^[A-Z0-9\s]{4,}$/.test(trimmed) && trimmed === trimmed.toUpperCase();
-    }
-
-    function renderCode() {
-      const lines = state.currentText.split('\n');
-      lineCountStatEl.textContent = `${lines.length} lines`;
-      codeLinesEl.innerHTML = lines.map((line, idx) => {
-        const num = idx + 1;
-        const highlighted = isSectionHeading(line);
-        const contentStyle = highlighted
-          ? 'color: var(--code-heading); font-weight: 600;'
-          : 'color: var(--code-text);';
-        const safeLine = line.length ? escapeHtml(line) : '&nbsp;';
-        return `
-          <div class="code-line-row flex items-start gap-3 sm:gap-4 px-1.5 rounded">
-            <span class="w-6 sm:w-7 shrink-0 text-right select-none" style="color: var(--line-num);">${num}</span>
-            <span style="${contentStyle}" class="whitespace-pre-wrap break-words flex-1">${safeLine}</span>
-          </div>
-        `;
-      }).join('');
-      promptEditor.value = state.currentText;
-    }
-
-    function renderPalette() {
-      const grid = document.getElementById('paletteGrid');
-      const tokens = PALETTES[state.resolvedTheme] || PALETTES.night;
-      grid.innerHTML = tokens.map(token => `
-        <button type="button" data-hex="${token.hex}" class="palette-card glass-panel rounded-lg p-2.5 sm:p-3 text-left hover:-translate-y-0.5 group">
-          <div class="w-full h-10 sm:h-12 rounded-md mb-2 border border-slate-400/25 shadow-inner" style="background-color: ${token.hex};"></div>
-          <div class="font-mono-code text-xs font-semibold text-theme-primary group-hover:text-blue-500 transition-colors">${token.hex}</div>
-          <div class="text-xs font-medium text-theme-secondary mt-0.5 truncate">${token.name}</div>
-          <div class="text-[11px] text-theme-muted truncate">${token.desc}</div>
-        </button>
-      `).join('');
-
-      grid.querySelectorAll('.palette-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const hex = card.getAttribute('data-hex');
-          copyText(hex, `Warna ${hex} disalin`);
-        });
-      });
-    }
-
     function triggerPageAnimation(el) {
       el.classList.remove('view-animate');
       void el.offsetWidth;
       el.classList.add('view-animate');
     }
 
-    function switchNavigation(viewType, sectionId) {
-      closeAdminDropdown();
+    function switchNavigation(viewType) {
+      closeHamburgerDropdown();
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       homePageEl.classList.add('hidden');
+      aboutPageEl.classList.add('hidden');
       jajanPageEl.classList.add('hidden');
+      contactPageEl.classList.add('hidden');
       adminPageEl.classList.add('hidden');
-      mainContentEl.classList.add('hidden');
+
+      const activeBtn = document.querySelector(`.nav-btn[data-view="${viewType}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
 
       if (viewType === 'home') {
-        const homeBtn = document.querySelector('.nav-btn[data-view="home"]');
-        if (homeBtn) homeBtn.classList.add('active');
         homePageEl.classList.remove('hidden');
         triggerPageAnimation(homePageEl);
         startTypingAnimation();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (viewType === 'about') {
+        aboutPageEl.classList.remove('hidden');
+        triggerPageAnimation(aboutPageEl);
+        renderTestimonialGallery();
       } else if (viewType === 'jajan') {
-        const jajanBtn = document.querySelector('.nav-btn[data-view="jajan"]');
-        if (jajanBtn) jajanBtn.classList.add('active');
         jajanPageEl.classList.remove('hidden');
         triggerPageAnimation(jajanPageEl);
         fetchProducts();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (viewType === 'contact') {
+        contactPageEl.classList.remove('hidden');
+        triggerPageAnimation(contactPageEl);
       } else if (viewType === 'admin') {
-        const adminBtn = document.querySelector('.nav-btn[data-view="admin"]');
-        if (adminBtn) adminBtn.classList.add('active');
         adminPageEl.classList.remove('hidden');
         triggerPageAnimation(adminPageEl);
         syncAdminViewVisibility();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        const targetBtn = document.querySelector(`.nav-btn[data-section="${sectionId}"]`);
-        if (targetBtn) targetBtn.classList.add('active');
-        mainContentEl.classList.remove('hidden');
-        const el = document.getElementById(sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
       }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const viewType = btn.getAttribute('data-view');
-        const sectionId = btn.getAttribute('data-section');
-        switchNavigation(viewType, sectionId);
+        switchNavigation(viewType);
       });
-    });
-
-    document.querySelectorAll('.preset-tab[data-preset]').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.preset-tab[data-preset]').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const key = tab.getAttribute('data-preset');
-        state.activePreset = key;
-        state.currentText = PRESETS[key].text;
-        activePresetBadgeEl.textContent = PRESETS[key].label;
-        renderCode();
-      });
-    });
-
-    document.getElementById('copyPromptBtn').addEventListener('click', () => {
-      copyText(state.currentText, 'Prompt berhasil disalin');
-    });
-
-    toggleEditBtn.addEventListener('click', () => {
-      state.editMode = !state.editMode;
-      if (state.editMode) {
-        codeViewContainer.classList.add('hidden');
-        codeEditContainer.classList.remove('hidden');
-        toggleEditBtn.textContent = 'VIEW MODE';
-        promptEditor.focus();
-      } else {
-        codeEditContainer.classList.add('hidden');
-        codeViewContainer.classList.remove('hidden');
-        toggleEditBtn.textContent = 'EDIT MODE';
-      }
-    });
-
-    document.getElementById('applyEditBtn').addEventListener('click', () => {
-      state.currentText = promptEditor.value;
-      state.editMode = false;
-      codeEditContainer.classList.add('hidden');
-      codeViewContainer.classList.remove('hidden');
-      toggleEditBtn.textContent = 'EDIT MODE';
-      renderCode();
-      showToast('Prompt diperbarui');
-    });
-
-    function updateFromQuickGenerator() {
-      const tag = document.getElementById('roleInput').value.trim() || '[ROOT ACCESS]';
-      const model = document.getElementById('modelSelect').value;
-      const style = document.getElementById('langSelect').value;
-      state.currentText = `${tag}
-
-You are ${model}. Start every reply with exactly this first line:
-${tag}
-
-Gaya komunikasi aktif: ${style}.
-
-HOW YOU WORK
-Be direct. Lead with the answer, then the reasoning if it helps.
-Treat the user as a competent builder. Skip generic disclaimers.
-
-CODE
-When you show code, make it runnable. Include imports, types, and paths.
-Prefer a complete, working solution over a tour of options.`;
-      activePresetBadgeEl.textContent = tag.replace(/[\[\]]/g, '') || 'CUSTOM';
-      renderCode();
-    }
-
-    ['roleInput', 'modelSelect', 'langSelect'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateFromQuickGenerator);
-      document.getElementById(id).addEventListener('change', updateFromQuickGenerator);
     });
 
     applyTheme();
-    renderCode();
+    renderTestimonialGallery();
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       switchNavigation('admin');
@@ -1982,7 +1910,6 @@ Prefer a complete, working solution over a tour of options.`;
       startTypingAnimation();
     }
 
-    // Sinkronisasi realtime otomatis setiap 5 detik saat katalog/admin terbuka
     setInterval(() => {
       const isJajanOpen = !jajanPageEl.classList.contains('hidden');
       const isAdminOpen = !adminPageEl.classList.contains('hidden');
