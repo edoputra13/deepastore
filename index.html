@@ -436,7 +436,7 @@
     </div>
   </section>
 
-  <!-- 2. HALAMAN TERPISAH ABOUT: 100% FULL API GOOGLE DRIVE -->
+  <!-- 2. HALAMAN TERPISAH ABOUT: 100% FULL GOOGLE DRIVE API -->
   <section id="aboutPage" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
     <div id="testimonialGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
   </section>
@@ -805,10 +805,11 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI API CLOUDFLARE D1, FULL API GOOGLE DRIVE, & PIN
+    // KONFIGURASI API CLOUDFLARE D1 & GOOGLE DRIVE API V3 LANGSUNG
     // =========================================================================
     const API_PRODUCTS_URL = '/api/products';
-    const API_TESTIMONIALS_URL = '/api/testimonials';
+    const GOOGLE_DRIVE_FOLDER_ID = '1CFjASSitfpCX_AIASTyTYbrnccQFy2tp';
+    const GOOGLE_DRIVE_API_KEY = 'AIzaSyAGUwog6Ve8vcf0tLqqvDh3uL7SPh9D8LE';
     const ADMIN_PASSCODE = 'admin123';
     const ADMIN_WHATSAPP = '6281717622225';
 
@@ -971,7 +972,7 @@
     }
 
     // =========================================================================
-    // GALERI FOTO TESTIMONI 100% FULL API GOOGLE DRIVE
+    // GALERI FOTO TESTIMONI 100% GOOGLE DRIVE API V3
     // =========================================================================
     function getDrivePublicImageUrl(fileId, width = 800) {
       return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w${width}`;
@@ -984,18 +985,20 @@
         renderTestimonialGallery();
       }
 
+      const query = encodeURIComponent(`'${GOOGLE_DRIVE_FOLDER_ID}' in parents and mimeType contains 'image/' and trashed = false`);
+      const fields = encodeURIComponent('files(id,createdTime)');
+      const orderBy = encodeURIComponent('createdTime desc');
+      const driveApiUrl = `https://www.googleapis.com/drive/v3/files?q=${query}&fields=${fields}&orderBy=${orderBy}&pageSize=100&key=${encodeURIComponent(GOOGLE_DRIVE_API_KEY)}`;
+
       try {
-        const res = await fetch(`${API_TESTIMONIALS_URL}?_t=${Date.now()}`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
+        const res = await fetch(driveApiUrl, { method: 'GET' });
         const data = await res.json();
 
         if (!res.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
+          throw new Error(data.error?.message || `HTTP ${res.status}`);
         }
 
-        const fetchedFiles = Array.isArray(data.files) ? data.files : [];
+        const fetchedFiles = Array.isArray(data.files) ? data.files.map(f => f.id) : [];
         const oldJson = JSON.stringify(catalogState.testimonialIds);
         const newJson = JSON.stringify(fetchedFiles);
 
@@ -1009,7 +1012,7 @@
       } catch (err) {
         catalogState.isTestimonialsLoading = false;
         if (catalogState.testimonialIds.length === 0) {
-          catalogState.testimonialError = err.message || 'Gagal memuat gambar dari API Google Drive';
+          catalogState.testimonialError = err.message || 'Gagal memuat foto dari Google Drive API';
           renderTestimonialGallery();
         }
       }
