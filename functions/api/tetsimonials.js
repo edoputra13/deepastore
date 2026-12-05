@@ -4,7 +4,7 @@ export async function onRequestGet(context) {
   const API_KEY = env.GOOGLE_DRIVE_API_KEY;
 
   if (!API_KEY) {
-    return new Response(JSON.stringify({ error: 'GOOGLE_DRIVE_API_KEY belum diatur' }), {
+    return new Response(JSON.stringify({ error: 'GOOGLE_DRIVE_API_KEY belum diatur di Cloudflare Environment Variables' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' }
     });
