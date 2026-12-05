@@ -45,7 +45,6 @@
       --brand-solid: #000000;
       --dino-outline: #090d1f;
 
-      /* Katalog Card & Modal Tokens (Dark Mode - Tanpa Outer Shadow) */
       --cat-card-bg: rgba(17, 22, 54, 0.92);
       --cat-card-border: rgba(99, 130, 210, 0.24);
       --cat-card-shadow: none;
@@ -104,7 +103,6 @@
       --brand-solid: #000000;
       --dino-outline: #1e293b;
 
-      /* Katalog Card & Modal Tokens (Light Mode - Tanpa Outer Shadow) */
       --cat-card-bg: #f8fafd;
       --cat-card-border: #e5ecf6;
       --cat-card-shadow: none;
@@ -457,7 +455,7 @@
     </div>
   </section>
 
-  <!-- MODAL LIGHTBOX FOTO BERSIH (TANPA TEKS & TANPA FRAME) -->
+  <!-- MODAL LIGHTBOX FOTO BERSIH -->
   <div id="testimonialLightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-slate-950/85 backdrop-blur-sm cursor-zoom-out">
     <img id="lightboxImage" src="" alt="" class="modal-sheet-animate max-w-full max-h-[90dvh] w-auto h-auto object-contain rounded-lg select-none shadow-2xl" />
   </div>
@@ -662,14 +660,14 @@
       <div class="space-y-1.5 text-center">
         <span class="badge-pill inline-flex items-center gap-1.5 px-3 py-0.5 rounded-md text-[11px] font-mono-code uppercase">
           <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-          RESTRICTED AREA
+          CLOUDFLARE D1 PROTECTED
         </span>
         <h1 class="font-brand-display text-xl sm:text-2xl font-extrabold uppercase pt-2">
           <span class="brand-solid-text">ADMIN</span>
           <span class="brand-store-gradient">ACCESS</span>
         </h1>
         <p class="text-xs text-theme-muted">
-          Masukkan PIN Admin untuk mengelola katalog produk, stok, dan harga.
+          Masukkan PIN Admin untuk verifikasi server Cloudflare D1.
         </p>
       </div>
 
@@ -693,7 +691,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono-code">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              ADMIN AKTIF
+              ADMIN AKTIF (D1 SESSION)
             </span>
             <span id="adminApiBadge" class="font-mono-code text-[11px] text-theme-muted">API: /api/products</span>
           </div>
@@ -821,98 +819,24 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI API CLOUDFLARE D1, GOOGLE DRIVE API V3 & SHA-256 ADMIN HASH
+    // KONFIGURASI API CLOUDFLARE D1 & GOOGLE DRIVE API V3
     // =========================================================================
     const API_PRODUCTS_URL = '/api/products';
+    const API_ADMIN_LOGIN_URL = '/api/admin/login';
     const GOOGLE_DRIVE_FOLDER_ID = '1CFjASSitfpCX_AIASTyTYbrnccQFy2tp';
     const GOOGLE_DRIVE_API_KEY = 'AIzaSyAGUwog6Ve8vcf0tLqqvDh3uL7SPh9D8LE';
-
-    // SHA-256 Salted Hash untuk PIN Admin: Vixion13*
-    const ADMIN_PIN_SALT = 'DEEPA_STORE_ADMIN_SALT_2026';
-    const ADMIN_PIN_HASH = '4c855b70e1bd6a0bd8bf75e2a173e62651f3cf26b6b29a1e3c42a31e730262a2';
     const ADMIN_WHATSAPP = '6281717622225';
 
-    // Implementasi SHA-256 (menggunakan Web Crypto API jika HTTPS, otomatis fallback jika file://)
-    async function hashAdminPin(pin) {
-      const cleanPin = String(pin).trim();
-      const message = `${ADMIN_PIN_SALT}:${cleanPin}`;
-
-      if (window.crypto && window.crypto.subtle) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(message);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        return Array.from(new Uint8Array(hashBuffer))
-          .map(b => b.toString(16).padStart(2, '0'))
-          .join('');
-      }
-
-      return sha256Fallback(message);
+    function getAdminToken() {
+      return sessionStorage.getItem('deepa_admin_token') || '';
     }
 
-    function sha256Fallback(ascii) {
-      function rightRotate(value, amount) {
-        return (value >>> amount) | (value << (32 - amount));
-      }
-      const mathPow = Math.pow;
-      const maxWord = mathPow(2, 32);
-      let result = '';
-      const words = [];
-      const asciiBitLength = ascii.length * 8;
-      const hash = [];
-      const k = [];
-      let primeCounter = 0;
-      const isComposite = {};
-
-      for (let candidate = 2; primeCounter < 64; candidate++) {
-        if (!isComposite[candidate]) {
-          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
-        }
-      }
-
-      ascii += '\x80';
-      while ((ascii.length % 64) - 56) ascii += '\x00';
-      for (let i = 0; i < ascii.length; i++) {
-        const j = ascii.charCodeAt(i);
-        words[i >> 2] |= j << (((3 - i) % 4) * 8);
-      }
-      words[words.length] = (asciiBitLength / maxWord) | 0;
-      words[words.length] = asciiBitLength;
-
-      for (let j = 0; j < words.length;) {
-        const w = words.slice(j, (j += 16));
-        const oldHash = hash.slice(0);
-        for (let i = 0; i < 64; i++) {
-          const w15 = w[i - 15], w2 = w[i - 2];
-          const a = hash[0], e = hash[4];
-          const temp1 = hash[7] +
-            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-            ((e & hash[5]) ^ (~e & hash[6])) +
-            k[i] +
-            (w[i] = i < 16 ? w[i] : (
-              w[i - 16] +
-              (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-              w[i - 7] +
-              (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
-            ) | 0);
-          const temp2 =
-            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-          hash.unshift((temp1 + temp2) | 0);
-          hash[4] = (hash[4] + temp1) | 0;
-          hash.pop();
-        }
-        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-      }
-
-      for (let i = 0; i < 8; i++) {
-        for (let j = 3; j + 1; j--) {
-          const b = (hash[i] >> (j * 8)) & 255;
-          result += (b < 16 ? '0' : '') + b.toString(16);
-        }
-      }
-      return result;
+    function getAuthHeaders() {
+      const token = getAdminToken();
+      return {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      };
     }
 
     const FALLBACK_PRODUCTS = [
@@ -961,7 +885,7 @@
       isTestimonialsLoading: false,
       testimonialError: '',
       isDemoMode: false,
-      isAdminAuthenticated: sessionStorage.getItem('deepa_admin_token') === ADMIN_PIN_HASH,
+      isAdminAuthenticated: Boolean(getAdminToken()),
       modalGroup: null,
       selectedPackageId: null,
       selectedDurationKey: null,
@@ -1075,7 +999,7 @@
     }
 
     // =========================================================================
-    // GALERI FOTO TESTIMONI (DITAMPILKAN SAAT TOMBOL TESTIMONI DIKLIK)
+    // GALERI FOTO TESTIMONI
     // =========================================================================
     const toggleTestimonialsBtn = document.getElementById('toggleTestimonialsBtn');
     const toggleTestimonialsChevron = document.getElementById('toggleTestimonialsChevron');
@@ -1223,8 +1147,16 @@
     });
 
     // =========================================================================
-    // API CRUD & REALTIME AUTO-SYNC (CLOUDFLARE D1)
+    // API CRUD & REALTIME AUTO-SYNC (CLOUDFLARE D1 PROTECTED)
     // =========================================================================
+    function handleUnauthorizedSession() {
+      catalogState.isAdminAuthenticated = false;
+      sessionStorage.removeItem('deepa_admin_token');
+      resetAdminForm();
+      syncAdminViewVisibility();
+      showToast('Sesi admin habis, silakan login ulang');
+    }
+
     async function fetchProducts(silent = false) {
       try {
         const res = await fetch(`${API_PRODUCTS_URL}?_t=${Date.now()}`, {
@@ -1267,9 +1199,13 @@
       if (!catalogState.isDemoMode) {
         const res = await fetch(API_PRODUCTS_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: getAuthHeaders(),
           body: JSON.stringify(payload)
         });
+        if (res.status === 401) {
+          handleUnauthorizedSession();
+          throw new Error('Sesi admin tidak valid');
+        }
         if (!res.ok) throw new Error('Gagal menambah produk');
         await fetchProducts();
       } else {
@@ -1285,9 +1221,13 @@
         const url = `${API_PRODUCTS_URL}?id=${encodeURIComponent(id)}`;
         const res = await fetch(url, {
           method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
+          headers: getAuthHeaders(),
           body: JSON.stringify(payload)
         });
+        if (res.status === 401) {
+          handleUnauthorizedSession();
+          throw new Error('Sesi admin tidak valid');
+        }
         if (!res.ok) throw new Error('Gagal memperbarui produk');
         await fetchProducts();
       } else {
@@ -1303,7 +1243,14 @@
     async function deleteProduct(id) {
       if (!catalogState.isDemoMode) {
         const url = `${API_PRODUCTS_URL}?id=${encodeURIComponent(id)}`;
-        const res = await fetch(url, { method: 'DELETE' });
+        const res = await fetch(url, {
+          method: 'DELETE',
+          headers: getAuthHeaders()
+        });
+        if (res.status === 401) {
+          handleUnauthorizedSession();
+          throw new Error('Sesi admin tidak valid');
+        }
         if (!res.ok) throw new Error('Gagal menghapus produk');
         await fetchProducts();
       } else {
@@ -1591,7 +1538,7 @@
     });
 
     // =========================================================================
-    // ADMIN PAGE & RESPONSIVE INVENTORY
+    // ADMIN PAGE & CLOUDFLARE D1 AUTHENTICATION
     // =========================================================================
     function syncAdminViewVisibility() {
       const loginGate = document.getElementById('adminLoginGate');
@@ -1741,26 +1688,34 @@
 
     document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const inputPin = document.getElementById('adminPinInput').value;
+      const inputPin = document.getElementById('adminPinInput').value.trim();
       const errEl = document.getElementById('adminLoginError');
       const submitBtn = document.getElementById('adminLoginSubmitBtn');
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'MEMVERIFIKASI...';
+      submitBtn.textContent = 'MEMVERIFIKASI KE D1...';
+      errEl.classList.add('hidden');
 
       try {
-        const hashedInput = await hashAdminPin(inputPin);
-        if (hashedInput === ADMIN_PIN_HASH) {
+        const res = await fetch(API_ADMIN_LOGIN_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: inputPin })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.ok && data.token) {
           catalogState.isAdminAuthenticated = true;
-          sessionStorage.setItem('deepa_admin_token', hashedInput);
-          errEl.classList.add('hidden');
+          sessionStorage.setItem('deepa_admin_token', data.token);
           document.getElementById('adminPinInput').value = '';
           syncAdminViewVisibility();
-          showToast('Login Admin berhasil');
+          showToast('Login Admin D1 berhasil');
         } else {
+          errEl.textContent = data.error || 'PIN salah. Silakan coba lagi.';
           errEl.classList.remove('hidden');
         }
       } catch (err) {
+        errEl.textContent = 'Gagal terhubung ke server Cloudflare Worker.';
         errEl.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
@@ -1768,7 +1723,14 @@
       }
     });
 
-    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+      const token = getAdminToken();
+      if (token) {
+        fetch(API_ADMIN_LOGIN_URL, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${token}` }
+        }).catch(() => {});
+      }
       catalogState.isAdminAuthenticated = false;
       sessionStorage.removeItem('deepa_admin_token');
       resetAdminForm();
