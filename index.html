@@ -42,7 +42,7 @@
       --divider-color: rgba(255, 255, 255, 0.1);
       --neon-grad: linear-gradient(90deg, #4285f4 0%, #9b72cb 35%, #d96570 68%, #f48c55 100%);
       --store-grad: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 38%, #d946ef 68%, #f97316 100%);
-      --brand-solid: #000000;
+      --brand-solid: #ffffff;
       --dino-outline: #090d1f;
 
       --cat-card-bg: rgba(17, 22, 54, 0.92);
@@ -157,7 +157,8 @@
     }
 
     .brand-solid-text {
-      color: #000000;
+      color: var(--brand-solid);
+      transition: color 0.35s ease;
     }
 
     .brand-store-gradient {
@@ -333,7 +334,7 @@
       display: inline-block;
       width: 2px;
       height: 1.05em;
-      background-color: #000000;
+      background-color: var(--brand-solid);
       margin-left: 3px;
       vertical-align: -2px;
       animation: blinkCursor 0.85s infinite;
@@ -427,7 +428,7 @@
         <span id="typingGreeting"></span><span id="typingCursor" class="typing-cursor" aria-hidden="true"></span>
       </p>
 
-      <h1 class="font-brand-display text-[1.95rem] min-[380px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold uppercase leading-tight select-none flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4 text-black">
+      <h1 class="font-brand-display text-[1.95rem] min-[380px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold uppercase leading-tight select-none flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4">
         <span class="brand-solid-text">DEEPA</span>
         <span class="brand-solid-text">STORE</span>
       </h1>
@@ -543,7 +544,6 @@
           OFFICIAL CHANNELS
         </span>
         <h1 class="font-brand-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight">
-          <span class="brand-solid-text">CONTACT</span>
           <span class="brand-store-gradient">DEEPA STORE</span>
         </h1>
         <p class="text-xs sm:text-sm text-theme-secondary">
@@ -566,14 +566,9 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <a href="https://wa.me/6281717622225" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-[#10b981] hover:bg-[#0ea572] text-white font-mono-code text-xs font-bold uppercase text-center transition-colors">
-              CHAT WA ↗
-            </a>
-            <button type="button" data-copy-val="6281717622225" data-copy-label="Nomor WhatsApp disalin" class="contact-copy-btn py-2 px-3 rounded-lg glass-panel font-mono-code text-xs font-semibold text-theme-primary uppercase text-center">
-              SALIN NOMOR
-            </button>
-          </div>
+          <a href="https://wa.me/6281717622225" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-lg bg-[#10b981] hover:bg-[#0ea572] text-white font-mono-code text-xs font-bold uppercase text-center transition-colors block">
+            CHAT WA
+          </a>
         </div>
 
         <!-- Instagram -->
@@ -592,14 +587,9 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <a href="https://instagram.com/deepastore_id" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-pink-600 hover:bg-pink-500 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors">
-              BUKA IG ↗
-            </a>
-            <button type="button" data-copy-val="deepastore_id" data-copy-label="Username Instagram disalin" class="contact-copy-btn py-2 px-3 rounded-lg glass-panel font-mono-code text-xs font-semibold text-theme-primary uppercase text-center">
-              SALIN USER
-            </button>
-          </div>
+          <a href="https://instagram.com/deepastore_id" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-lg bg-pink-600 hover:bg-pink-500 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors block">
+            BUKA IG
+          </a>
         </div>
 
         <!-- X / Twitter -->
@@ -616,14 +606,9 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <a href="https://x.com/edoputra_1" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors">
-              BUKA X ↗
-            </a>
-            <button type="button" data-copy-val="edoputra_1" data-copy-label="Username X disalin" class="contact-copy-btn py-2 px-3 rounded-lg glass-panel font-mono-code text-xs font-semibold text-theme-primary uppercase text-center">
-              SALIN USER
-            </button>
-          </div>
+          <a href="https://x.com/edoputra_1" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors block">
+            BUKA X
+          </a>
         </div>
 
         <!-- TikTok -->
@@ -640,14 +625,9 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <a href="https://www.tiktok.com/@deepastore_id" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors">
-              BUKA TIKTOK ↗
-            </a>
-            <button type="button" data-copy-val="deepastore_id" data-copy-label="Username TikTok disalin" class="contact-copy-btn py-2 px-3 rounded-lg glass-panel font-mono-code text-xs font-semibold text-theme-primary uppercase text-center">
-              SALIN USER
-            </button>
-          </div>
+          <a href="https://www.tiktok.com/@deepastore_id" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-bold uppercase text-center transition-colors block">
+            BUKA TIKTOK
+          </a>
         </div>
       </div>
     </div>
@@ -658,26 +638,19 @@
 
     <div id="adminLoginGate" class="max-w-md mx-auto my-4 sm:my-8 terminal-card rounded-xl p-5 sm:p-8 space-y-5">
       <div class="space-y-1.5 text-center">
-        <span class="badge-pill inline-flex items-center gap-1.5 px-3 py-0.5 rounded-md text-[11px] font-mono-code uppercase">
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-          CLOUDFLARE D1 PROTECTED
-        </span>
-        <h1 class="font-brand-display text-xl sm:text-2xl font-extrabold uppercase pt-2">
+        <h1 class="font-brand-display text-xl sm:text-2xl font-extrabold uppercase">
           <span class="brand-solid-text">ADMIN</span>
           <span class="brand-store-gradient">ACCESS</span>
         </h1>
-        <p class="text-xs text-theme-muted">
-          Masukkan PIN Admin untuk verifikasi server Cloudflare D1.
-        </p>
       </div>
 
       <form id="adminLoginForm" class="space-y-4">
         <div class="space-y-1.5">
-          <label for="adminPinInput" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">PIN / PASSCODE ADMIN</label>
-          <input id="adminPinInput" type="password" required placeholder="Masukkan PIN admin..." class="w-full px-3.5 py-2.5 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500" />
+          <label for="adminPinInput" class="block font-mono-code text-[11px] tracking-wider text-theme-muted">Password</label>
+          <input id="adminPinInput" type="password" required placeholder="Masukan Password" class="w-full px-3.5 py-2.5 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500" />
         </div>
         <p id="adminLoginError" class="hidden text-xs font-mono-code text-rose-500">
-          PIN salah. Silakan coba lagi.
+          Password salah, lu bukan Admin
         </p>
         <button type="submit" id="adminLoginSubmitBtn" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-semibold tracking-wider uppercase transition-colors">
           MASUK PANEL ADMIN
@@ -691,7 +664,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono-code">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              ADMIN AKTIF (D1 SESSION)
+              ADMIN AKTIF
             </span>
             <span id="adminApiBadge" class="font-mono-code text-[11px] text-theme-muted">API: /api/products</span>
           </div>
@@ -703,7 +676,7 @@
 
         <div class="grid grid-cols-2 sm:flex items-center gap-2">
           <button type="button" id="adminPreviewVisitorBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-[11px] sm:text-xs text-theme-primary hover:text-blue-500 transition-colors text-center">
-            👁 PENGUNJUNG
+            PENGUNJUNG
           </button>
           <button type="button" id="adminLogoutBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-[11px] sm:text-xs text-rose-400 hover:border-rose-500/50 transition-colors text-center">
             LOGOUT
@@ -791,7 +764,7 @@
             <span id="adminTotalProducts" class="badge-pill px-2 py-0.5 rounded font-mono-code text-[11px] shrink-0">0 Item</span>
           </div>
           <button type="button" id="adminRefreshBtn" class="shrink-0 font-mono-code text-[11px] px-2.5 py-1.5 rounded glass-panel text-theme-secondary hover:text-blue-500">
-            ↻ SINKRON
+            SINKRON
           </button>
         </div>
 
@@ -1136,17 +1109,6 @@
     document.getElementById('testimonialLightbox').addEventListener('click', closeTestimonialLightbox);
 
     // =========================================================================
-    // CONTACT COPY HANDLER
-    // =========================================================================
-    document.querySelectorAll('.contact-copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-copy-val');
-        const label = btn.getAttribute('data-copy-label') || 'Disalin';
-        copyText(val, label);
-      });
-    });
-
-    // =========================================================================
     // API CRUD & REALTIME AUTO-SYNC (CLOUDFLARE D1 PROTECTED)
     // =========================================================================
     function handleUnauthorizedSession() {
@@ -1387,7 +1349,6 @@
               ${!isAvailable ? 'disabled' : ''}
               class="open-variant-btn cat-variant-cta w-full py-2.5 sm:py-3 px-4 rounded-lg font-mono-code text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase flex items-center justify-center gap-2 ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}">
               <span>${isAvailable ? 'PILIH VARIAN' : 'STOK HABIS'}</span>
-              ${isAvailable ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>` : ''}
             </button>
           </article>
         `;
@@ -1693,7 +1654,7 @@
       const submitBtn = document.getElementById('adminLoginSubmitBtn');
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'MEMVERIFIKASI KE D1...';
+      submitBtn.textContent = 'MEMVERIFIKASI...';
       errEl.classList.add('hidden');
 
       try {
@@ -1709,13 +1670,13 @@
           sessionStorage.setItem('deepa_admin_token', data.token);
           document.getElementById('adminPinInput').value = '';
           syncAdminViewVisibility();
-          showToast('Login Admin D1 berhasil');
+          showToast('Login Admin berhasil');
         } else {
-          errEl.textContent = data.error || 'PIN salah. Silakan coba lagi.';
+          errEl.textContent = 'Password salah, lu bukan Admin';
           errEl.classList.remove('hidden');
         }
       } catch (err) {
-        errEl.textContent = 'Gagal terhubung ke server Cloudflare Worker.';
+        errEl.textContent = 'Password salah, lu bukan Admin';
         errEl.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
