@@ -66,6 +66,8 @@
       --cat-chip-text: #e2e8f0;
       --cat-price-box-bg: rgba(37, 99, 235, 0.16);
       --cat-price-box-border: rgba(96, 165, 250, 0.34);
+      --cat-accent-solid: #3b82f6;
+      --cat-price-solid: #60a5fa;
     }
 
     html[data-theme="day"] {
@@ -125,6 +127,8 @@
       --cat-chip-text: #1e293b;
       --cat-price-box-bg: #e7eefb;
       --cat-price-box-border: #cbdafa;
+      --cat-accent-solid: #2563eb;
+      --cat-price-solid: #2563eb;
     }
 
     * {
@@ -213,14 +217,8 @@
       background: var(--cat-card-bg);
       border: 1px solid var(--cat-card-border);
       box-shadow: var(--cat-card-shadow);
-      border-radius: 22px;
+      border-radius: 14px;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    @media (min-width: 640px) {
-      .catalog-product-card {
-        border-radius: 26px;
-      }
     }
 
     .catalog-product-card:hover {
@@ -264,14 +262,14 @@
     }
 
     .cat-option-chip:hover {
-      border-color: #4f7df3;
+      border-color: var(--cat-accent-solid);
     }
 
     .cat-option-chip.active {
-      background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
-      border-color: transparent;
+      background: var(--cat-accent-solid);
+      border-color: var(--cat-accent-solid);
       color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
     }
 
     .cat-price-summary {
@@ -279,11 +277,8 @@
       border: 1px solid var(--cat-price-box-border);
     }
 
-    .cat-price-gradient {
-      background: linear-gradient(90deg, #2563eb 0%, #9333ea 52%, #f97316 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .cat-price-solid {
+      color: var(--cat-price-solid);
     }
 
     .badge-pill {
@@ -399,7 +394,7 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 flex justify-center sm:justify-end">
-    <div class="glass-panel px-4 py-2.5 rounded-xl border border-blue-400/40 shadow-lg flex items-center gap-2 text-xs font-mono-code text-theme-primary max-w-full">
+    <div class="glass-panel px-4 py-2.5 rounded-lg border border-blue-400/40 shadow-lg flex items-center gap-2 text-xs font-mono-code text-theme-primary max-w-full">
       <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
       <span id="toastMessage" class="truncate">Disalin ke clipboard</span>
     </div>
@@ -452,39 +447,41 @@
 
   <!-- 2. HALAMAN PENGUNJUNG: HANYA MENAMPILKAN KATALOG PRODUK -->
   <section id="jajanPage" class="hidden max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
-    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4"></div>
   </section>
 
-  <!-- MODAL PILIH VARIAN PRODUK -->
+  <!-- MODAL PILIH VARIAN PRODUK (Radius Kecil, Warna Solid, Paket Default 1P 1U, Tombol BELI, Spasi Rapat) -->
   <div id="variantModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="cat-modal-surface modal-sheet-animate w-full sm:max-w-[440px] rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-7 space-y-4 sm:space-y-5 relative max-h-[90dvh] overflow-y-auto">
-      <div class="w-10 h-1 rounded-full bg-slate-400/35 mx-auto sm:hidden -mt-1 mb-1" aria-hidden="true"></div>
+    <div class="cat-modal-surface modal-sheet-animate w-full sm:max-w-[420px] rounded-t-xl sm:rounded-xl p-4 sm:p-5 space-y-2.5 relative max-h-[90dvh] overflow-y-auto">
+      <div class="w-8 h-1 rounded bg-slate-400/35 mx-auto sm:hidden -mt-0.5 mb-0.5" aria-hidden="true"></div>
 
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
-          <div id="modalProductIcon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#111318] flex items-center justify-center overflow-hidden shrink-0 shadow-sm"></div>
-          <div class="space-y-1 sm:space-y-1.5 min-w-0">
-            <h2 id="modalProductName" class="font-mono-code text-lg sm:text-2xl font-extrabold tracking-tight uppercase text-theme-primary leading-tight truncate">
+      <!-- Baris Atas: Ikon, Nama Produk, Badge Kategori, Tombol Tutup X -->
+      <div class="flex items-start justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div id="modalProductIcon" class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-[#111318] flex items-center justify-center overflow-hidden shrink-0 shadow-sm"></div>
+          <div class="space-y-1 min-w-0">
+            <h2 id="modalProductName" class="font-mono-code text-base sm:text-xl font-extrabold tracking-tight uppercase text-theme-primary leading-tight truncate">
               NETFLIX
             </h2>
-            <span id="modalProductCategory" class="cat-category-pill inline-block px-2.5 sm:px-3 py-0.5 rounded-full font-mono-code text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
+            <span id="modalProductCategory" class="cat-category-pill inline-block px-2 py-0.5 rounded-md font-mono-code text-[10px] font-semibold uppercase tracking-wider">
               STREAMING
             </span>
           </div>
         </div>
 
-        <button type="button" id="closeVariantModalBtn" aria-label="Tutup modal" class="p-2 -mr-1 rounded-xl text-theme-muted hover:text-theme-primary transition-colors shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <button type="button" id="closeVariantModalBtn" aria-label="Tutup modal" class="p-1.5 -mr-1 rounded-lg text-theme-muted hover:text-theme-primary transition-colors shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
         </button>
       </div>
 
-      <div class="cat-desc-box rounded-2xl p-3.5 sm:p-4 space-y-2">
-        <p id="modalProductDesc" class="font-mono-code text-xs sm:text-[13px] leading-relaxed text-theme-secondary whitespace-pre-line">
+      <!-- Kotak Deskripsi -->
+      <div class="cat-desc-box rounded-lg p-2.5 sm:p-3 space-y-1.5">
+        <p id="modalProductDesc" class="font-mono-code text-xs leading-relaxed text-theme-secondary whitespace-pre-line">
           1P 1U Premium Plan
         </p>
-        <button type="button" id="toggleModalDescBtn" class="hidden inline-flex items-center gap-1 font-mono-code text-xs font-semibold text-blue-500 hover:text-blue-400">
+        <button type="button" id="toggleModalDescBtn" class="hidden inline-flex items-center gap-1 font-mono-code text-[11px] font-semibold text-blue-500 hover:text-blue-400">
           <span id="toggleModalDescLabel">Lihat semua</span>
           <svg id="toggleModalDescChevron" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 7.5L10 12.5L15 7.5"/>
@@ -492,34 +489,38 @@
         </button>
       </div>
 
-      <div class="space-y-2">
-        <div class="font-mono-code text-[11px] sm:text-xs font-bold uppercase tracking-wider text-theme-secondary">
+      <!-- PILIH PAKET -->
+      <div class="space-y-1.5">
+        <div class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-theme-secondary">
           PILIH PAKET
         </div>
-        <div id="modalPackageList" class="flex flex-wrap gap-2"></div>
+        <div id="modalPackageList" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <div class="space-y-2">
-        <div class="font-mono-code text-[11px] sm:text-xs font-bold uppercase tracking-wider text-theme-secondary">
+      <!-- PILIH DURASI -->
+      <div class="space-y-1.5">
+        <div class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-theme-secondary">
           PILIH DURASI
         </div>
-        <div id="modalDurationList" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2"></div>
+        <div id="modalDurationList" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5"></div>
       </div>
 
-      <div class="cat-price-summary rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-4">
-        <span class="font-mono-code text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-secondary">
+      <!-- Kotak Ringkasan HARGA -->
+      <div class="cat-price-summary rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-theme-secondary">
           HARGA
         </span>
-        <span id="modalPriceDisplay" class="cat-price-gradient font-mono-code text-xl sm:text-[26px] font-extrabold tracking-tight">
+        <span id="modalPriceDisplay" class="cat-price-solid font-mono-code text-lg sm:text-xl font-extrabold tracking-tight">
           Rp3.000
         </span>
       </div>
 
-      <button type="button" id="modalOrderWhatsappBtn" class="w-full py-3.5 px-4 rounded-2xl bg-[#10b981] hover:bg-[#0ea572] active:scale-[0.99] text-white font-mono-code text-xs sm:text-[13px] font-bold tracking-wider uppercase flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/25 transition-all">
-        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <!-- Tombol Solid Hijau BELI -->
+      <button type="button" id="modalOrderWhatsappBtn" class="w-full py-2.5 px-4 rounded-lg bg-[#10b981] hover:bg-[#0ea572] active:scale-[0.99] text-white font-mono-code text-xs sm:text-[13px] font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.31-5.09-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.16 1.41z"/>
         </svg>
-        <span>BELI LANGSUNG VIA WHATSAPP</span>
+        <span>BELI</span>
       </button>
     </div>
   </div>
@@ -527,9 +528,9 @@
   <!-- 3. HALAMAN KHUSUS ADMIN: KELOLA KATALOG & HARGA -->
   <section id="adminPage" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 space-y-6 sm:space-y-8">
 
-    <div id="adminLoginGate" class="max-w-md mx-auto my-4 sm:my-8 terminal-card rounded-2xl p-5 sm:p-8 space-y-5">
+    <div id="adminLoginGate" class="max-w-md mx-auto my-4 sm:my-8 terminal-card rounded-xl p-5 sm:p-8 space-y-5">
       <div class="space-y-1.5 text-center">
-        <span class="badge-pill inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-mono-code uppercase">
+        <span class="badge-pill inline-flex items-center gap-1.5 px-3 py-0.5 rounded-md text-[11px] font-mono-code uppercase">
           <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
           RESTRICTED AREA
         </span>
@@ -1199,7 +1200,7 @@ untuk label sistem, nomor baris, dan blok kode.`
       }
       return {
         brandName: raw.toUpperCase(),
-        packageLabel: 'REGULER'
+        packageLabel: '1P 1U'
       };
     }
 
@@ -1247,11 +1248,11 @@ untuk label sistem, nomor baris, dan blok kode.`
 
     function buildBrandIconMarkup(brandName, imageUrl, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
       if (imageUrl) {
-        return `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(brandName)}" class="${sizeClass} object-cover rounded-2xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-                <div class="hidden ${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center font-brand-display text-lg sm:text-xl font-black text-red-600">${escapeHtml(brandName.charAt(0) || 'D')}</div>`;
+        return `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(brandName)}" class="${sizeClass} object-cover rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden ${sizeClass} rounded-lg bg-[#111318] flex items-center justify-center font-brand-display text-lg sm:text-xl font-black text-red-600">${escapeHtml(brandName.charAt(0) || 'D')}</div>`;
       }
       if (brandName.includes('NETFLIX')) {
-        return `<div class="${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center shadow-inner">
+        return `<div class="${sizeClass} rounded-lg bg-[#111318] flex items-center justify-center shadow-inner">
                   <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M5 2h3.6l6.8 19.6V2H19v20h-3.6L8.6 2.4V22H5V2z" fill="#E50914"/>
                     <path d="M5 2h3.6l6.8 20h-3.6L5 2z" fill="#B20710"/>
@@ -1259,7 +1260,7 @@ untuk label sistem, nomor baris, dan blok kode.`
                 </div>`;
       }
       const initial = brandName.charAt(0) || 'D';
-      return `<div class="${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center font-brand-display text-lg sm:text-xl font-extrabold brand-store-gradient shadow-inner">
+      return `<div class="${sizeClass} rounded-lg bg-[#111318] flex items-center justify-center font-brand-display text-lg sm:text-xl font-extrabold brand-store-gradient shadow-inner">
                 ${escapeHtml(initial)}
               </div>`;
     }
@@ -1270,7 +1271,7 @@ untuk label sistem, nomor baris, dan blok kode.`
 
       if (groups.length === 0) {
         grid.innerHTML = `
-          <div class="md:col-span-2 catalog-product-card p-8 sm:p-10 text-center space-y-2">
+          <div class="md:col-span-2 catalog-product-card p-6 sm:p-8 text-center space-y-2">
             <p class="font-mono-code text-sm text-theme-primary font-semibold">Belum ada layanan tersedia.</p>
           </div>
         `;
@@ -1283,21 +1284,21 @@ untuk label sistem, nomor baris, dan blok kode.`
         const isAvailable = totalStock > 0;
 
         return `
-          <article class="catalog-product-card p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 relative">
-            <span class="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#facc15]" title="Produk Unggulan" aria-hidden="true">
+          <article class="catalog-product-card p-4 sm:p-5 flex flex-col justify-between gap-3.5 relative">
+            <span class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 text-[#facc15]" title="Produk Unggulan" aria-hidden="true">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
               </svg>
             </span>
 
-            <div class="flex items-center gap-3.5 sm:gap-4 pr-6">
-              ${buildBrandIconMarkup(group.brandName, group.image, 'w-14 h-14 sm:w-16 sm:h-16 shrink-0')}
-              <div class="space-y-1 sm:space-y-1.5 min-w-0">
-                <h2 class="font-mono-code text-lg sm:text-[22px] font-extrabold tracking-tight uppercase text-theme-primary truncate">
+            <div class="flex items-center gap-3.5 pr-6">
+              ${buildBrandIconMarkup(group.brandName, group.image, 'w-14 h-14 sm:w-15 sm:h-15 shrink-0')}
+              <div class="space-y-1 min-w-0">
+                <h2 class="font-mono-code text-lg sm:text-[21px] font-extrabold tracking-tight uppercase text-theme-primary truncate">
                   ${escapeHtml(group.brandName)}
                 </h2>
                 <div>
-                  <span class="cat-category-pill inline-block px-2.5 sm:px-3 py-0.5 rounded-full font-mono-code text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
+                  <span class="cat-category-pill inline-block px-2.5 py-0.5 rounded-md font-mono-code text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
                     ${escapeHtml(group.category)}
                   </span>
                 </div>
@@ -1310,7 +1311,7 @@ untuk label sistem, nomor baris, dan blok kode.`
             <button type="button"
               data-group-key="${escapeHtml(group.key)}"
               ${!isAvailable ? 'disabled' : ''}
-              class="open-variant-btn cat-variant-cta w-full py-3 sm:py-3.5 px-4 rounded-2xl font-mono-code text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase flex items-center justify-center gap-2 ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}">
+              class="open-variant-btn cat-variant-cta w-full py-2.5 sm:py-3 px-4 rounded-lg font-mono-code text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase flex items-center justify-center gap-2 ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}">
               <span>${isAvailable ? 'PILIH VARIAN' : 'STOK HABIS'}</span>
               ${isAvailable ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>` : ''}
             </button>
@@ -1356,7 +1357,7 @@ untuk label sistem, nomor baris, dan blok kode.`
       }
       const activeDuration = durations.find(d => d.key === catalogState.selectedDurationKey) || durations[0];
 
-      document.getElementById('modalProductIcon').innerHTML = buildBrandIconMarkup(group.brandName, selectedItem.image || group.image, 'w-12 h-12 sm:w-14 sm:h-14');
+      document.getElementById('modalProductIcon').innerHTML = buildBrandIconMarkup(group.brandName, selectedItem.image || group.image, 'w-11 h-11 sm:w-12 sm:h-12');
       document.getElementById('modalProductName').textContent = group.brandName;
       document.getElementById('modalProductCategory').textContent = group.category;
 
@@ -1391,7 +1392,7 @@ untuk label sistem, nomor baris, dan blok kode.`
           <button type="button"
             data-pkg-id="${item.id}"
             ${outOfStock ? 'disabled' : ''}
-            class="modal-pkg-btn cat-option-chip ${isActive ? 'active' : ''} px-3.5 sm:px-4 py-2 rounded-xl font-mono-code text-xs font-bold ${outOfStock ? 'opacity-40 cursor-not-allowed' : ''}">
+            class="modal-pkg-btn cat-option-chip ${isActive ? 'active' : ''} px-3 py-1.5 rounded-lg font-mono-code text-xs font-bold ${outOfStock ? 'opacity-40 cursor-not-allowed' : ''}">
             ${escapeHtml(item.packageLabel)}
           </button>
         `;
@@ -1411,7 +1412,7 @@ untuk label sistem, nomor baris, dan blok kode.`
         return `
           <button type="button"
             data-dur-key="${dur.key}"
-            class="modal-dur-btn cat-option-chip ${isActive ? 'active' : ''} px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl font-mono-code text-xs font-semibold text-center">
+            class="modal-dur-btn cat-option-chip ${isActive ? 'active' : ''} px-3 py-1.5 rounded-lg font-mono-code text-xs font-semibold text-center">
             ${escapeHtml(dur.label)}
           </button>
         `;
@@ -1781,8 +1782,8 @@ untuk label sistem, nomor baris, dan blok kode.`
       const grid = document.getElementById('paletteGrid');
       const tokens = PALETTES[state.resolvedTheme] || PALETTES.night;
       grid.innerHTML = tokens.map(token => `
-        <button type="button" data-hex="${token.hex}" class="palette-card glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:-translate-y-0.5 group">
-          <div class="w-full h-10 sm:h-12 rounded-lg mb-2 border border-slate-400/25 shadow-inner" style="background-color: ${token.hex};"></div>
+        <button type="button" data-hex="${token.hex}" class="palette-card glass-panel rounded-lg p-2.5 sm:p-3 text-left hover:-translate-y-0.5 group">
+          <div class="w-full h-10 sm:h-12 rounded-md mb-2 border border-slate-400/25 shadow-inner" style="background-color: ${token.hex};"></div>
           <div class="font-mono-code text-xs font-semibold text-theme-primary group-hover:text-blue-500 transition-colors">${token.hex}</div>
           <div class="text-xs font-medium text-theme-secondary mt-0.5 truncate">${token.name}</div>
           <div class="text-[11px] text-theme-muted truncate">${token.desc}</div>
