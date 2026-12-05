@@ -6,7 +6,7 @@ export async function onRequestPost(context) {
     const inputPin = String(body.pin || '').trim();
 
     if (!inputPin) {
-      return Response.json({ error: 'PIN wajib diisi' }, { status: 400 });
+      return Response.json({ error: 'Password wajib diisi' }, { status: 400 });
     }
 
     const row = await env.DB.prepare(
@@ -14,7 +14,7 @@ export async function onRequestPost(context) {
     ).first();
 
     if (!row || row.value !== inputPin) {
-      return Response.json({ error: 'PIN salah' }, { status: 401 });
+      return Response.json({ error: 'Password salah, lu bukan Admin' }, { status: 401 });
     }
 
     const token = crypto.randomUUID();
