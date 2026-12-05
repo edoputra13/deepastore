@@ -436,7 +436,7 @@
     </div>
   </section>
 
-  <!-- 2. HALAMAN TERPISAH ABOUT: GALERI FOTO BERSIH TANPA TEKS & KOTAK INFO -->
+  <!-- 2. HALAMAN TERPISAH ABOUT: 100% FULL API GOOGLE DRIVE -->
   <section id="aboutPage" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
     <div id="testimonialGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
   </section>
@@ -805,38 +805,12 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI API CLOUDFLARE D1, WHATSAPP ADMIN, TESTIMONI DRIVE, & PIN
+    // KONFIGURASI API CLOUDFLARE D1, FULL API GOOGLE DRIVE, & PIN
     // =========================================================================
     const API_PRODUCTS_URL = '/api/products';
+    const API_TESTIMONIALS_URL = '/api/testimonials';
     const ADMIN_PASSCODE = 'admin123';
     const ADMIN_WHATSAPP = '6281717622225';
-
-    // 23 ID Foto Testimoni Google Drive (Preview publik tanpa login)
-    const GOOGLE_DRIVE_TESTIMONIAL_IDS = [
-      '1wQh4ZU3G_XTc43lmwYW0UQjq7GgrYdFz',
-      '1YHyS-h9rGkG-cjDqCAgYYDOYm_zIQpmh',
-      '1QshHRSiQ8Oq4_XpTtFDUFsNMsJE4BDUJ',
-      '16jpwVqkEFVfUsCLwERGd1Jp6BF5yIC5f',
-      '1uBx4xKOJkbgOBCNXO7hvv1nPylu-Wzd7',
-      '1OAYytiE3wWBZ1xXFTzohkkDItZjk2n4Y',
-      '1wesHAeW7TYuUyZpBawzfRNuSFJIDGrO7',
-      '14DQmh60hcxVYoHzCrwzqj6P8TfYEZSvj',
-      '1Xcxz64UpVE07wdxltPQtjmp731CjLwdU',
-      '1lQFliLkocaOUKQq6L9h-NZ17xumC-NBM',
-      '1WT6FYkl5r43AbhNljimKAZ0kG1IbKaqS',
-      '11xkg9DgnffV4DUdVQ8xH3Yb-JG9XE01t',
-      '1dYCWHakygnMmlRSi9X9BS0oCe2955E3u',
-      '1LlqChZ37PdDHR2oeNWDX4mxeVEDK5KRN',
-      '1rNKTeJFrhL2Pq67RZPOwig8x_6nzPK3A',
-      '1SbczCItldsl1b6zciO-edMIKq_QKAvDq',
-      '1BhKVRl7D5agKbv6IZtPhdoL_PgnZmfGc',
-      '1nComLOJTtmat5cGiB5ss2J2eENY10KAN',
-      '1LWfXrDvSFSEn1dc_I3Cce5ijyVKfJ8Gu',
-      '1ntdcsnfGIu4oNJ7WldHwlIVrbtPAWgjF',
-      '1FMufVhaO5jjHWdKHXXhvOLpWZfUBsDWt',
-      '1134NwwK4sgcN0pOLQs9xhNOTv1bYH5iS',
-      '1OgYBzmHvkJfSw_SVaXvbivENRwPlzZGs'
-    ];
 
     const FALLBACK_PRODUCTS = [
       {
@@ -879,6 +853,9 @@
 
     let catalogState = {
       products: [],
+      testimonialIds: [],
+      isTestimonialsLoading: true,
+      testimonialError: '',
       isDemoMode: false,
       isAdminAuthenticated: sessionStorage.getItem('deepa_admin_auth') === '1',
       modalGroup: null,
@@ -994,17 +971,73 @@
     }
 
     // =========================================================================
-    // GALERI FOTO TESTIMONI BERSIH (TANPA LABEL, TANPA TEKS, TANPA FRAME)
+    // GALERI FOTO TESTIMONI 100% FULL API GOOGLE DRIVE
     // =========================================================================
     function getDrivePublicImageUrl(fileId, width = 800) {
       return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w${width}`;
+    }
+
+    async function fetchTestimonialsFromDrive(silent = false) {
+      if (!silent && catalogState.testimonialIds.length === 0) {
+        catalogState.isTestimonialsLoading = true;
+        catalogState.testimonialError = '';
+        renderTestimonialGallery();
+      }
+
+      try {
+        const res = await fetch(`${API_TESTIMONIALS_URL}?_t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+
+        const fetchedFiles = Array.isArray(data.files) ? data.files : [];
+        const oldJson = JSON.stringify(catalogState.testimonialIds);
+        const newJson = JSON.stringify(fetchedFiles);
+
+        catalogState.isTestimonialsLoading = false;
+        catalogState.testimonialError = '';
+
+        if (oldJson !== newJson || !silent) {
+          catalogState.testimonialIds = fetchedFiles;
+          renderTestimonialGallery();
+        }
+      } catch (err) {
+        catalogState.isTestimonialsLoading = false;
+        if (catalogState.testimonialIds.length === 0) {
+          catalogState.testimonialError = err.message || 'Gagal memuat gambar dari API Google Drive';
+          renderTestimonialGallery();
+        }
+      }
     }
 
     function renderTestimonialGallery() {
       const grid = document.getElementById('testimonialGalleryGrid');
       if (!grid) return;
 
-      grid.innerHTML = GOOGLE_DRIVE_TESTIMONIAL_IDS.map((fileId, idx) => {
+      if (catalogState.isTestimonialsLoading && catalogState.testimonialIds.length === 0) {
+        grid.innerHTML = Array.from({ length: 8 }).map(() => `
+          <div class="catalog-product-card overflow-hidden w-full aspect-[4/5] bg-slate-500/15 animate-pulse"></div>
+        `).join('');
+        return;
+      }
+
+      if (catalogState.testimonialIds.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full catalog-product-card p-6 sm:p-8 text-center space-y-2">
+            <p class="font-mono-code text-xs sm:text-sm text-theme-primary font-semibold">
+              ${catalogState.testimonialError ? escapeHtml(catalogState.testimonialError) : 'Belum ada foto di folder Google Drive.'}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = catalogState.testimonialIds.map((fileId, idx) => {
         const thumbUrl = getDrivePublicImageUrl(fileId, 700);
         return `
           <button type="button"
@@ -1024,7 +1057,7 @@
       grid.querySelectorAll('.testi-card-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-testi-index'));
-          const fileId = GOOGLE_DRIVE_TESTIMONIAL_IDS[idx];
+          const fileId = catalogState.testimonialIds[idx];
           if (!fileId) return;
           openTestimonialLightbox(fileId);
         });
@@ -1723,6 +1756,7 @@
         aboutPageEl.classList.remove('hidden');
         triggerPageAnimation(aboutPageEl);
         renderTestimonialGallery();
+        fetchTestimonialsFromDrive();
       } else if (viewType === 'jajan') {
         jajanPageEl.classList.remove('hidden');
         triggerPageAnimation(jajanPageEl);
@@ -1747,7 +1781,7 @@
     });
 
     applyTheme();
-    renderTestimonialGallery();
+    fetchTestimonialsFromDrive();
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       switchNavigation('admin');
@@ -1756,8 +1790,12 @@
     }
 
     setInterval(() => {
+      const isAboutOpen = !aboutPageEl.classList.contains('hidden');
       const isJajanOpen = !jajanPageEl.classList.contains('hidden');
       const isAdminOpen = !adminPageEl.classList.contains('hidden');
+      if (isAboutOpen) {
+        fetchTestimonialsFromDrive(true);
+      }
       if (isJajanOpen || isAdminOpen) {
         fetchProducts(true);
       }
