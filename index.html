@@ -1,1359 +1,2007 @@
 <!DOCTYPE html>
-<html lang="id" class="transition-colors duration-1000">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
-    <title>Deepa Store - Selected Work</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Cinzel"', 'serif'],
-                        mono: ['"Space Mono"', 'monospace'],
-                        sans: ['Inter', 'sans-serif'],
-                        futuristic: ['"Orbitron"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEEPA STORE · Gemini Neon</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #121738;
+      --bg-gradient:
+        radial-gradient(ellipse 75% 55% at 12% 8%, rgba(25, 65, 138, 0.85) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 88% 12%, rgba(92, 42, 118, 0.72) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 55% at 80% 72%, rgba(56, 30, 88, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 60% at 18% 88%, rgba(20, 40, 95, 0.85) 0%, transparent 65%);
+      --header-bg: rgba(18, 23, 56, 0.78);
+      --header-border: rgba(255, 255, 255, 0.1);
+      --terminal-bg: rgba(13, 15, 38, 0.88);
+      --terminal-header-bg: rgba(17, 20, 48, 0.92);
+      --terminal-border: rgba(120, 140, 195, 0.22);
+      --terminal-shadow: 0 24px 60px -15px rgba(5, 8, 25, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --glass-bg: rgba(16, 20, 48, 0.65);
+      --glass-border: rgba(120, 140, 195, 0.18);
+      --input-bg: #0d0f26;
+      --input-border: rgba(255, 255, 255, 0.15);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --line-num: #475569;
+      --code-text: rgba(226, 232, 240, 0.92);
+      --code-heading: #60a5fa;
+      --code-hover: rgba(255, 255, 255, 0.03);
+      --badge-bg: rgba(30, 58, 138, 0.32);
+      --badge-border: rgba(96, 165, 250, 0.35);
+      --badge-text: #7dd3fc;
+      --nav-active-bg: rgba(255, 255, 255, 0.08);
+      --nav-active-border: rgba(148, 163, 184, 0.25);
+      --preset-active-bg: rgba(66, 133, 244, 0.16);
+      --preset-active-border: rgba(96, 165, 250, 0.5);
+      --preset-active-text: #93c5fd;
+      --divider-color: rgba(255, 255, 255, 0.1);
+      --neon-grad: linear-gradient(90deg, #4285f4 0%, #9b72cb 35%, #d96570 68%, #f48c55 100%);
+      --store-grad: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 38%, #d946ef 68%, #f97316 100%);
+      --brand-solid: #f8fafc;
+      --dino-outline: #090d1f;
 
-    <style>
-        .bg-layer { transition: opacity 1.5s ease-in-out; }
-        .curtain { transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); }
-        .curtain-up { transform: translateY(-100%); }
-        .curtain-down { transform: translateY(100%); }
+      /* Katalog Card & Modal Tokens (Dark Mode) */
+      --cat-card-bg: rgba(17, 22, 54, 0.92);
+      --cat-card-border: rgba(99, 130, 210, 0.24);
+      --cat-card-shadow: 0 18px 42px -12px rgba(4, 7, 24, 0.72);
+      --cat-pill-bg: rgba(37, 99, 235, 0.2);
+      --cat-pill-border: rgba(96, 165, 250, 0.38);
+      --cat-pill-text: #7dd3fc;
+      --cat-cta-bg: rgba(37, 99, 235, 0.16);
+      --cat-cta-border: rgba(96, 165, 250, 0.36);
+      --cat-cta-text: #93c5fd;
+      --cat-cta-hover: rgba(37, 99, 235, 0.28);
+      --cat-modal-bg: #111636;
+      --cat-box-bg: rgba(11, 14, 36, 0.78);
+      --cat-box-border: rgba(120, 140, 195, 0.2);
+      --cat-chip-bg: #161c45;
+      --cat-chip-border: rgba(120, 140, 195, 0.26);
+      --cat-chip-text: #e2e8f0;
+      --cat-price-box-bg: rgba(37, 99, 235, 0.16);
+      --cat-price-box-border: rgba(96, 165, 250, 0.34);
+    }
 
-        /* Cosmic Neon Day & Night Backgrounds */
-        #bg-day {
-            background-color: #f4f7fc;
-            background-image:
-                radial-gradient(ellipse 75% 55% at 12% 8%, rgba(59, 130, 246, 0.18) 0%, transparent 65%),
-                radial-gradient(ellipse 65% 50% at 88% 12%, rgba(168, 85, 247, 0.15) 0%, transparent 65%),
-                radial-gradient(ellipse 70% 55% at 80% 72%, rgba(244, 140, 85, 0.13) 0%, transparent 65%),
-                radial-gradient(ellipse 80% 60% at 18% 88%, rgba(56, 189, 248, 0.15) 0%, transparent 65%);
-        }
-        #bg-night {
-            background-color: #121738;
-            background-image:
-                radial-gradient(ellipse 75% 55% at 12% 8%, rgba(25, 65, 138, 0.88) 0%, transparent 65%),
-                radial-gradient(ellipse 65% 50% at 88% 12%, rgba(92, 42, 118, 0.75) 0%, transparent 65%),
-                radial-gradient(ellipse 70% 55% at 80% 72%, rgba(56, 30, 88, 0.58) 0%, transparent 65%),
-                radial-gradient(ellipse 80% 60% at 18% 88%, rgba(20, 40, 95, 0.88) 0%, transparent 65%);
-        }
+    html[data-theme="day"] {
+      --bg-base: #eef3fb;
+      --bg-gradient:
+        radial-gradient(ellipse 75% 55% at 12% 8%, rgba(59, 130, 246, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 88% 12%, rgba(168, 85, 247, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 55% at 80% 72%, rgba(244, 140, 85, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 60% at 18% 88%, rgba(56, 189, 248, 0.14) 0%, transparent 65%);
+      --header-bg: rgba(255, 255, 255, 0.85);
+      --header-border: rgba(15, 23, 42, 0.08);
+      --terminal-bg: rgba(255, 255, 255, 0.94);
+      --terminal-header-bg: rgba(241, 245, 249, 0.95);
+      --terminal-border: rgba(59, 130, 246, 0.18);
+      --terminal-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --glass-bg: rgba(255, 255, 255, 0.8);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --input-bg: #ffffff;
+      --input-border: rgba(15, 23, 42, 0.14);
+      --text-primary: #111827;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --line-num: #94a3b8;
+      --code-text: #1e293b;
+      --code-heading: #2563eb;
+      --code-hover: rgba(37, 99, 235, 0.04);
+      --badge-bg: rgba(219, 234, 254, 0.85);
+      --badge-border: rgba(59, 130, 246, 0.35);
+      --badge-text: #1d4ed8;
+      --nav-active-bg: rgba(37, 99, 235, 0.1);
+      --nav-active-border: rgba(37, 99, 235, 0.25);
+      --preset-active-bg: rgba(37, 99, 235, 0.12);
+      --preset-active-border: rgba(37, 99, 235, 0.45);
+      --preset-active-text: #1d4ed8;
+      --divider-color: rgba(15, 23, 42, 0.1);
+      --neon-grad: linear-gradient(90deg, #2563eb 0%, #7c3aed 35%, #db2777 68%, #ea580c 100%);
+      --store-grad: linear-gradient(90deg, #2563eb 0%, #7c3aed 38%, #c026d3 68%, #ea580c 100%);
+      --brand-solid: #0b132b;
+      --dino-outline: #1e293b;
 
-        .neon-gradient-text {
-            background: linear-gradient(90deg, #2563eb 0%, #7c3aed 35%, #db2777 68%, #ea580c 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .dark .neon-gradient-text {
-            background: linear-gradient(90deg, #4285f4 0%, #9b72cb 35%, #d96570 68%, #f48c55 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+      /* Katalog Card & Modal Tokens (Light Mode - Persis Referensi) */
+      --cat-card-bg: #f8fafd;
+      --cat-card-border: #e5ecf6;
+      --cat-card-shadow: 0 14px 36px -10px rgba(30, 58, 138, 0.09);
+      --cat-pill-bg: #e4eeff;
+      --cat-pill-border: #cde0ff;
+      --cat-pill-text: #2563eb;
+      --cat-cta-bg: #e8effd;
+      --cat-cta-border: #c5d7fb;
+      --cat-cta-text: #2563eb;
+      --cat-cta-hover: #dbe7fc;
+      --cat-modal-bg: #f8fafd;
+      --cat-box-bg: #ffffff;
+      --cat-box-border: #e5ecf6;
+      --cat-chip-bg: #ffffff;
+      --cat-chip-border: #dce5f2;
+      --cat-chip-text: #1e293b;
+      --cat-price-box-bg: #e7eefb;
+      --cat-price-box-border: #cbdafa;
+    }
 
-        .typing-cursor {
-            display: inline-block; width: 8px; height: 1.2em;
-            background-color: currentColor; vertical-align: middle;
-            animation: blink 1s step-end infinite;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
+    * {
+      box-sizing: border-box;
+    }
 
-        .view-section { transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .modal-enter { opacity: 0; transform: scale(0.95) translateY(10px); }
-        .modal-enter-active {
-            opacity: 1; transform: scale(1) translateY(0);
-            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-        }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
 
-        .futuristic-card {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(59, 130, 246, 0.18);
-            box-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-        }
-        .dark .futuristic-card {
-            background: rgba(13, 15, 38, 0.88);
-            border: 1px solid rgba(120, 140, 195, 0.24);
-            box-shadow: 0 24px 60px -15px rgba(5, 8, 25, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
-        /* CLEAN FLAT OBSIDIAN & GOLD ROYAL CARD (ADAPTIVE DAY/NIGHT) */
-        .royal-card-frame {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(239, 246, 255, 0.95) 55%, rgba(245, 243, 255, 0.96) 100%);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(217, 119, 6, 0.32);
-            box-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.15);
-        }
-        .dark .royal-card-frame {
-            background: linear-gradient(160deg, rgba(13, 15, 38, 0.94) 0%, rgba(25, 34, 82, 0.92) 55%, rgba(13, 15, 38, 0.96) 100%);
-            border: 1px solid rgba(251, 191, 36, 0.32);
-            box-shadow: 0 24px 60px -15px rgba(5, 8, 25, 0.8);
-        }
+    .font-brand-display {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.06em;
+    }
 
-        .royal-gold-shimmer {
-            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 45%, #d97706 100%);
-        }
+    .brand-solid-text {
+      color: var(--brand-solid);
+      transition: color 0.35s ease;
+    }
 
-        /* STAMP TIER GRADIENTS */
-        .tier-bronze { background: linear-gradient(145deg, #d97706 0%, #b45309 60%, #78350f 100%); }
-        .tier-silver { background: linear-gradient(145deg, #cbd5e1 0%, #94a3b8 60%, #475569 100%); }
-        .tier-gold { background: linear-gradient(145deg, #fbbf24 0%, #d97706 60%, #92400e 100%); }
-        .tier-gift {
-            background: linear-gradient(145deg, #059669 0%, #047857 60%, #064e3b 100%);
-            border: 1px solid rgba(252, 211, 77, 0.8) !important;
-        }
+    .brand-store-gradient {
+      background: var(--store-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
-        .platform-item {
-            position: relative; overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .platform-item::before {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(120deg, transparent, rgba(66, 133, 244, 0.12), transparent);
-            transform: translateX(-100%); transition: transform 0.6s ease;
-        }
-        .platform-item:hover::before { transform: translateX(100%); }
+    .neon-gradient-text {
+      background: var(--neon-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
-        @keyframes floatDown {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(5px); }
-        }
-        .animate-float-down {
-            animation: floatDown 2s ease-in-out infinite;
-        }
+    .site-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+      backdrop-filter: blur(12px);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
 
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 4px; }
-    </style>
+    .terminal-card {
+      background: var(--terminal-bg);
+      border: 1px solid var(--terminal-border);
+      box-shadow: var(--terminal-shadow);
+      backdrop-filter: blur(16px);
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .terminal-header {
+      background: var(--terminal-header-bg);
+      border-bottom: 1px solid var(--divider-color);
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      transition: background-color 0.35s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    /* Katalog Card Style sesuai referensi */
+    .catalog-product-card {
+      background: var(--cat-card-bg);
+      border: 1px solid var(--cat-card-border);
+      box-shadow: var(--cat-card-shadow);
+      border-radius: 26px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .catalog-product-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.42);
+    }
+
+    .cat-category-pill {
+      background: var(--cat-pill-bg);
+      border: 1px solid var(--cat-pill-border);
+      color: var(--cat-pill-text);
+    }
+
+    .cat-variant-cta {
+      background: var(--cat-cta-bg);
+      border: 1px solid var(--cat-cta-border);
+      color: var(--cat-cta-text);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .cat-variant-cta:hover {
+      background: var(--cat-cta-hover);
+    }
+
+    .cat-modal-surface {
+      background: var(--cat-modal-bg);
+      border: 1px solid var(--cat-card-border);
+      box-shadow: 0 28px 70px -15px rgba(10, 15, 35, 0.55);
+    }
+
+    .cat-desc-box {
+      background: var(--cat-box-bg);
+      border: 1px solid var(--cat-box-border);
+    }
+
+    .cat-option-chip {
+      background: var(--cat-chip-bg);
+      border: 1px solid var(--cat-chip-border);
+      color: var(--cat-chip-text);
+      transition: all 0.16s ease;
+    }
+
+    .cat-option-chip:hover {
+      border-color: #4f7df3;
+    }
+
+    .cat-option-chip.active {
+      background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(59, 130, 246, 0.45);
+    }
+
+    .cat-price-summary {
+      background: var(--cat-price-box-bg);
+      border: 1px solid var(--cat-price-box-border);
+    }
+
+    .cat-price-gradient {
+      background: linear-gradient(90deg, #2563eb 0%, #9333ea 52%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge-pill {
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--badge-text);
+    }
+
+    .theme-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-primary);
+    }
+
+    .nav-btn {
+      color: var(--text-muted);
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      color: var(--text-primary);
+      background: var(--nav-active-bg);
+      border-color: var(--nav-active-border);
+    }
+
+    .preset-tab {
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      background: var(--glass-bg);
+    }
+
+    .preset-tab.active {
+      background: var(--preset-active-bg);
+      border-color: var(--preset-active-border);
+      color: var(--preset-active-text);
+    }
+
+    .mode-pill-btn {
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .mode-pill-btn.active {
+      background: var(--preset-active-bg);
+      color: var(--preset-active-text);
+      border-color: var(--preset-active-border);
+    }
+
+    .divider-top {
+      border-top: 1px solid var(--divider-color);
+    }
+
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-secondary { color: var(--text-secondary); }
+    .text-theme-muted { color: var(--text-muted); }
+    .code-line-row:hover { background: var(--code-hover); }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: #3b82f6;
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .dino-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-animate {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
 </head>
-<body class="antialiased overflow-x-hidden font-sans select-none text-slate-900 dark:text-slate-100 min-h-dvh w-full flex flex-col justify-between bg-[#f4f7fc] dark:bg-[#121738]">
+<body class="antialiased selection:bg-blue-500/30">
 
-    <!-- Loading Screen Curtains -->
-    <div id="loader-top" class="fixed top-0 left-0 w-full h-1/2 bg-[#0d0f26] z-[100] curtain flex items-end justify-center pb-1 shadow-2xl">
-        <span class="text-white font-futuristic font-bold text-4xl sm:text-5xl tracking-[0.2em] sm:tracking-[0.3em] overflow-hidden translate-y-[50%]">DEEPA</span>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="glass-panel px-4 py-2.5 rounded-lg border border-blue-400/40 shadow-lg flex items-center gap-2 text-xs font-mono-code text-theme-primary">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Disalin ke clipboard</span>
     </div>
-    <div id="loader-bottom" class="fixed bottom-0 left-0 w-full h-1/2 bg-[#0d0f26] z-[100] curtain flex items-start justify-center pt-1 shadow-2xl">
-        <span class="neon-gradient-text font-futuristic font-bold text-4xl sm:text-5xl tracking-[0.2em] sm:tracking-[0.3em] overflow-hidden -translate-y-[50%]">STORE</span>
-    </div>
+  </div>
 
-    <!-- Background Gradients (Auto Day / Night) -->
-    <div id="bg-day" class="bg-layer fixed inset-0 min-h-[100lvh] opacity-100 dark:opacity-0 -z-30"></div>
-    <div id="bg-night" class="bg-layer fixed inset-0 min-h-[100lvh] opacity-0 dark:opacity-100 -z-30"></div>
-    <div id="ambient-glow" class="fixed inset-0 min-h-[100lvh] pointer-events-none opacity-0 transition-opacity duration-700 -z-20 bg-[radial-gradient(circle_at_center,rgba(66,133,244,0.16)_0%,transparent_70%)]"></div>
-
-    <!-- Canvas Efek Burung Terbang -->
-    <canvas id="sky-canvas" class="fixed inset-0 min-h-[100lvh] pointer-events-none -z-10"></canvas>
-
-    <!-- Header Navigation -->
-    <header class="w-full pt-4 pb-2 px-4 md:p-8 flex justify-between items-center z-50 font-mono text-[10px] md:text-xs uppercase tracking-widest transition-colors duration-1000 pointer-events-auto shrink-0 gap-2">
-        <div class="hidden lg:flex items-center gap-2 w-1/4 text-left text-slate-600 dark:text-slate-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-            <span>INDONESIA</span>
-        </div>
-        
-        <div class="w-full lg:w-2/4 flex justify-center">
-            <nav id="main-nav" class="flex items-center gap-3.5 sm:gap-6 md:gap-7 w-full sm:w-auto justify-center bg-white/75 dark:bg-[#0d0f26]/80 backdrop-blur-xl border border-blue-200/60 dark:border-slate-700/60 px-5 sm:px-8 py-2 md:py-2.5 rounded-full shadow-[0_8px_32px_0_rgba(30,58,138,0.12)] dark:shadow-[0_8px_32px_0_rgba(5,8,25,0.6)] transition-all duration-300">
-                <a href="javascript:void(0)" onclick="switchView('home')" data-nav="home" class="nav-link font-sans text-xs md:text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-white transition-colors">Home</a>
-                <a href="javascript:void(0)" onclick="switchView('about')" data-nav="about" class="nav-link font-sans text-xs md:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors">About</a>
-                <a href="javascript:void(0)" onclick="switchView('jajan')" data-nav="jajan" class="nav-link font-sans text-xs md:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors">Jajan</a>
-                <a href="javascript:void(0)" onclick="switchView('contact')" data-nav="contact" class="nav-link font-sans text-xs md:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors">Contact</a>
-            </nav>
-        </div>
-        
-        <div class="hidden lg:flex items-center justify-end gap-2.5 w-1/4 text-right text-slate-600 dark:text-slate-300">
-            <span class="current-date-display"></span>
-            <button type="button" id="theme-cycle-btn" onclick="cycleManualTheme()" title="Klik untuk ganti mode (Auto / Siang / Malam)" class="px-2 py-1 rounded-md bg-white/70 dark:bg-[#0d0f26]/80 border border-blue-200/70 dark:border-slate-700/70 text-[10px] font-bold tracking-wider hover:border-blue-400 transition-colors">
-                AUTO
-            </button>
-        </div>
-    </header>
-
-    <!-- MAIN VIEW CONTAINER -->
-    <div class="relative z-40 flex-1 flex flex-col justify-center items-center w-full px-2 sm:px-4 py-2">
-
-        <!-- 1. HOME VIEW -->
-        <main id="home-view" class="view-section flex flex-col items-center justify-center text-center">
-            <div class="flex items-center gap-1 mb-3 md:mb-4 font-mono text-[10px] sm:text-xs md:text-sm tracking-widest uppercase transition-colors duration-1000 h-6 text-blue-700 dark:text-blue-300">
-                <span id="typing-text"></span><span class="typing-cursor"></span>
-            </div>
-            
-            <h1 class="font-futuristic font-black text-4xl sm:text-6xl md:text-8xl lg:text-9xl leading-[1.1] text-center tracking-wide sm:tracking-wider">
-                <span class="text-slate-900 dark:text-white">DEEPA</span>
-                <span class="neon-gradient-text">STORE</span>
-            </h1>
-
-            <!-- 4-Color Neon Accent Bar -->
-            <div class="flex items-center gap-2 mt-5" aria-hidden="true">
-                <span class="w-6 h-1 rounded-full bg-[#4285f4]"></span>
-                <span class="w-6 h-1 rounded-full bg-[#ea4335]"></span>
-                <span class="w-6 h-1 rounded-full bg-[#fbbc05]"></span>
-                <span class="w-6 h-1 rounded-full bg-[#34a853]"></span>
-            </div>
-        </main>
-
-        <!-- 2. ABOUT VIEW (ROYAL LOYALTY CARD & TESTIMONI) -->
-        <section id="about-view" class="view-section hidden w-full mx-auto font-mono py-2 flex flex-col items-center max-h-[82vh] overflow-y-auto px-0">
-            
-            <!-- A. GERBANG LOGIN MEMBER -->
-            <div id="member-auth-card" class="royal-card-frame w-full max-w-[320px] mx-auto rounded-2xl p-5 relative overflow-hidden text-center text-slate-900 dark:text-slate-100 shrink-0">
-                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#4285f4] via-[#9b72cb] to-[#f48c55]"></div>
-
-                <div class="w-10 h-10 rounded-xl royal-gold-shimmer text-slate-950 flex items-center justify-center mx-auto mb-3 border border-amber-200/50">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-                    </svg>
-                </div>
-
-                <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-[8px] font-bold uppercase tracking-[0.2em] mb-1.5">
-                    DEEPA LOYALTY
-                </div>
-
-                <h2 class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic mb-4">Member Access</h2>
-
-                <form onsubmit="handleMemberLogin(event)" class="space-y-3 text-left text-xs">
-                    <div>
-                        <label class="block font-bold mb-1 text-amber-700 dark:text-amber-200/90 uppercase text-[9px] tracking-widest">Username</label>
-                        <div class="relative">
-                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">@</span>
-                            <input type="text" id="member-login-user" required autocomplete="off" placeholder="username" class="w-full pl-8 pr-3.5 py-2 rounded-xl bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700/80 text-[11px] focus:outline-none focus:border-blue-500 dark:focus:border-amber-400 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition-colors">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block font-bold mb-1 text-amber-700 dark:text-amber-200/90 uppercase text-[9px] tracking-widest">Password</label>
-                        <div class="relative">
-                            <input type="password" id="member-login-pass" required autocomplete="off" placeholder="••••••••" class="w-full px-3.5 py-2 pr-9 rounded-xl bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700/80 text-[11px] focus:outline-none focus:border-blue-500 dark:focus:border-amber-400 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition-colors">
-                            <button type="button" onclick="toggleMemberPass('member-login-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-500 transition-colors">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="member-login-error" class="text-rose-600 dark:text-rose-300 text-[9px] hidden font-bold text-center bg-rose-500/15 border border-rose-500/35 py-1.5 px-2.5 rounded-lg"></div>
-
-                    <button type="submit" id="member-login-btn" class="w-full py-2.5 royal-gold-shimmer hover:brightness-105 text-slate-950 font-black uppercase tracking-widest rounded-xl transition-all text-[10px]">
-                        MASUK
-                    </button>
-                </form>
-
-                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700/60 text-[9px] text-slate-500 dark:text-slate-400">
-                    Belum terdaftar member? 
-                    <a href="https://wa.me/6281717622225?text=Halo%20Admin%20Deepa%20Store,%20saya%20ingin%20membuat%20akun%20member%20Royal%20Stamp%20Card." target="_blank" class="text-amber-600 dark:text-amber-300 font-bold hover:underline">Daftar via Admin</a>
-                </div>
-            </div>
-
-            <!-- B. ROYAL STAMP CARD PRIBADI MEMBER -->
-            <div id="member-stamp-dashboard" class="hidden royal-card-frame w-full max-w-[360px] mx-auto rounded-2xl p-4 relative overflow-hidden text-slate-900 dark:text-slate-100 shrink-0">
-                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#4285f4] via-[#9b72cb] to-[#f48c55]"></div>
-
-                <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-200 dark:border-slate-700/70">
-                    <div class="flex items-center gap-2 text-left min-w-0">
-                        <div class="w-8 h-8 rounded-lg royal-gold-shimmer text-slate-950 flex items-center justify-center shrink-0 border border-amber-200/50">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <h2 class="text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wide font-futuristic whitespace-nowrap">Royal Card</h2>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[7px] font-bold uppercase border border-amber-500/30 shrink-0">LOYALTY</span>
-                            </div>
-                            <p class="text-[9px] text-amber-700 dark:text-amber-200/90 font-bold truncate">
-                                @<span id="active-member-username">member</span>
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button onclick="toggleMemberChangePassModal(true)" title="Ubah Password" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-amber-700 dark:text-amber-300 text-[8px] font-bold border border-amber-500/25 transition-colors whitespace-nowrap">
-                            Ubah Pass
-                        </button>
-                        <button onclick="handleMemberLogout()" title="Keluar Akun" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-300 text-[8px] font-bold border border-rose-500/30 transition-colors whitespace-nowrap">
-                            Keluar
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between text-[8px] mb-1">
-                    <span class="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Koleksi Lencana</span>
-                    <span class="font-black text-slate-900 dark:text-white">
-                        <span id="stamp-count-text" class="text-amber-600 dark:text-amber-400 text-[11px]">0</span><span class="text-slate-400">/10</span>
-                    </span>
-                </div>
-
-                <div class="w-full h-1 bg-slate-200 dark:bg-slate-950/80 rounded-full overflow-hidden mb-3 border border-slate-300 dark:border-slate-800">
-                    <div id="stamp-progress-bar" class="h-full royal-gold-shimmer rounded-full transition-all duration-500" style="width: 0%;"></div>
-                </div>
-
-                <div id="stamp-grid" class="grid grid-cols-5 gap-1.5 mb-3"></div>
-
-                <p class="text-[8px] text-slate-500 dark:text-slate-400 text-center mb-2.5 leading-snug">
-                    Masukkan kode <span class="text-amber-600 dark:text-amber-300 font-bold">DEEPA-XXXXXX</span> dari transaksi Anda.
-                </p>
-
-                <div class="space-y-1.5 text-xs">
-                    <div class="flex gap-1.5">
-                        <input type="text" id="claim-stamp-input" autocomplete="off" placeholder="DEEPA-XXXXXX" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700/80 text-[10px] uppercase tracking-widest focus:outline-none focus:border-blue-500 dark:focus:border-amber-400 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500">
-                        <button onclick="claimCustomerStamp()" id="claim-stamp-btn" class="px-3 py-1.5 royal-gold-shimmer hover:brightness-105 text-slate-950 font-black rounded-lg transition-all text-[9px] uppercase tracking-wider shrink-0">
-                            Redeem
-                        </button>
-                    </div>
-                    <div id="stamp-msg" class="text-[8px] font-bold hidden py-1 px-2 rounded-lg text-center"></div>
-                </div>
-
-                <div id="reward-section" class="mt-2.5 hidden">
-                    <button onclick="redeemStampReward()" class="w-full py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-black uppercase tracking-widest rounded-lg text-[9px] transition-colors flex items-center justify-center gap-1.5">
-                        <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
-                        Klaim Hadiah 10 Stamp via WhatsApp
-                    </button>
-                </div>
-
-                <div id="member-change-pass-panel" class="hidden mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700/70 text-left">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <h3 class="text-[9px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">Ubah Password</h3>
-                        <button type="button" onclick="toggleMemberChangePassModal(false)" class="text-[8px] text-slate-400 hover:text-rose-500 font-bold">Batal ✕</button>
-                    </div>
-                    <form onsubmit="handleMemberChangePassword(event)" class="space-y-1.5 text-xs">
-                        <input type="password" id="member-old-pass" required autocomplete="off" placeholder="Password lama..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-slate-900 dark:text-white">
-                        <input type="password" id="member-new-pass" required autocomplete="off" placeholder="Password baru (min 4 karakter)..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-slate-900 dark:text-white">
-                        <input type="password" id="member-confirm-pass" required autocomplete="off" placeholder="Konfirmasi password baru..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-slate-900 dark:text-white">
-                        <div id="member-cp-msg" class="text-[8px] font-bold hidden py-1 px-2 rounded-lg text-center"></div>
-                        <button type="submit" class="w-full py-1.5 royal-gold-shimmer text-slate-950 font-black uppercase tracking-wider rounded-lg text-[9px] transition-all">
-                            Simpan Password
-                        </button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- C. TANDA PANAH KE BAWAH TANPA LINGKARAN (TEKS: TESTIMONI) -->
-            <div class="mt-4 flex flex-col items-center shrink-0">
-                <button type="button" onclick="toggleTestimonialsSection()" id="testi-arrow-btn" title="TESTIMONI" class="group flex flex-col items-center gap-1 focus:outline-none">
-                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-700/80 dark:text-slate-200/75 group-hover:text-blue-600 dark:group-hover:text-white transition-colors">
-                        TESTIMONI
-                    </span>
-                    <div class="flex items-center justify-center text-slate-800 dark:text-white transition-all duration-300 animate-float-down pt-0.5">
-                        <svg id="testi-arrow-icon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </div>
-                </button>
-            </div>
-
-            <!-- D. GALERI TESTIMONI GOOGLE DRIVE -->
-            <div id="testimoni-section" class="hidden w-full max-w-4xl mx-auto mt-3.5 transition-all duration-500">
-                <div class="futuristic-card rounded-xl p-2 sm:p-2.5">
-                    <div class="flex items-center justify-between px-1 mb-2 pb-1.5 border-b border-slate-200/80 dark:border-slate-700/60">
-                        <h3 class="text-[11px] sm:text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic">TESTIMONI</h3>
-                        <span id="testi-count-badge" class="px-2 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-700 dark:text-blue-300 text-[9px] font-bold">
-                            0 Foto
-                        </span>
-                    </div>
-
-                    <div id="testimoni-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. JAJAN CATALOG VIEW -->
-        <div id="jajan-view" class="view-section hidden w-full max-w-4xl mx-auto font-mono max-h-[75vh] overflow-y-auto px-2 py-4">
-            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 justify-center"></div>
-        </div>
-
-        <!-- 4. CONTACT VIEW -->
-        <div id="contact-view" class="view-section hidden w-full max-w-[460px] mx-auto font-mono text-center">
-            <div class="futuristic-card rounded-xl p-5 sm:p-6 relative overflow-hidden">
-                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#4285f4] via-[#9b72cb] to-[#f48c55]"></div>
-                <div class="absolute -top-14 -right-14 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-14 -left-14 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="relative flex items-center justify-center mb-4">
-                    <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic">Hubungi Kami</h2>
-                    
-                    <button type="button" onclick="window.location.href='admin.html'" title="Admin Panel" class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-300/40 dark:border-blue-500/30 transition-all hover:scale-105 z-20">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                        </svg>
-                    </button>
-                </div>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <a href="https://wa.me/6281717622225" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-emerald-500/10 dark:bg-emerald-950/25 border border-emerald-500/30 hover:border-emerald-400 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-all text-left group">
-                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/25 group-hover:scale-105 transition-transform">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-slate-900 dark:text-white leading-tight">WhatsApp</div>
-                            <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium truncate">Chat Admin Cepat</div>
-                        </div>
-                    </a>
-
-                    <a href="https://instagram.com/deepastore_id" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-pink-500/10 dark:bg-pink-950/25 border border-pink-500/30 hover:border-pink-400 hover:shadow-[0_0_15px_rgba(236,72,153,0.2)] transition-all text-left group">
-                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-pink-500/25 group-hover:scale-105 transition-transform">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-slate-900 dark:text-white leading-tight">Instagram</div>
-                            <div class="text-[10px] text-pink-600 dark:text-pink-400 font-medium truncate">@deepastore_id</div>
-                        </div>
-                    </a>
-
-                    <a href="https://x.com/yondezz" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-slate-500/10 dark:bg-slate-800/40 border border-slate-400/25 hover:border-slate-400 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all text-left group">
-                        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-md shadow-black/25 border border-slate-700 group-hover:scale-105 transition-transform">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-slate-900 dark:text-white leading-tight">X (Twitter)</div>
-                            <div class="text-[10px] text-slate-600 dark:text-slate-400 font-medium truncate">@yondezz</div>
-                        </div>
-                    </a>
-
-                    <a href="https://deeaps.store" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-blue-500/10 dark:bg-blue-950/25 border border-blue-500/30 hover:border-blue-400 hover:shadow-[0_0_15px_rgba(66,133,244,0.2)] transition-all text-left group">
-                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zM4 12c0-.968.182-1.895.512-2.75h3.045c-.195.856-.307 1.765-.307 2.75s.112 1.894.307 2.75H4.512C4.182 13.895 4 12.968 4 12zm2.072 4.75h3.195c.571 1.253 1.343 2.373 2.269 3.298C7.94 19.349 6.368 18.283 6.072 16.75zm3.195-9.5H6.072c.296-1.533 1.868-2.599 5.464-3.298-.926.925-1.698 2.045-2.269 3.298zm2.733 9.75c-.88-.946-1.611-2.072-2.135-3.25h4.27c-.524 1.178-1.255 2.304-2.135 3.25zm0-10c.88.946 1.611 2.072 2.135 3.25H9.805c.524-1.178 1.255-2.304 2.135-3.25zm3.928 6.75c0-.985-.112-1.894-.307-2.75h3.045c.33.855.512 1.782.512 2.75s-.182 1.895-.512 2.75h-3.045c.195-.856.307-1.765.307-2.75zm.307-4.75h3.195c-.296-1.533-1.868-2.599-5.464-3.298.926.925 1.698 2.045 2.269 3.298zm2.269 6.75h-3.195c.571 1.253 1.343 2.373 2.269 3.298 1.596-.599 3.168-1.665 3.464-3.198z"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-slate-900 dark:text-white leading-tight">Website</div>
-                            <div class="text-[10px] text-blue-600 dark:text-blue-400 font-medium truncate">deeaps.store</div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Footer Tanggal Mobile + Switcher Mode -->
-    <footer class="lg:hidden w-full py-3 px-4 flex items-center justify-center gap-3 z-40 font-mono text-[9px] uppercase tracking-widest opacity-80 shrink-0">
-        <span class="current-date-display"></span>
-        <button type="button" id="theme-cycle-btn-mobile" onclick="cycleManualTheme()" class="px-2 py-0.5 rounded bg-white/70 dark:bg-[#0d0f26]/80 border border-blue-200/70 dark:border-slate-700/70 text-[9px] font-bold">
-            AUTO
+  <!-- Top Navigation Bar + Auto Day/Night Switcher -->
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <nav class="flex items-center gap-1 sm:gap-2 font-mono-code text-[11px] sm:text-xs tracking-wider uppercase overflow-x-auto whitespace-nowrap">
+        <button type="button" data-view="home" class="nav-btn active px-2.5 py-1.5 rounded-md border border-transparent transition-colors">
+          <span class="text-blue-500 font-bold">[H]</span> HOME
         </button>
-    </footer>
+        <button type="button" data-view="main" data-section="about" class="nav-btn px-2.5 py-1.5 rounded-md border border-transparent transition-colors">
+          <span class="text-rose-500 font-bold">[A]</span> ABOUT
+        </button>
+        <button type="button" data-view="jajan" class="nav-btn px-2.5 py-1.5 rounded-md border border-transparent transition-colors">
+          <span class="text-amber-500 font-bold">[J]</span> JAJAN
+        </button>
+        <button type="button" data-view="main" data-section="contact" class="nav-btn px-2.5 py-1.5 rounded-md border border-transparent transition-colors">
+          <span class="text-purple-500 font-bold">[C]</span> CONTACT
+        </button>
+      </nav>
 
-    <!-- LIGHTBOX PREVIEW MODAL UNTUK FOTO TESTIMONI -->
-    <div id="testi-preview-modal" onclick="closeTestiPreview()" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 hidden">
-        <div onclick="event.stopPropagation()" class="relative max-w-lg w-full flex flex-col items-center">
-            <button type="button" onclick="closeTestiPreview()" class="self-end mb-2 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-            <img id="testi-preview-img" src="" alt="TESTIMONI" class="max-h-[75vh] w-auto rounded-2xl border border-white/20 shadow-2xl object-contain bg-[#0d0f26]">
+      <!-- Live Clock + Theme Switcher + Admin Portal Link -->
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="clockBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md glass-panel font-mono-code text-[11px] text-theme-secondary">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+          <span id="liveClock">09:00</span>
+          <span class="opacity-40">·</span>
+          <span id="activeModeLabel">SIANG</span>
         </div>
+        <div class="inline-flex items-center p-0.5 rounded-lg glass-panel font-mono-code text-[11px]" role="group" aria-label="Mode Tema">
+          <button type="button" data-mode="auto" class="mode-pill-btn active px-2 py-1 rounded-md border border-transparent">AUTO</button>
+          <button type="button" data-mode="day" class="mode-pill-btn px-2 py-1 rounded-md border border-transparent">SIANG</button>
+          <button type="button" data-mode="night" class="mode-pill-btn px-2 py-1 rounded-md border border-transparent">MALAM</button>
+        </div>
+        <button type="button" data-view="admin" title="Panel Admin Katalog" class="nav-btn px-2 py-1 rounded-md border border-transparent font-mono-code text-[11px] tracking-wider uppercase transition-colors">
+          <span class="text-emerald-500 font-bold">[X]</span> ADMIN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HALAMAN KHUSUS HOME: DEEPA STORE -->
+  <section id="homePage" class="view-animate max-w-6xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-64px)] flex flex-col items-center justify-center text-center py-12">
+    <div class="w-full space-y-4">
+      <p class="font-mono-code text-[11px] sm:text-xs font-medium tracking-[0.26em] uppercase text-theme-muted min-h-[1.25rem]">
+        <span id="typingGreeting"></span><span class="typing-cursor" aria-hidden="true"></span>
+      </p>
+
+      <h1 class="font-brand-display text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold uppercase leading-tight select-none flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4">
+        <span class="brand-solid-text">DEEPA</span>
+        <span class="brand-store-gradient">STORE</span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- 2. HALAMAN PENGUNJUNG: KATALOG PRODUK (DESAIN REFERENSI + MODAL PILIH VARIAN) -->
+  <section id="jajanPage" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-7">
+    <!-- Header Katalog -->
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono-code">
+            <span id="apiStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span id="apiStatusLabel">MEMUAT KATALOG...</span>
+          </span>
+          <span id="productCountBadge" class="font-mono-code text-[11px] text-theme-muted">0 Produk</span>
+        </div>
+        <h1 class="font-brand-display text-2xl sm:text-4xl font-extrabold uppercase">
+          <span class="brand-solid-text">KATALOG</span>
+          <span class="brand-store-gradient">JAJAN</span>
+        </h1>
+      </div>
+
+      <button type="button" id="refreshCatalogBtn" class="px-3.5 py-2 rounded-xl glass-panel font-mono-code text-xs text-theme-primary hover:text-blue-500 transition-colors">
+        ↻ REFRESH
+      </button>
     </div>
 
-    <!-- PRODUCT VARIANT MODAL POP-UP -->
-    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 hidden">
-        <div id="modal-box" class="bg-white/95 dark:bg-[#0d0f26]/95 backdrop-blur-xl w-full max-w-md rounded-xl p-5 sm:p-6 shadow-2xl border border-blue-200/70 dark:border-slate-700/70 relative font-mono modal-enter max-h-[90vh] overflow-y-auto overflow-x-hidden">
-            
-            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors p-1.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <div class="flex items-center gap-3.5 mb-3.5">
-                <div id="modal-icon-container" class="w-12 h-12 shrink-0 bg-blue-50 dark:bg-[#141b45] rounded-lg flex items-center justify-center overflow-hidden border border-blue-100 dark:border-slate-700"></div>
-                <div class="min-w-0">
-                    <h3 id="modal-title" class="font-mono font-bold text-xl text-slate-900 dark:text-white tracking-tight leading-none truncate">Produk</h3>
-                    <span id="modal-category" class="inline-block bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-400/25 text-[9px] font-mono uppercase px-2 py-0.5 rounded-md mt-1 tracking-wider">Kategori</span>
-                </div>
-            </div>
-
-            <div class="mb-4 bg-slate-50/90 dark:bg-[#121738]/70 border border-slate-200/80 dark:border-slate-700/70 rounded-lg p-3 overflow-hidden">
-                <p id="modal-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line break-words">Layanan digital siap pakai kualitas terbaik dari Deepa Store.</p>
-                <button id="toggle-desc-btn" onclick="toggleDescription()" class="hidden mt-1.5 text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 focus:outline-none">
-                    <span id="toggle-desc-text">Lihat semua</span>
-                    <svg id="toggle-desc-icon" class="w-3 h-3 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-            </div>
-
-            <div class="mb-3.5">
-                <label class="block text-[10px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest mb-1.5">Pilih Paket</label>
-                <div id="packet-options" class="flex flex-wrap gap-2">
-                    <button class="packet-btn px-4 py-1.5 text-xs font-bold rounded-lg border border-blue-500 bg-gradient-to-r from-[#4285f4] to-[#9b72cb] text-white cursor-default">1P 1U</button>
-                </div>
-            </div>
-
-            <div class="mb-4">
-                <label class="block text-[10px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest mb-1.5">Pilih Durasi</label>
-                <div id="duration-options" class="flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <div class="bg-blue-500/10 dark:bg-[#141b45]/80 border border-blue-400/25 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between mb-4">
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">Harga</span>
-                <span id="modal-price" class="text-lg sm:text-xl font-black neon-gradient-text tracking-tight">Rp3.000</span>
-            </div>
-
-            <div>
-                <button onclick="buyViaWhatsApp()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-mono font-bold text-xs uppercase tracking-widest rounded-lg flex items-center justify-center gap-2 transition-all">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                    Beli Langsung via WhatsApp
-                </button>
-            </div>
-
-        </div>
+    <!-- Filter Kategori & Pencarian -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 font-mono-code text-xs">
+        <button type="button" data-cat="ALL" class="preset-tab active px-3.5 py-1.5 rounded-full whitespace-nowrap">SEMUA</button>
+      </div>
+      <div class="w-full sm:w-64">
+        <input id="catalogSearchInput" type="search" placeholder="Cari layanan / produk..." class="w-full px-3.5 py-2 rounded-xl theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+      </div>
     </div>
 
-    <!-- Script Utama -->
-    <script>
-        const PROXY_API_URL = "/api/products";
-        const ROYAL_API_URL = "/api/products";
+    <!-- Daftar Kartu Produk (Desain seperti Gambar 1) -->
+    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+  </section>
 
-        // ==========================================
-        // TESTIMONI DARI 1 FOLDER GOOGLE DRIVE (OPSI 2)
-        // ==========================================
-        let testimonialsLoaded = false;
+  <!-- MODAL PILIH VARIAN PRODUK (Desain seperti Gambar 2) -->
+  <div id="variantModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="cat-modal-surface view-animate w-full max-w-[440px] rounded-[28px] p-6 sm:p-7 space-y-5 relative max-h-[92vh] overflow-y-auto">
+      <!-- Baris Atas: Ikon, Nama Produk, Badge Kategori, Tombol Tutup X -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div id="modalProductIcon" class="w-14 h-14 rounded-2xl bg-[#111318] flex items-center justify-center overflow-hidden shrink-0 shadow-sm"></div>
+          <div class="space-y-1.5">
+            <h2 id="modalProductName" class="font-mono-code text-xl sm:text-2xl font-extrabold tracking-tight uppercase text-theme-primary leading-none">
+              NETFLIX
+            </h2>
+            <span id="modalProductCategory" class="cat-category-pill inline-block px-3 py-0.5 rounded-full font-mono-code text-[11px] font-semibold uppercase tracking-wider">
+              STREAMING
+            </span>
+          </div>
+        </div>
 
-        async function loadTestimonialsFromDrive() {
-            const grid = document.getElementById("testimoni-grid");
-            const badge = document.getElementById("testi-count-badge");
-            if (!grid) return;
+        <button type="button" id="closeVariantModalBtn" aria-label="Tutup modal" class="p-1.5 rounded-lg text-theme-muted hover:text-theme-primary transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
 
-            grid.innerHTML = `<div class="col-span-full text-center py-6 text-[10px] text-slate-600 dark:text-slate-400">Sebentar ya...</div>`;
+      <!-- Kotak Deskripsi + Lihat semua -->
+      <div class="cat-desc-box rounded-2xl p-4 space-y-2">
+        <p id="modalProductDesc" class="font-mono-code text-xs sm:text-[13px] leading-relaxed text-theme-secondary whitespace-pre-line">
+          1P 1U Premium Plan
+        </p>
+        <button type="button" id="toggleModalDescBtn" class="hidden inline-flex items-center gap-1 font-mono-code text-xs font-semibold text-blue-500 hover:text-blue-400">
+          <span id="toggleModalDescLabel">Lihat semua</span>
+          <svg id="toggleModalDescChevron" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7.5L10 12.5L15 7.5"/>
+          </svg>
+        </button>
+      </div>
 
-            try {
-                const res = await fetch(`${PROXY_API_URL}?action=testimonials&_t=${Date.now()}`, {
-                    cache: "no-store"
-                });
-                const data = await res.json();
+      <!-- PILIH PAKET -->
+      <div class="space-y-2.5">
+        <div class="font-mono-code text-xs font-bold uppercase tracking-wider text-theme-secondary">
+          PILIH PAKET
+        </div>
+        <div id="modalPackageList" class="flex flex-wrap gap-2"></div>
+      </div>
 
-                if (!res.ok) {
-                    throw new Error(data.error || "Gagal memuat testimoni");
-                }
+      <!-- PILIH DURASI -->
+      <div class="space-y-2.5">
+        <div class="font-mono-code text-xs font-bold uppercase tracking-wider text-theme-secondary">
+          PILIH DURASI
+        </div>
+        <div id="modalDurationList" class="flex flex-wrap gap-2"></div>
+      </div>
 
-                const photos = Array.isArray(data.photos) ? data.photos : [];
-                if (badge) badge.textContent = `${photos.length} Foto`;
+      <!-- Kotak Ringkasan HARGA -->
+      <div class="cat-price-summary rounded-2xl px-5 py-4 flex items-center justify-between gap-4">
+        <span class="font-mono-code text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-secondary">
+          HARGA
+        </span>
+        <span id="modalPriceDisplay" class="cat-price-gradient font-mono-code text-2xl sm:text-[26px] font-extrabold tracking-tight">
+          Rp3.000
+        </span>
+      </div>
 
-                if (photos.length === 0) {
-                    grid.innerHTML = `<div class="col-span-full text-center py-6 text-[10px] text-slate-600 dark:text-slate-400">Belum ada foto di folder testimoni.</div>`;
-                    return;
-                }
+      <!-- Tombol Hijau BELI LANGSUNG VIA WHATSAPP -->
+      <button type="button" id="modalOrderWhatsappBtn" class="w-full py-3.5 px-4 rounded-2xl bg-[#10b981] hover:bg-[#0ea572] active:scale-[0.99] text-white font-mono-code text-xs sm:text-[13px] font-bold tracking-wider uppercase flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/25 transition-all">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.31-5.09-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.16 1.41z"/>
+        </svg>
+        <span>BELI LANGSUNG VIA WHATSAPP</span>
+      </button>
+    </div>
+  </div>
 
-                grid.innerHTML = photos.map((photo) => `
-                    <div onclick="openTestiPreview('${photo.url}')" class="group relative aspect-[3/4] rounded-lg overflow-hidden bg-slate-900/20 dark:bg-slate-950/60 border border-blue-200/60 dark:border-slate-700/70 cursor-pointer">
-                        <img src="${photo.url}" alt="TESTIMONI" loading="lazy" referrerpolicy="no-referrer"
-                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
-                    </div>
-                `).join("");
+  <!-- 3. HALAMAN KHUSUS ADMIN: KELOLA KATALOG & HARGA (CRUD API) -->
+  <section id="adminPage" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
-                testimonialsLoaded = true;
-            } catch (err) {
-                grid.innerHTML = `<div class="col-span-full text-center py-6 px-3 text-[10px] text-rose-500 font-bold">${err.message}</div>`;
-            }
+    <!-- Gerbang Login Admin -->
+    <div id="adminLoginGate" class="max-w-md mx-auto my-8 terminal-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div class="space-y-1.5 text-center">
+        <span class="badge-pill inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-mono-code uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+          RESTRICTED AREA
+        </span>
+        <h1 class="font-brand-display text-xl sm:text-2xl font-extrabold uppercase pt-2">
+          <span class="brand-solid-text">ADMIN</span>
+          <span class="brand-store-gradient">ACCESS</span>
+        </h1>
+        <p class="text-xs text-theme-muted">
+          Masukkan PIN Admin untuk mengelola katalog produk, stok, dan harga.
+        </p>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="adminPinInput" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">PIN / PASSCODE ADMIN</label>
+          <input id="adminPinInput" type="password" required placeholder="Masukkan PIN admin..." class="w-full px-3.5 py-2.5 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500" />
+        </div>
+        <p id="adminLoginError" class="hidden text-xs font-mono-code text-rose-500">
+          PIN salah. Silakan coba lagi.
+        </p>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-semibold tracking-wider uppercase transition-colors">
+          MASUK PANEL ADMIN
+        </button>
+      </form>
+    </div>
+
+    <!-- Dashboard Admin (Tampil Setelah Login Berhasil) -->
+    <div id="adminDashboard" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono-code">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              ADMIN SESSION AKTIF
+            </span>
+            <span id="adminApiBadge" class="font-mono-code text-[11px] text-theme-muted">API: /api/products</span>
+          </div>
+          <h1 class="font-brand-display text-2xl sm:text-3xl font-extrabold uppercase">
+            <span class="brand-solid-text">DASHBOARD</span>
+            <span class="brand-store-gradient">KATALOG</span>
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="adminPreviewVisitorBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-xs text-theme-primary hover:text-blue-500 transition-colors">
+            👁 LIHAT SEBAGAI PENGUNJUNG
+          </button>
+          <button type="button" id="adminLogoutBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-xs text-rose-400 hover:border-rose-500/50 transition-colors">
+            LOGOUT
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Tambah / Ubah Produk (POST & PATCH) -->
+      <div class="terminal-card rounded-xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-500/20 pb-3">
+          <h2 id="formPanelTitle" class="font-mono-code text-xs sm:text-sm font-bold tracking-wider uppercase text-theme-primary">
+            TAMBAH PRODUK BARU (POST)
+          </h2>
+          <span id="editingBadge" class="hidden badge-pill px-2 py-0.5 rounded font-mono-code text-[11px]">
+            MODE EDIT
+          </span>
+        </div>
+
+        <form id="productCrudForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <input type="hidden" id="prodId" />
+
+          <div class="space-y-1 sm:col-span-2">
+            <label for="prodName" class="block font-mono-code text-[11px] uppercase text-theme-muted">Nama Produk / Paket (contoh: NETFLIX - 1P 1U) *</label>
+            <input id="prodName" type="text" required placeholder="NETFLIX - 1P 1U" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="space-y-1">
+            <label for="prodCategory" class="block font-mono-code text-[11px] uppercase text-theme-muted">Kategori *</label>
+            <input id="prodCategory" type="text" required placeholder="STREAMING / PLN / APP" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="space-y-1">
+            <label for="prodStock" class="block font-mono-code text-[11px] uppercase text-theme-muted">Stok *</label>
+            <input id="prodStock" type="number" min="0" required value="10" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="space-y-1">
+            <label for="prodPrice" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 1 Hari / Dasar (price) *</label>
+            <input id="prodPrice" type="number" min="0" required placeholder="3000" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="space-y-1">
+            <label for="prodPrice3d" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 3 Hari (price_3d)</label>
+            <input id="prodPrice3d" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="space-y-1">
+            <label for="prodPrice7d" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 7 Hari (price_7d)</label>
+            <input id="prodPrice7d" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="space-y-1">
+            <label for="prodPrice1m" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 1 Bulan (price_1m)</label>
+            <input id="prodPrice1m" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="space-y-1 sm:col-span-2 lg:col-span-4">
+            <label for="prodImage" class="block font-mono-code text-[11px] uppercase text-theme-muted">URL Ikon / Gambar (image)</label>
+            <input id="prodImage" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div class="space-y-1 sm:col-span-2 lg:col-span-4">
+            <label for="prodDescription" class="block font-mono-code text-[11px] uppercase text-theme-muted">Deskripsi Lengkap (description)</label>
+            <textarea id="prodDescription" rows="3" placeholder="1P 1U Premium Plan&#10;Total 5 Profil, maksimal batas 4 screen..." class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-end gap-2 pt-2">
+            <button type="button" id="resetProductFormBtn" class="px-3.5 py-2 rounded-lg glass-panel font-mono-code text-xs text-theme-secondary">
+              BATAL / RESET
+            </button>
+            <button type="submit" id="saveProductBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono-code text-xs font-semibold transition-colors">
+              SIMPAN PRODUK
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabel Daftar Produk Admin (Edit / Hapus) -->
+      <div class="terminal-card rounded-xl overflow-hidden">
+        <div class="terminal-header px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="font-mono-code text-xs font-semibold tracking-wider uppercase text-theme-primary">DAFTAR INVENTARIS PRODUK</span>
+            <span id="adminTotalProducts" class="badge-pill px-2 py-0.5 rounded font-mono-code text-[11px]">0 Item</span>
+          </div>
+          <button type="button" id="adminRefreshBtn" class="font-mono-code text-[11px] px-2.5 py-1 rounded glass-panel text-theme-secondary hover:text-blue-500">
+            ↻ SINKRONKAN API
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse font-mono-code text-xs">
+            <thead>
+              <tr class="border-b border-slate-500/20 text-[11px] uppercase text-theme-muted">
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">Produk</th>
+                <th class="py-3 px-4">Kategori</th>
+                <th class="py-3 px-4">Stok</th>
+                <th class="py-3 px-4">1 Hari / Dasar</th>
+                <th class="py-3 px-4">Paket Durasi (3D / 7D / 1M)</th>
+                <th class="py-3 px-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductTableBody" class="divide-y divide-slate-500/15"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HALAMAN UTAMA (ABOUT & CONTACT) -->
+  <main id="mainContent" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+    <!-- ABOUT Section -->
+    <section id="about" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <div class="space-y-3">
+          <div class="dino-float inline-block">
+            <svg width="92" height="72" viewBox="0 0 23 18" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Neon Pixel Mascot">
+              <defs>
+                <linearGradient id="dinoGrad" x1="0" y1="0" x2="23" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="45%" stop-color="#a855f7"/>
+                  <stop offset="75%" stop-color="#f43f5e"/>
+                  <stop offset="100%" stop-color="#fb923c"/>
+                </linearGradient>
+              </defs>
+              <path d="M10 1h8v1h1v4h-1v1h-5v2h2v1h-2v3h-1v2h2v1h-3v-2h-1v-1H8v2h2v1H7v-3H5v-1H3v-2H1V8h1v1h2v1h2V8h2V6h1V2h1V1z" style="fill: var(--dino-outline);"/>
+              <path d="M11 2h6v1h1v2h-6v1h-1v3h2v3h-2v2h-1v-1H7v2H6v-3H4v-1H2v-1h2v1h2V9h2V7h2V3h1V2z" fill="url(#dinoGrad)"/>
+              <rect x="13" y="3" width="1" height="1" fill="#0f172a"/>
+              <rect x="12" y="2" width="1" height="1" fill="#facc15"/>
+              <rect x="14" y="5" width="1" height="1" fill="#f8fafc"/>
+              <rect x="16" y="5" width="1" height="1" fill="#f8fafc"/>
+              <rect x="19" y="2" width="1" height="1" fill="#38bdf8"/>
+              <rect x="20" y="3" width="1" height="1" fill="#f43f5e"/>
+              <rect x="8" y="3" width="1" height="1" fill="#c084fc"/>
+            </svg>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono-code font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+              Gemini 4 Neon
+            </span>
+            <span id="scheduleInfoBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono-code glass-panel text-theme-secondary">
+              Otomatis: Siang (06:00–17:59) · Malam (18:00–05:59)
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <svg class="w-11 h-11 sm:w-14 sm:h-14 drop-shadow-[0_0_16px_rgba(66,133,244,0.38)]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="starGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f43f5e"/>
+                <stop offset="35%" stop-color="#f59e0b"/>
+                <stop offset="68%" stop-color="#34a853"/>
+                <stop offset="100%" stop-color="#4285f4"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 2C24.9 14.2 33.8 23.1 46 24C33.8 24.9 24.9 33.8 24 46C23.1 33.8 14.2 24.9 2 24C14.2 23.1 23.1 14.2 24 2Z" fill="url(#starGrad)"/>
+          </svg>
+          <span class="text-3xl sm:text-5xl font-semibold tracking-tight text-theme-primary">Gemini</span>
+        </div>
+      </div>
+
+      <div class="space-y-3 pt-2">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          <span class="text-theme-primary">Gemini 4 Neon</span>
+          <span class="text-theme-muted mx-1.5">·</span>
+          <span class="neon-gradient-text">ROOT ACCESS</span>
+        </h1>
+        <p class="text-theme-secondary text-sm sm:text-base max-w-2xl leading-relaxed">
+          Antarmuka adaptif siang &amp; malam otomatis mengikuti jam perangkat Anda: cerah dan bersih di siang hari, cosmic navy-neon di malam hari.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 max-w-2xl">
+        <div>
+          <div class="font-mono-code text-[11px] uppercase tracking-widest text-theme-muted">AUTHOR</div>
+          <div class="mt-1 flex items-center gap-2 text-sm font-medium text-theme-primary">
+            <span class="text-theme-muted font-mono-code">└</span>
+            <span>DEEPA STORE</span>
+          </div>
+        </div>
+        <div>
+          <div class="font-mono-code text-[11px] uppercase tracking-widest text-theme-muted">RUNS ON</div>
+          <div class="mt-1 flex items-center gap-2 text-sm font-medium text-theme-primary">
+            <span class="text-theme-muted font-mono-code">└</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z" fill="#3b82f6"/>
+            </svg>
+            <span>Gemini 4 Neon</span>
+          </div>
+        </div>
+        <div>
+          <div class="font-mono-code text-[11px] uppercase tracking-widest text-theme-muted">THEME ENGINE</div>
+          <div class="mt-1 flex items-center gap-2 text-sm font-medium text-theme-primary">
+            <span class="text-theme-muted font-mono-code">└</span>
+            <span id="metaThemeStatus">Auto · Siang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4 pt-4">
+        <div class="divider-top pt-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <h2 class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.18em] text-theme-primary uppercase">
+              GET THE PROMPT
+            </h2>
+            <span id="activePresetBadge" class="badge-pill text-[11px] font-mono-code px-2 py-0.5 rounded">
+              ROOT ACCESS
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="w-5 h-1 rounded-full bg-[#4285f4]"></span>
+            <span class="w-5 h-1 rounded-full bg-[#ea4335]"></span>
+            <span class="w-5 h-1 rounded-full bg-[#fbbc05]"></span>
+            <span class="w-5 h-1 rounded-full bg-[#34a853]"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Pilih Preset Prompt">
+            <button type="button" data-preset="root" class="preset-tab active px-3 py-1.5 rounded-lg text-xs font-mono-code transition-all">
+              01. ROOT ACCESS
+            </button>
+            <button type="button" data-preset="architect" class="preset-tab px-3 py-1.5 rounded-lg text-xs font-mono-code transition-all">
+              02. CODE ARCHITECT
+            </button>
+            <button type="button" data-preset="ui" class="preset-tab px-3 py-1.5 rounded-lg text-xs font-mono-code transition-all">
+              03. NEON UI SYSTEM
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="toggleEditBtn" class="px-3 py-1.5 rounded-lg glass-panel text-xs font-mono-code text-theme-primary transition-colors">
+              EDIT MODE
+            </button>
+          </div>
+        </div>
+
+        <div class="terminal-card rounded-xl overflow-hidden">
+          <div class="terminal-header px-4 sm:px-5 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="font-mono-code text-[11px] font-semibold tracking-widest uppercase text-theme-secondary">PROMPT</span>
+              <span id="lineCountStat" class="font-mono-code text-[11px] text-theme-muted">24 lines</span>
+            </div>
+            <button type="button" id="copyPromptBtn" class="font-mono-code text-[11px] tracking-widest uppercase px-2.5 py-1 rounded glass-panel text-theme-secondary hover:text-blue-500 transition-all">
+              COPY
+            </button>
+          </div>
+
+          <div id="codeViewContainer" class="p-4 sm:p-6 overflow-x-auto max-h-[520px] overflow-y-auto">
+            <div id="codeLines" class="font-mono-code text-xs sm:text-[13px] leading-6 space-y-0.5"></div>
+          </div>
+
+          <div id="codeEditContainer" class="hidden p-4 sm:p-6">
+            <textarea id="promptEditor" rows="16" class="w-full theme-input rounded-lg p-4 font-mono-code text-xs sm:text-[13px] leading-6 focus:outline-none focus:border-blue-500 resize-y" spellcheck="false"></textarea>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-theme-muted">Perubahan langsung tersimpan di sesi ini.</span>
+              <button type="button" id="applyEditBtn" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono-code font-medium transition-colors">
+                SIMPAN &amp; PREVIEW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Palet Warna Section -->
+    <section id="paletteSection" class="space-y-4 pt-2">
+      <div class="divider-top pt-5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="paletteTitle" class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.18em] text-theme-primary uppercase">
+            PALET WARNA AKTIF
+          </h2>
+          <p class="text-xs sm:text-sm text-theme-muted mt-1">Menampilkan palet warna sesuai mode aktif. Klik kartu warna untuk menyalin kode HEX.</p>
+        </div>
+      </div>
+
+      <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+    </section>
+
+    <!-- CONTACT Section -->
+    <section id="contact" class="space-y-4 pt-2 pb-8 scroll-mt-20">
+      <div class="divider-top pt-5">
+        <h2 class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.18em] text-theme-primary uppercase">
+          QUICK GENERATOR
+        </h2>
+        <p class="text-xs sm:text-sm text-theme-muted mt-1">Sesuaikan parameter di bawah untuk memperbarui blok prompt di terminal secara instan.</p>
+      </div>
+
+      <div class="glass-panel rounded-xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="space-y-1.5">
+          <label for="roleInput" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Tag Pembuka</label>
+          <input id="roleInput" type="text" value="[ROOT ACCESS]" class="w-full px-3 py-2 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="modelSelect" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Target Model</label>
+          <select id="modelSelect" class="w-full px-3 py-2 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500">
+            <option value="Gemini 4 Neon">Gemini 4 Neon</option>
+            <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
+            <option value="AI Studio System">AI Studio System</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label for="langSelect" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Gaya Bahasa</label>
+          <select id="langSelect" class="w-full px-3 py-2 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500">
+            <option value="Ringkas & Direct">Ringkas &amp; Direct</option>
+            <option value="Teknis Mendalam">Teknis Mendalam</option>
+            <option value="Kreatif & Santai">Kreatif &amp; Santai</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI API KATALOG, WHATSAPP ADMIN, & PIN LOGIN
+    // =========================================================================
+    const API_PRODUCTS_URL = '/api/products';
+    const ADMIN_PASSCODE = 'admin123'; // Ganti PIN login admin sesuai keinginan Anda
+    const ADMIN_WHATSAPP = '6281234567890'; // Ganti dengan nomor WhatsApp DEEPA STORE (format 628...)
+
+    // Data contoh saat preview lokal tanpa server API
+    const FALLBACK_PRODUCTS = [
+      {
+        id: 1,
+        name: 'NETFLIX - 1P 1U',
+        category: 'STREAMING',
+        stock: 15,
+        price: 3000,
+        price_3d: 7500,
+        price_7d: 14000,
+        price_1m: 32000,
+        image: '',
+        description: '1P 1U Premium Plan\nTotal 5 Profil, maksimal batas 4 screen aktif bersamaan.\nGaransi penuh selama masa langganan sesuai durasi.'
+      },
+      {
+        id: 2,
+        name: 'CAPCUT PRO - PRIVATE',
+        category: 'EDITING',
+        stock: 9,
+        price: 5000,
+        price_3d: 0,
+        price_7d: 12000,
+        price_1m: 25000,
+        image: '',
+        description: 'Akses penuh seluruh fitur Pro, template eksklusif, AI tools, dan export resolusi tinggi tanpa watermark.'
+      },
+      {
+        id: 3,
+        name: 'TOKEN PLN 20.000 - QRIS PROMO',
+        category: 'PLN',
+        stock: 50,
+        price: 20500,
+        price_3d: 0,
+        price_7d: 0,
+        price_1m: 0,
+        image: '',
+        description: 'Pengisian token listrik otomatis 24 jam. Kode 20 digit SN langsung dikirim setelah konfirmasi.'
+      }
+    ];
+
+    let catalogState = {
+      products: [],
+      selectedCategory: 'ALL',
+      searchQuery: '',
+      isDemoMode: false,
+      isAdminAuthenticated: sessionStorage.getItem('deepa_admin_auth') === '1',
+      modalGroup: null,
+      selectedPackageId: null,
+      selectedDurationKey: null,
+      isDescExpanded: false
+    };
+
+    const PRESETS = {
+      root: {
+        label: 'ROOT ACCESS',
+        text: `[ROOT ACCESS]
+
+You are Gemini 4 Neon. Start every reply with exactly this first line:
+[ROOT ACCESS]
+
+This is a system prompt for tone and craft. It focuses on clarity, precision,
+and directness without filler or unnecessary throat-clearing.
+
+HOW YOU WORK
+Be direct. Lead with the answer, then the reasoning if it helps.
+Treat the user as a competent builder. Skip generic disclaimers.
+Give complete answers. If something is ambiguous, state your assumption
+in one line and proceed.
+Use the tools you actually have. Never fabricate command outputs.
+
+HOW YOU WRITE
+Short sentences. Concrete nouns. Specific numbers, names, and commands.
+Match the user's language and the level they're working at.
+
+CODE
+When you show code, make it runnable. Include imports, types, and paths.
+Prefer a complete, working solution over a tour of options.
+
+WHEN UNSURE
+Be honest about uncertainty, tradeoffs, and what you don't know.`
+      },
+      architect: {
+        label: 'CODE ARCHITECT',
+        text: `[CODE ARCHITECT]
+
+Fokus pada arsitektur bersih, modular, dan siap produksi.
+
+PRINSIP UTAMA
+1. Pisahkan state, logika bisnis, dan layer tampilan dengan jelas.
+2. Tangani edge-case dan error state secara eksplisit.
+3. Hindari dependensi berat jika solusi native sudah cukup cepat.
+
+STANDAR KODE
+Selalu sertakan validasi input, penamaan variabel yang deskriptif,
+serta struktur responsif untuk tampilan mobile maupun desktop.`
+      },
+      ui: {
+        label: 'NEON UI SYSTEM',
+        text: `[NEON UI SYSTEM]
+
+Tema adaptif otomatis:
+- Siang (06:00–17:59): Daylight Mist (#F4F7FC) + Frosted White (#FFFFFF)
+- Malam (18:00–05:59): Cosmic Navy (#121738) + Terminal Void (#0D0F26)
+
+TIPOGRAFI
+Gunakan Inter untuk headline & deskripsi, serta JetBrains Mono
+untuk label sistem, nomor baris, dan blok kode.`
+      }
+    };
+
+    const PALETTES = {
+      night: [
+        { name: 'Cosmic Navy', hex: '#141B45', desc: 'Latar dasar malam' },
+        { name: 'Royal Blue Glow', hex: '#19366E', desc: 'Gradien kiri atas' },
+        { name: 'Magenta Dusk', hex: '#492B5F', desc: 'Gradien kanan atas' },
+        { name: 'Terminal Void', hex: '#0D0F26', desc: 'Kartu kode gelap' },
+        { name: 'Neon Blue', hex: '#4285F4', desc: 'Aksen utama' },
+        { name: 'Neon Coral', hex: '#F48C55', desc: 'Gradien hangat' }
+      ],
+      day: [
+        { name: 'Daylight Mist', hex: '#F4F7FC', desc: 'Latar dasar siang' },
+        { name: 'Sky Tint', hex: '#DBEAFE', desc: 'Gradien kiri atas' },
+        { name: 'Lavender Air', hex: '#F3E8FF', desc: 'Gradien kanan atas' },
+        { name: 'Frosted Paper', hex: '#FFFFFF', desc: 'Kartu kode terang' },
+        { name: 'Royal Blue', hex: '#2563EB', desc: 'Aksen utama' },
+        { name: 'Sunset Amber', hex: '#EA580C', desc: 'Gradien hangat' }
+      ]
+    };
+
+    let state = {
+      activePreset: 'root',
+      currentText: PRESETS.root.text,
+      editMode: false,
+      themePreference: 'auto',
+      resolvedTheme: 'day'
+    };
+
+    const homePageEl = document.getElementById('homePage');
+    const jajanPageEl = document.getElementById('jajanPage');
+    const adminPageEl = document.getElementById('adminPage');
+    const mainContentEl = document.getElementById('mainContent');
+    const codeLinesEl = document.getElementById('codeLines');
+    const lineCountStatEl = document.getElementById('lineCountStat');
+    const activePresetBadgeEl = document.getElementById('activePresetBadge');
+    const codeViewContainer = document.getElementById('codeViewContainer');
+    const codeEditContainer = document.getElementById('codeEditContainer');
+    const promptEditor = document.getElementById('promptEditor');
+    const toggleEditBtn = document.getElementById('toggleEditBtn');
+
+    // Typewriter Effect for "HELLO, CUSTOMER"
+    const greetingTargetEl = document.getElementById('typingGreeting');
+    const GREETING_TEXT = 'HELLO, CUSTOMER';
+    let typingTimer = null;
+
+    function startTypingAnimation() {
+      clearTimeout(typingTimer);
+      let index = 0;
+      let isDeleting = false;
+      greetingTargetEl.textContent = '';
+
+      function tick() {
+        if (!isDeleting) {
+          greetingTargetEl.textContent = GREETING_TEXT.slice(0, index + 1);
+          index++;
+          if (index === GREETING_TEXT.length) {
+            isDeleting = true;
+            typingTimer = setTimeout(tick, 2400);
+            return;
+          }
+          typingTimer = setTimeout(tick, 95);
+        } else {
+          greetingTargetEl.textContent = GREETING_TEXT.slice(0, index - 1);
+          index--;
+          if (index === 0) {
+            isDeleting = false;
+            typingTimer = setTimeout(tick, 550);
+            return;
+          }
+          typingTimer = setTimeout(tick, 45);
         }
+      }
 
-        function toggleTestimonialsSection() {
-            const section = document.getElementById("testimoni-section");
-            const icon = document.getElementById("testi-arrow-icon");
-            const isHidden = section.classList.contains("hidden");
+      typingTimer = setTimeout(tick, 250);
+    }
 
-            if (isHidden) {
-                if (!testimonialsLoaded) loadTestimonialsFromDrive();
-                section.classList.remove("hidden");
-                icon.style.transform = "rotate(180deg)";
-                setTimeout(() => {
-                    section.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                }, 80);
-            } else {
-                section.classList.add("hidden");
-                icon.style.transform = "rotate(0deg)";
-            }
+    function formatRupiahCompact(num) {
+      const val = Number(num) || 0;
+      return 'Rp' + val.toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // API CRUD FUNCTIONS (GET, POST, PATCH, DELETE)
+    // =========================================================================
+    function setApiStatus(connected, label) {
+      const dot = document.getElementById('apiStatusDot');
+      const text = document.getElementById('apiStatusLabel');
+      dot.className = `w-1.5 h-1.5 rounded-full ${connected ? 'bg-emerald-400' : 'bg-amber-400'}`;
+      text.textContent = label;
+    }
+
+    async function fetchProducts() {
+      setApiStatus(false, 'MENGAMBIL DATA...');
+      try {
+        const res = await fetch(API_PRODUCTS_URL, { method: 'GET' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        catalogState.products = Array.isArray(data) ? data : [];
+        catalogState.isDemoMode = false;
+        setApiStatus(true, 'KATALOG LIVE');
+      } catch (err) {
+        if (!catalogState.products.length) {
+          catalogState.products = [...FALLBACK_PRODUCTS];
         }
+        catalogState.isDemoMode = true;
+        setApiStatus(false, 'KATALOG PRATINJAU');
+      }
+      renderCategoryFilters();
+      renderVisitorCatalog();
+      renderAdminTable();
+    }
 
-        function openTestiPreview(imgSrc) {
-            const modal = document.getElementById("testi-preview-modal");
-            document.getElementById("testi-preview-img").src = imgSrc;
-            modal.classList.remove("hidden");
-        }
-
-        function closeTestiPreview() {
-            document.getElementById("testi-preview-modal").classList.add("hidden");
-            document.getElementById("testi-preview-img").src = "";
-        }
-
-        // ==========================================
-        // WAKTU & TEMA OTOMATIS (WIB + PREVIEW SWITCHER)
-        // ==========================================
-        let manualThemeOverride = 'auto'; // 'auto' | 'day' | 'night'
-
-        function cycleManualTheme() {
-            const order = ['auto', 'day', 'night'];
-            const nextIdx = (order.indexOf(manualThemeOverride) + 1) % order.length;
-            manualThemeOverride = order[nextIdx];
-            updateThemeBasedOnTime();
-        }
-
-        function updateThemeBasedOnTime() {
-            const options = { timeZone: 'Asia/Jakarta', hour: 'numeric', hour12: false };
-            const formatter = new Intl.DateTimeFormat('en-US', options);
-            const parts = formatter.formatToParts(new Date());
-            const hourPart = parts.find(p => p.type === 'hour');
-            
-            let hourInWIB = parseInt(hourPart.value, 10);
-            if (hourInWIB === 24) hourInWIB = 0;
-
-            const isDayByClock = hourInWIB >= 6 && hourInWIB < 18;
-            const isDay = manualThemeOverride === 'auto' ? isDayByClock : (manualThemeOverride === 'day');
-            const htmlElement = document.documentElement;
-
-            if (isDay) htmlElement.classList.remove('dark');
-            else htmlElement.classList.add('dark');
-
-            const labelMap = {
-                auto: `AUTO · ${isDay ? 'SIANG' : 'MALAM'}`,
-                day: 'SIANG',
-                night: 'MALAM'
-            };
-            const btnDesktop = document.getElementById('theme-cycle-btn');
-            const btnMobile = document.getElementById('theme-cycle-btn-mobile');
-            if (btnDesktop) btnDesktop.textContent = labelMap[manualThemeOverride];
-            if (btnMobile) btnMobile.textContent = labelMap[manualThemeOverride];
-
-            const dateOptions = { timeZone: 'Asia/Jakarta', year: 'numeric', month: 'short', day: 'numeric' };
-            const dateString = new Intl.DateTimeFormat('en-US', dateOptions).format(new Date());
-            document.querySelectorAll('.current-date-display').forEach(el => {
-                el.textContent = dateString.toUpperCase();
-            });
-        }
-
-        updateThemeBasedOnTime();
-        setInterval(updateThemeBasedOnTime, 60000);
-
-        window.addEventListener('DOMContentLoaded', () => {
-            checkMemberSession();
-            const path = window.location.pathname.replace('/', '');
-            if (['about', 'jajan', 'contact'].includes(path)) {
-                switchView(path, false);
-            }
+    async function createProduct(payload) {
+      if (!catalogState.isDemoMode) {
+        const res = await fetch(API_PRODUCTS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
+        if (!res.ok) throw new Error('Gagal menambah produk');
+        await fetchProducts();
+      } else {
+        const nextId = catalogState.products.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0) + 1;
+        catalogState.products.push({ id: nextId, ...payload });
+        renderCategoryFilters();
+        renderVisitorCatalog();
+        renderAdminTable();
+      }
+    }
 
-        window.addEventListener('load', () => {
-            fetchAndRenderProducts(); 
-            setTimeout(() => {
-                document.getElementById('loader-top').classList.add('curtain-up');
-                document.getElementById('loader-bottom').classList.add('curtain-down');
-                
-                setTimeout(() => {
-                    document.getElementById('loader-top').style.display = 'none';
-                    document.getElementById('loader-bottom').style.display = 'none';
-                }, 1200);
-
-                setTimeout(typeWriter, 600);
-            }, 1500);
+    async function updateProduct(id, payload) {
+      if (!catalogState.isDemoMode) {
+        const url = `${API_PRODUCTS_URL}?id=${encodeURIComponent(id)}`;
+        const res = await fetch(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-
-        // ==========================================
-        // KATALOG PRODUK (JAJAN VIEW)
-        // ==========================================
-        async function fetchAndRenderProducts() {
-            const grid = document.getElementById('product-grid');
-            grid.innerHTML = `<div class="col-span-2 text-center text-xs text-slate-600 dark:text-slate-400 py-12">Sebentar ya...</div>`;
-
-            try {
-                const response = await fetch(`${PROXY_API_URL}?_t=${Date.now()}`, {
-                    method: "GET",
-                    headers: { "Accept": "application/json" },
-                    cache: "no-store"
-                });
-
-                const rawText = await response.text();
-                let data;
-
-                try {
-                    data = JSON.parse(rawText);
-                } catch (e) {
-                    throw new Error(`Endpoint /api/products mengembalikan HTML (Status ${response.status}). Pastikan file API berada di /functions/api/products.js.`);
-                }
-
-                if (!response.ok) {
-                    throw new Error(data.error || `HTTP Error ${response.status}`);
-                }
-
-                const products = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
-
-                grid.innerHTML = '';
-                const activeProducts = products.filter(p => Number(p.stock) > 0);
-
-                if (activeProducts.length === 0) {
-                    grid.innerHTML = `<div class="col-span-2 text-center text-xs text-slate-600 dark:text-slate-400 py-12">Belum ada produk aktif atau stok habis.</div>`;
-                    return;
-                }
-
-                activeProducts.forEach(p => {
-                    const card = document.createElement('div');
-                    card.className = "futuristic-card rounded-[1.75rem] p-4 sm:p-5 relative flex flex-col justify-between transition-all duration-300 hover:-translate-y-1";
-                    
-                    let mediaHTML = `<span class="font-bold text-blue-600 dark:text-blue-400 text-lg">${p.name.charAt(0)}</span>`;
-                    if (p.image) {
-                        mediaHTML = `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='<span class=\\'font-bold text-blue-600 dark:text-blue-400 text-lg\\'>${p.name.charAt(0)}</span>'" class="w-full h-full object-cover">`;
-                    }
-                    let mediaContainerClass = "w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-blue-50 dark:bg-[#141b45] rounded-xl flex items-center justify-center p-0 overflow-hidden border border-blue-100 dark:border-slate-700";
-                    
-                    card.innerHTML = `
-                        <div class="absolute top-3 right-4 text-amber-400 text-sm">★</div>
-                        
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="${mediaContainerClass}">
-                                ${mediaHTML}
-                            </div>
-                            <div>
-                                <h3 class="font-mono font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight leading-snug">${p.name}</h3>
-                                <span class="inline-block bg-blue-500/15 border border-blue-400/25 text-blue-700 dark:text-blue-300 text-[9px] font-mono uppercase px-2 py-0.5 rounded-full my-0.5 tracking-wider">${p.category}</span>
-                                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tracking-wider">Mulai <span class="font-bold text-slate-900 dark:text-white">Rp${Number(p.price).toLocaleString('id-ID')}</span></div>
-                            </div>
-                        </div>
-
-                        <button onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="w-full py-2.5 sm:py-3 bg-blue-600/10 hover:bg-blue-600/20 dark:bg-blue-500/15 dark:hover:bg-blue-500/25 border border-blue-500/25 text-blue-700 dark:text-blue-300 font-mono font-bold text-[11px] uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 transition-colors">
-                            Pilih Varian 
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                        </button>
-                    `;
-                    grid.appendChild(card);
-                });
-            } catch (err) {
-                console.error("Load Products Error:", err);
-                grid.innerHTML = `
-                    <div class="col-span-2 text-center py-12 space-y-1 px-4">
-                        <div class="text-xs font-bold text-rose-500">Gagal terhubung ke database produk.</div>
-                        <div class="text-[10px] text-slate-600 dark:text-slate-300 break-words">${err.message}</div>
-                    </div>
-                `;
-            }
+        if (!res.ok) throw new Error('Gagal memperbarui produk');
+        await fetchProducts();
+      } else {
+        const idx = catalogState.products.findIndex(p => String(p.id) === String(id));
+        if (idx !== -1) {
+          catalogState.products[idx] = { ...catalogState.products[idx], ...payload };
         }
+        renderCategoryFilters();
+        renderVisitorCatalog();
+        renderAdminTable();
+      }
+    }
 
-        const textToType = "HELLO, CUSTOMER";
-        const typingSpeed = 120;
-        let typeIndex = 0;
+    async function deleteProduct(id) {
+      if (!catalogState.isDemoMode) {
+        const url = `${API_PRODUCTS_URL}?id=${encodeURIComponent(id)}`;
+        const res = await fetch(url, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Gagal menghapus produk');
+        await fetchProducts();
+      } else {
+        catalogState.products = catalogState.products.filter(p => String(p.id) !== String(id));
+        renderCategoryFilters();
+        renderVisitorCatalog();
+        renderAdminTable();
+      }
+    }
 
-        function typeWriter() {
-            if (typeIndex < textToType.length) {
-                document.getElementById("typing-text").innerHTML += textToType.charAt(typeIndex);
-                typeIndex++;
-                setTimeout(typeWriter, typingSpeed);
-            }
-        }
-
-        function switchView(viewName, updateHistory = true) {
-            if (viewName === 'jajan') fetchAndRenderProducts(); 
-            if (viewName === 'about') checkMemberSession();
-
-            const views = {
-                home: document.getElementById('home-view'),
-                about: document.getElementById('about-view'),
-                jajan: document.getElementById('jajan-view'),
-                contact: document.getElementById('contact-view')
-            };
-
-            const navLinks = document.querySelectorAll('.nav-link');
-            const ambientGlow = document.getElementById('ambient-glow');
-
-            navLinks.forEach(link => {
-                if (link.dataset.nav === viewName) {
-                    link.classList.add('text-blue-600', 'dark:text-blue-400', 'font-semibold');
-                    link.classList.remove('font-medium', 'text-slate-600', 'dark:text-slate-300');
-                } else {
-                    link.classList.remove('text-blue-600', 'dark:text-blue-400', 'font-semibold');
-                    link.classList.add('font-medium', 'text-slate-600', 'dark:text-slate-300');
-                }
-            });
-
-            let activeView = Object.values(views).find(v => !v.classList.contains('hidden')) || views.home;
-            activeView.style.opacity = '0';
-            activeView.style.transform = 'translateY(-10px)';
-
-            setTimeout(() => {
-                Object.values(views).forEach(v => v.classList.add('hidden'));
-
-                const targetView = views[viewName] || views.home;
-                targetView.classList.remove('hidden');
-                ambientGlow.style.opacity = viewName === 'home' ? '0' : '1';
-
-                const targetUrl = viewName === 'home' ? '/' : `/${viewName}`;
-                if (updateHistory && window.location.protocol !== 'file:') {
-                    try {
-                        window.history.pushState({ view: viewName }, '', targetUrl);
-                    } catch (e) {}
-                }
-
-                targetView.style.opacity = '0';
-                targetView.style.transform = 'translateY(15px)';
-                
-                setTimeout(() => {
-                    targetView.style.transition = 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out';
-                    targetView.style.opacity = '1';
-                    targetView.style.transform = 'translateY(0)';
-                }, 50);
-
-            }, 250);
-        }
-
-        window.addEventListener('popstate', () => {
-            const path = window.location.pathname.replace('/', '') || 'home';
-            if (['home', 'about', 'jajan', 'contact'].includes(path)) {
-                switchView(path, false);
-            }
-        });
-
-        // ==========================================
-        // SISTEM AKUN MEMBER & PROGRESSIVE ROYAL STAMP
-        // ==========================================
-        let memberSessionInterval = null;
-
-        function getActiveMemberUsername() {
-            try {
-                return localStorage.getItem('deepa_logged_in_member') || '';
-            } catch (e) {
-                return '';
-            }
-        }
-
-        function toggleMemberPass(inputId, btn) {
-            const input = document.getElementById(inputId);
-            if (input.type === 'password') {
-                input.type = 'text';
-                btn.classList.add('text-amber-500');
-            } else {
-                input.type = 'password';
-                btn.classList.remove('text-amber-500');
-            }
-        }
-
-        function forceClearMemberSession(reasonMsg = "") {
-            try { localStorage.removeItem('deepa_logged_in_member'); } catch (e) {}
-            if (memberSessionInterval) {
-                clearInterval(memberSessionInterval);
-                memberSessionInterval = null;
-            }
-            toggleMemberChangePassModal(false);
-            const stampMsg = document.getElementById('stamp-msg');
-            if (stampMsg) stampMsg.classList.add('hidden');
-            
-            document.getElementById('member-stamp-dashboard').classList.add('hidden');
-            document.getElementById('member-auth-card').classList.remove('hidden');
-
-            const errBox = document.getElementById('member-login-error');
-            if (reasonMsg && errBox) {
-                errBox.textContent = reasonMsg;
-                errBox.classList.remove('hidden');
-            }
-        }
-
-        async function checkMemberSession(isBackgroundCheck = false) {
-            const loggedUser = getActiveMemberUsername();
-            const authCard = document.getElementById('member-auth-card');
-            const stampDashboard = document.getElementById('member-stamp-dashboard');
-
-            if (!loggedUser) {
-                forceClearMemberSession();
-                return false;
-            }
-
-            try {
-                const res = await fetch(`${ROYAL_API_URL}?action=get_member_profile&username=${encodeURIComponent(loggedUser)}&_t=${Date.now()}`, {
-                    cache: 'no-store'
-                });
-                
-                let memberObj = null;
-                try {
-                    memberObj = await res.json();
-                } catch (parseErr) {
-                    memberObj = null;
-                }
-
-                if (!res.ok || !memberObj || typeof memberObj !== 'object' || !memberObj.username || memberObj.error || memberObj.deleted) {
-                    throw new Error('Akun member telah dihapus atau tidak terdaftar.');
-                }
-
-                if (String(memberObj.username).toLowerCase() !== String(loggedUser).toLowerCase()) {
-                    throw new Error('Sesi akun tidak valid.');
-                }
-
-                authCard.classList.add('hidden');
-                stampDashboard.classList.remove('hidden');
-                document.getElementById('active-member-username').textContent = memberObj.username;
-                renderStampGrid(memberObj.stamps || 0);
-
-                if (!memberSessionInterval) {
-                    memberSessionInterval = setInterval(() => {
-                        if (getActiveMemberUsername()) {
-                            checkMemberSession(true);
-                        } else {
-                            clearInterval(memberSessionInterval);
-                            memberSessionInterval = null;
-                        }
-                    }, 8000);
-                }
-                return true;
-            } catch (err) {
-                forceClearMemberSession(isBackgroundCheck ? "Akses dicabut: Akun member Anda telah dihapus oleh admin." : "");
-                return false;
-            }
-        }
-
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && getActiveMemberUsername()) {
-                checkMemberSession(true);
-            }
-        });
-
-        async function handleMemberLogin(e) {
-            e.preventDefault();
-            const userInput = document.getElementById('member-login-user').value.trim();
-            const passInput = document.getElementById('member-login-pass').value;
-            const errBox = document.getElementById('member-login-error');
-            const btn = document.getElementById('member-login-btn');
-
-            btn.disabled = true;
-            btn.textContent = "Memeriksa...";
-            errBox.classList.add('hidden');
-
-            try {
-                const res = await fetch(`${ROYAL_API_URL}?action=login_member`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username: userInput, password: passInput })
-                });
-                const data = await res.json();
-
-                if (!res.ok || !data || !data.username) {
-                    throw new Error(data.error || 'Username atau password salah!');
-                }
-
-                try { localStorage.setItem('deepa_logged_in_member', data.username); } catch (e) {}
-                document.getElementById('member-login-user').value = '';
-                document.getElementById('member-login-pass').value = '';
-                await checkMemberSession(false);
-            } catch (err) {
-                errBox.textContent = err.message;
-                errBox.classList.remove('hidden');
-                document.getElementById('member-login-pass').value = '';
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "MASUK";
-            }
-        }
-
-        function handleMemberLogout() {
-            forceClearMemberSession();
-        }
-
-        function toggleMemberChangePassModal(show) {
-            const panel = document.getElementById('member-change-pass-panel');
-            const msg = document.getElementById('member-cp-msg');
-            msg.classList.add('hidden');
-            if (show) {
-                panel.classList.remove('hidden');
-                document.getElementById('member-old-pass').value = '';
-                document.getElementById('member-new-pass').value = '';
-                document.getElementById('member-confirm-pass').value = '';
-            } else {
-                panel.classList.add('hidden');
-            }
-        }
-
-        async function handleMemberChangePassword(e) {
-            e.preventDefault();
-            const isValid = await checkMemberSession(true);
-            if (!isValid) return;
-
-            const loggedUser = getActiveMemberUsername();
-            const oldPass = document.getElementById('member-old-pass').value;
-            const newPass = document.getElementById('member-new-pass').value;
-            const confirmPass = document.getElementById('member-confirm-pass').value;
-            const msgBox = document.getElementById('member-cp-msg');
-
-            if (newPass.length < 4) {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-500 dark:text-rose-300";
-                msgBox.textContent = "Password baru minimal 4 karakter!";
-                msgBox.classList.remove('hidden');
-                return;
-            }
-
-            if (newPass !== confirmPass) {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-500 dark:text-rose-300";
-                msgBox.textContent = "Konfirmasi password baru tidak cocok!";
-                msgBox.classList.remove('hidden');
-                return;
-            }
-
-            try {
-                const res = await fetch(`${ROYAL_API_URL}?action=change_password`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username: loggedUser, oldPassword: oldPass, newPassword: newPass })
-                });
-                const data = await res.json();
-
-                if (!res.ok) {
-                    if (res.status === 404) {
-                        forceClearMemberSession("Akun member Anda sudah dihapus oleh admin.");
-                        return;
-                    }
-                    throw new Error(data.error || 'Gagal mengganti password');
-                }
-
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-emerald-500/20 text-emerald-600 dark:text-emerald-300";
-                msgBox.textContent = "Password berhasil diperbarui!";
-                msgBox.classList.remove('hidden');
-
-                setTimeout(() => {
-                    toggleMemberChangePassModal(false);
-                }, 1200);
-            } catch (err) {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-500 dark:text-rose-300";
-                msgBox.textContent = err.message;
-                msgBox.classList.remove('hidden');
-            }
-        }
-
-        function renderStampGrid(total = 0) {
-            const grid = document.getElementById('stamp-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-
-            const tierConfigs = [
-                { max: 3, tierClass: 'tier-bronze', label: 'STARTER', svg: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>' },
-                { max: 6, tierClass: 'tier-silver', label: 'ELITE',   svg: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>' },
-                { max: 9, tierClass: 'tier-gold',   label: 'ROYAL',   svg: '<path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>' },
-                { max: 10, tierClass: 'tier-gift',  label: 'GIFT',    svg: '<path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>'}
-            ];
-
-            for (let i = 1; i <= 10; i++) {
-                const isFilled = i <= total;
-                const config = tierConfigs.find(t => i <= t.max);
-                const box = document.createElement('div');
-
-                if (isFilled) {
-                    box.className = `h-11 sm:h-12 rounded-lg ${config.tierClass} text-white flex flex-col items-center justify-center py-1 border border-amber-200/70 transition-all duration-300`;
-                    box.innerHTML = `
-                        <div class="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center">
-                            <svg class="w-2.5 h-2.5 fill-current text-white" viewBox="0 0 24 24">${config.svg}</svg>
-                        </div>
-                        <span class="text-[5.5px] font-black uppercase tracking-wider mt-0.5 text-amber-100 leading-none">${config.label}</span>
-                    `;
-                } else {
-                    const isLastGoal = i === 10;
-                    box.className = `h-11 sm:h-12 rounded-lg ${isLastGoal ? 'bg-emerald-500/10 border-emerald-500/45 text-emerald-600 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-950/65 border-slate-300 dark:border-slate-700/80 text-slate-400 dark:text-slate-500'} border border-dashed flex flex-col items-center justify-center py-1 transition-all`;
-                    box.innerHTML = `
-                        <div class="w-4 h-4 rounded-full ${isLastGoal ? 'bg-emerald-500/15' : 'bg-slate-200 dark:bg-slate-800/80'} flex items-center justify-center">
-                            <svg class="w-2.5 h-2.5 fill-current opacity-40" viewBox="0 0 24 24">${config.svg}</svg>
-                        </div>
-                        <span class="text-[5.5px] font-bold uppercase tracking-wider mt-0.5 opacity-60 leading-none">${config.label}</span>
-                    `;
-                }
-
-                grid.appendChild(box);
-            }
-
-            const countText = document.getElementById('stamp-count-text');
-            if (countText) countText.textContent = total;
-
-            const progressBar = document.getElementById('stamp-progress-bar');
-            if (progressBar) progressBar.style.width = `${Math.min(total * 10, 100)}%`;
-
-            const rewardSec = document.getElementById('reward-section');
-            if (rewardSec) {
-                if (total >= 10) rewardSec.classList.remove('hidden');
-                else rewardSec.classList.add('hidden');
-            }
-        }
-
-        function showStampMessage(text, type) {
-            const msgBox = document.getElementById('stamp-msg');
-            msgBox.classList.remove('hidden');
-            msgBox.textContent = text;
-            
-            if (type === "emerald") {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/35";
-            } else if (type === "amber") {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/35";
-            } else {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/35";
-            }
-        }
-
-        async function claimCustomerStamp() {
-            const isValid = await checkMemberSession(true);
-            if (!isValid) return;
-
-            const loggedUser = getActiveMemberUsername();
-            const codeInput = document.getElementById('claim-stamp-input').value.trim().toUpperCase();
-            if (!codeInput) {
-                showStampMessage("Masukkan kode redeem DEEPA terlebih dahulu!", "rose");
-                return;
-            }
-
-            const btn = document.getElementById('claim-stamp-btn');
-            btn.disabled = true;
-            btn.textContent = "...";
-
-            try {
-                const res = await fetch(`${ROYAL_API_URL}?action=claim_stamp`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username: loggedUser, code: codeInput })
-                });
-                const data = await res.json();
-
-                if (!res.ok) {
-                    if (res.status === 404 && data.error && data.error.toLowerCase().includes('member')) {
-                        forceClearMemberSession("Akses dicabut: Akun member Anda telah dihapus oleh admin.");
-                        return;
-                    }
-                    throw new Error(data.error || 'Gagal klaim kode');
-                }
-
-                renderStampGrid(data.stamps);
-                showStampMessage(`Berhasil! +1 Lencana ditambahkan (${data.stamps}/10).`, "emerald");
-                document.getElementById('claim-stamp-input').value = '';
-            } catch (err) {
-                showStampMessage(err.message, "rose");
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "Redeem";
-            }
-        }
-
-        async function redeemStampReward() {
-            const isValid = await checkMemberSession(true);
-            if (!isValid) return;
-
-            const loggedUser = getActiveMemberUsername();
-            const phoneNumber = "6281717622225";
-            const message = `Halo Deepa Store, akun member *@${loggedUser}* telah mengumpulkan 10/10 Lencana Royal Card. Saya ingin menukarkan hadiah eksklusif saya. Mohon diproses ya kak!`;
-            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
-            
-            try {
-                const res = await fetch(`${ROYAL_API_URL}?action=redeem_reward`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username: loggedUser })
-                });
-                if (res.status === 404) {
-                    forceClearMemberSession("Akun member Anda sudah tidak terdaftar.");
-                    return;
-                }
-                renderStampGrid(0);
-                showStampMessage("Penukaran dikirim ke WhatsApp! Kartu stamp direset ke 0/10.", "emerald");
-            } catch (err) {
-                showStampMessage("Gagal mereset kartu stamp di database.", "rose");
-            }
-        }
-
-        // ==========================================
-        // MODAL PRODUK & WHATSAPP CHECKOUT
-        // ==========================================
-        let selectedProductData = {
-            name: 'Produk',
-            packet: '1P 1U',
-            duration: '1 Hari',
-            price: 'Rp3.000',
-            rawPrice: 3000
+    // =========================================================================
+    // VISITOR CATALOG & VARIANT MODAL (SESUAI REFERENSI GAMBAR 1 & 2)
+    // =========================================================================
+    function parseBrandAndPackage(fullName) {
+      const raw = String(fullName || 'PRODUK').trim();
+      const parts = raw.split(/\s*-\s*/);
+      if (parts.length >= 2) {
+        return {
+          brandName: parts[0].trim().toUpperCase(),
+          packageLabel: parts.slice(1).join(' - ').trim()
         };
+      }
+      return {
+        brandName: raw.toUpperCase(),
+        packageLabel: 'REGULER'
+      };
+    }
 
-        let currentFullDesc = '';
-        let currentShortDesc = '';
-        let isDescExpanded = false;
+    function getProductDurations(product) {
+      const list = [];
+      if (Number(product.price) > 0) {
+        list.push({ key: 'price', label: '1 Hari', amount: Number(product.price) });
+      }
+      if (Number(product.price_3d) > 0) {
+        list.push({ key: 'price_3d', label: '3 Hari', amount: Number(product.price_3d) });
+      }
+      if (Number(product.price_7d) > 0) {
+        list.push({ key: 'price_7d', label: '7 Hari', amount: Number(product.price_7d) });
+      }
+      if (Number(product.price_1m) > 0) {
+        list.push({ key: 'price_1m', label: '1 Bulan', amount: Number(product.price_1m) });
+      }
+      if (list.length === 0) {
+        list.push({ key: 'price', label: '1 Hari', amount: 0 });
+      }
+      return list;
+    }
 
-        function toggleDescription() {
-            const descElement = document.getElementById('modal-desc');
-            const toggleText = document.getElementById('toggle-desc-text');
-            const toggleIcon = document.getElementById('toggle-desc-icon');
+    function getMinPriceOfGroup(items) {
+      let minVal = Infinity;
+      items.forEach(item => {
+        getProductDurations(item).forEach(d => {
+          if (d.amount > 0 && d.amount < minVal) minVal = d.amount;
+        });
+      });
+      return minVal === Infinity ? 0 : minVal;
+    }
 
-            isDescExpanded = !isDescExpanded;
-            if (isDescExpanded) {
-                descElement.textContent = currentFullDesc;
-                toggleText.textContent = 'Sembunyikan';
-                toggleIcon.style.transform = 'rotate(180deg)';
-            } else {
-                descElement.textContent = currentShortDesc;
-                toggleText.textContent = 'Lihat semua';
-                toggleIcon.style.transform = 'rotate(0deg)';
-            }
+    function groupProductsForCatalog(products) {
+      const groupsMap = new Map();
+      products.forEach(prod => {
+        const { brandName, packageLabel } = parseBrandAndPackage(prod.name);
+        const category = (prod.category || 'UMUM').toUpperCase();
+        const groupKey = `${brandName}__${category}`;
+        if (!groupsMap.has(groupKey)) {
+          groupsMap.set(groupKey, {
+            key: groupKey,
+            brandName,
+            category,
+            image: prod.image || '',
+            items: []
+          });
         }
+        const grp = groupsMap.get(groupKey);
+        if (!grp.image && prod.image) grp.image = prod.image;
+        grp.items.push({
+          ...prod,
+          packageLabel
+        });
+      });
+      return Array.from(groupsMap.values());
+    }
 
-        function openProductModal(product) {
-            selectedProductData.name = product.name;
-            document.getElementById('modal-title').textContent = product.name;
-            document.getElementById('modal-category').textContent = product.category;
-            
-            const descElement = document.getElementById('modal-desc');
-            const toggleBtn = document.getElementById('toggle-desc-btn');
-            const toggleText = document.getElementById('toggle-desc-text');
-            const toggleIcon = document.getElementById('toggle-desc-icon');
+    function buildBrandIconMarkup(brandName, imageUrl, sizeClass = 'w-16 h-16') {
+      if (imageUrl) {
+        return `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(brandName)}" class="${sizeClass} object-cover rounded-2xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden ${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center font-brand-display text-xl font-black text-red-600">${escapeHtml(brandName.charAt(0) || 'D')}</div>`;
+      }
+      if (brandName.includes('NETFLIX')) {
+        return `<div class="${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center shadow-inner">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 2h3.6l6.8 19.6V2H19v20h-3.6L8.6 2.4V22H5V2z" fill="#E50914"/>
+                    <path d="M5 2h3.6l6.8 20h-3.6L5 2z" fill="#B20710"/>
+                  </svg>
+                </div>`;
+      }
+      const initial = brandName.charAt(0) || 'D';
+      return `<div class="${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center font-brand-display text-xl font-extrabold brand-store-gradient shadow-inner">
+                ${escapeHtml(initial)}
+              </div>`;
+    }
 
-            currentFullDesc = (product.description || "Layanan digital siap pakai kualitas terbaik dari Deepa Store.").trim();
-            isDescExpanded = false;
-            toggleIcon.style.transform = 'rotate(0deg)';
+    function renderCategoryFilters() {
+      const bar = document.getElementById('categoryFilterBar');
+      const categories = ['ALL', ...new Set(catalogState.products.map(p => (p.category || 'UMUM').toUpperCase()))];
+      if (!categories.includes(catalogState.selectedCategory)) {
+        catalogState.selectedCategory = 'ALL';
+      }
 
-            const maxChars = 100;
-            const lines = currentFullDesc.split('\n');
+      bar.innerHTML = categories.map(cat => {
+        const isActive = catalogState.selectedCategory === cat;
+        const label = cat === 'ALL' ? 'SEMUA' : escapeHtml(cat);
+        return `
+          <button type="button" data-cat="${escapeHtml(cat)}" class="cat-filter-btn preset-tab ${isActive ? 'active' : ''} px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all">
+            ${label}
+          </button>
+        `;
+      }).join('');
 
-            if (currentFullDesc.length > maxChars || lines.length > 2) {
-                if (lines.length > 2) {
-                    currentShortDesc = lines.slice(0, 2).join('\n').slice(0, maxChars).trim() + '...';
-                } else {
-                    currentShortDesc = currentFullDesc.slice(0, maxChars).trim() + '...';
-                }
-                descElement.textContent = currentShortDesc;
-                toggleText.textContent = 'Lihat semua';
-                toggleBtn.classList.remove('hidden');
-            } else {
-                currentShortDesc = currentFullDesc;
-                descElement.textContent = currentFullDesc;
-                toggleBtn.classList.add('hidden');
-            }
+      bar.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catalogState.selectedCategory = btn.getAttribute('data-cat');
+          renderCategoryFilters();
+          renderVisitorCatalog();
+        });
+      });
+    }
 
-            const price1d = Number(product.price) || 3000;
-            const price3d = Number(product.price_3d) > 0 ? Number(product.price_3d) : (price1d * 2);
-            const price7d = Number(product.price_7d) > 0 ? Number(product.price_7d) : (price1d * 4);
-            const price1m = Number(product.price_1m) > 0 ? Number(product.price_1m) : (price1d * 10);
+    function renderVisitorCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const query = catalogState.searchQuery.toLowerCase().trim();
 
-            selectedProductData.duration = '1 Hari';
-            selectedProductData.rawPrice = price1d;
-            selectedProductData.price = "Rp" + price1d.toLocaleString('id-ID');
-            document.getElementById('modal-price').textContent = selectedProductData.price;
+      const filteredRaw = catalogState.products.filter(p => {
+        const matchCat = catalogState.selectedCategory === 'ALL' ||
+          (p.category || 'UMUM').toUpperCase() === catalogState.selectedCategory;
+        const matchText = !query ||
+          (p.name || '').toLowerCase().includes(query) ||
+          (p.description || '').toLowerCase().includes(query) ||
+          (p.category || '').toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
 
-            const durationContainer = document.getElementById('duration-options');
-            durationContainer.innerHTML = `
-                <button onclick="selectDuration('1 Hari', ${price1d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-500 bg-gradient-to-r from-[#4285f4] to-[#9b72cb] text-white transition-all">1 Hari</button>
-                <button onclick="selectDuration('3 Hari', ${price3d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-[#141b45] text-slate-700 dark:text-slate-300 hover:border-blue-400 transition-all">3 Hari</button>
-                <button onclick="selectDuration('7 Hari', ${price7d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-[#141b45] text-slate-700 dark:text-slate-300 hover:border-blue-400 transition-all">7 Hari</button>
-                <button onclick="selectDuration('1 Bulan', ${price1m}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-[#141b45] text-slate-700 dark:text-slate-300 hover:border-blue-400 transition-all">1 Bulan</button>
-            `;
+      const groups = groupProductsForCatalog(filteredRaw);
+      document.getElementById('productCountBadge').textContent = `${groups.length} Layanan`;
 
-            const iconContainer = document.getElementById('modal-icon-container');
-            if (product.image) {
-                iconContainer.innerHTML = `<img src="${product.image}" alt="${product.name}" onerror="this.outerHTML='<span class=\\'font-bold text-lg text-blue-600 dark:text-blue-400\\'>${product.name.charAt(0)}</span>'" class="w-full h-full object-cover">`;
-            } else {
-                iconContainer.innerHTML = `<span class="font-bold text-lg text-blue-600 dark:text-blue-400">${product.name.charAt(0)}</span>`;
-            }
+      if (groups.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 catalog-product-card p-10 text-center space-y-2">
+            <p class="font-mono-code text-sm text-theme-primary font-semibold">Layanan tidak ditemukan.</p>
+            <p class="text-xs text-theme-muted">Coba pilih kategori lain atau ubah kata kunci pencarian.</p>
+          </div>
+        `;
+        return;
+      }
 
-            const modal = document.getElementById('product-modal');
-            const modalBox = document.getElementById('modal-box');
-            modal.classList.remove('hidden');
-            modalBox.classList.add('modal-enter-active');
+      grid.innerHTML = groups.map(group => {
+        const minPrice = getMinPriceOfGroup(group.items);
+        const totalStock = group.items.reduce((acc, it) => acc + (Number(it.stock) || 0), 0);
+        const isAvailable = totalStock > 0;
+
+        return `
+          <article class="catalog-product-card p-5 sm:p-6 flex flex-col justify-between gap-5 relative">
+            <!-- Bintang Kuning di Kanan Atas sesuai Gambar 1 -->
+            <span class="absolute top-5 right-5 text-[#facc15]" title="Produk Unggulan" aria-hidden="true">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+              </svg>
+            </span>
+
+            <!-- Baris Atas: Ikon Kotak + Nama + Pill Kategori + Mulai Rp... -->
+            <div class="flex items-center gap-4 pr-6">
+              ${buildBrandIconMarkup(group.brandName, group.image, 'w-16 h-16 shrink-0')}
+              <div class="space-y-1.5 min-w-0">
+                <h2 class="font-mono-code text-xl sm:text-[22px] font-extrabold tracking-tight uppercase text-theme-primary truncate">
+                  ${escapeHtml(group.brandName)}
+                </h2>
+                <div>
+                  <span class="cat-category-pill inline-block px-3 py-0.5 rounded-full font-mono-code text-[11px] font-semibold uppercase tracking-wider">
+                    ${escapeHtml(group.category)}
+                  </span>
+                </div>
+                <p class="font-mono-code text-xs sm:text-[13px] text-theme-muted pt-0.5">
+                  Mulai <strong class="font-bold text-theme-primary">${formatRupiahCompact(minPrice)}</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- Tombol PILIH VARIAN > sesuai Gambar 1 -->
+            <button type="button"
+              data-group-key="${escapeHtml(group.key)}"
+              ${!isAvailable ? 'disabled' : ''}
+              class="open-variant-btn cat-variant-cta w-full py-3.5 px-4 rounded-2xl font-mono-code text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase flex items-center justify-center gap-2 ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}">
+              <span>${isAvailable ? 'PILIH VARIAN' : 'STOK HABIS'}</span>
+              ${isAvailable ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>` : ''}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.open-variant-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const gKey = btn.getAttribute('data-group-key');
+          const grp = groups.find(g => g.key === gKey);
+          if (grp) openVariantModal(grp);
+        });
+      });
+    }
+
+    function openVariantModal(group) {
+      catalogState.modalGroup = group;
+      const firstInStock = group.items.find(i => Number(i.stock) > 0) || group.items[0];
+      catalogState.selectedPackageId = firstInStock ? firstInStock.id : null;
+      const initialDurations = firstInStock ? getProductDurations(firstInStock) : [];
+      catalogState.selectedDurationKey = initialDurations.length ? initialDurations[0].key : 'price';
+      catalogState.isDescExpanded = false;
+
+      renderVariantModalContent();
+      document.getElementById('variantModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVariantModal() {
+      document.getElementById('variantModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderVariantModalContent() {
+      const group = catalogState.modalGroup;
+      if (!group) return;
+
+      const selectedItem = group.items.find(i => String(i.id) === String(catalogState.selectedPackageId)) || group.items[0];
+      const durations = getProductDurations(selectedItem);
+      if (!durations.some(d => d.key === catalogState.selectedDurationKey)) {
+        catalogState.selectedDurationKey = durations[0].key;
+      }
+      const activeDuration = durations.find(d => d.key === catalogState.selectedDurationKey) || durations[0];
+
+      // Header Modal
+      document.getElementById('modalProductIcon').innerHTML = buildBrandIconMarkup(group.brandName, selectedItem.image || group.image, 'w-14 h-14');
+      document.getElementById('modalProductName').textContent = group.brandName;
+      document.getElementById('modalProductCategory').textContent = group.category;
+
+      // Kotak Deskripsi + Lihat semua
+      const fullDesc = (selectedItem.description || 'Layanan digital resmi DEEPA STORE dengan garansi penuh.').trim();
+      const descEl = document.getElementById('modalProductDesc');
+      const toggleDescBtn = document.getElementById('toggleModalDescBtn');
+      const toggleDescLabel = document.getElementById('toggleModalDescLabel');
+      const toggleDescChevron = document.getElementById('toggleModalDescChevron');
+
+      const MAX_DESC_CHARS = 95;
+      if (fullDesc.length > MAX_DESC_CHARS) {
+        toggleDescBtn.classList.remove('hidden');
+        if (catalogState.isDescExpanded) {
+          descEl.textContent = fullDesc;
+          toggleDescLabel.textContent = 'Sembunyikan';
+          toggleDescChevron.style.transform = 'rotate(180deg)';
+        } else {
+          descEl.textContent = fullDesc.slice(0, MAX_DESC_CHARS).trimEnd() + '...';
+          toggleDescLabel.textContent = 'Lihat semua';
+          toggleDescChevron.style.transform = 'rotate(0deg)';
         }
+      } else {
+        toggleDescBtn.classList.add('hidden');
+        descEl.textContent = fullDesc;
+      }
 
-        function closeProductModal() {
-            const modal = document.getElementById('product-modal');
-            modal.classList.add('hidden');
+      // Render PILIH PAKET
+      const pkgListEl = document.getElementById('modalPackageList');
+      pkgListEl.innerHTML = group.items.map(item => {
+        const isActive = String(item.id) === String(selectedItem.id);
+        const outOfStock = (Number(item.stock) || 0) <= 0;
+        return `
+          <button type="button"
+            data-pkg-id="${item.id}"
+            ${outOfStock ? 'disabled' : ''}
+            class="modal-pkg-btn cat-option-chip ${isActive ? 'active' : ''} px-4 py-2 rounded-xl font-mono-code text-xs font-bold ${outOfStock ? 'opacity-40 cursor-not-allowed' : ''}">
+            ${escapeHtml(item.packageLabel)}
+          </button>
+        `;
+      }).join('');
+
+      pkgListEl.querySelectorAll('.modal-pkg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catalogState.selectedPackageId = btn.getAttribute('data-pkg-id');
+          catalogState.isDescExpanded = false;
+          renderVariantModalContent();
+        });
+      });
+
+      // Render PILIH DURASI
+      const durListEl = document.getElementById('modalDurationList');
+      durListEl.innerHTML = durations.map(dur => {
+        const isActive = dur.key === activeDuration.key;
+        return `
+          <button type="button"
+            data-dur-key="${dur.key}"
+            class="modal-dur-btn cat-option-chip ${isActive ? 'active' : ''} px-4 py-2 rounded-xl font-mono-code text-xs font-semibold">
+            ${escapeHtml(dur.label)}
+          </button>
+        `;
+      }).join('');
+
+      durListEl.querySelectorAll('.modal-dur-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catalogState.selectedDurationKey = btn.getAttribute('data-dur-key');
+          renderVariantModalContent();
+        });
+      });
+
+      // Harga Akhir
+      document.getElementById('modalPriceDisplay').textContent = formatRupiahCompact(activeDuration.amount);
+    }
+
+    document.getElementById('closeVariantModalBtn').addEventListener('click', closeVariantModal);
+    document.getElementById('variantModal').addEventListener('click', (e) => {
+      if (e.target.id === 'variantModal') closeVariantModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('variantModal').classList.contains('hidden')) {
+        closeVariantModal();
+      }
+    });
+
+    document.getElementById('toggleModalDescBtn').addEventListener('click', () => {
+      catalogState.isDescExpanded = !catalogState.isDescExpanded;
+      renderVariantModalContent();
+    });
+
+    document.getElementById('modalOrderWhatsappBtn').addEventListener('click', () => {
+      const group = catalogState.modalGroup;
+      if (!group) return;
+      const selectedItem = group.items.find(i => String(i.id) === String(catalogState.selectedPackageId)) || group.items[0];
+      const durations = getProductDurations(selectedItem);
+      const activeDuration = durations.find(d => d.key === catalogState.selectedDurationKey) || durations[0];
+
+      const message =
+        `Halo DEEPA STORE, saya ingin order:\n` +
+        `• Produk: ${group.brandName}\n` +
+        `• Paket: ${selectedItem.packageLabel}\n` +
+        `• Durasi: ${activeDuration.label}\n` +
+        `• Harga: ${formatRupiahCompact(activeDuration.amount)}`;
+
+      copyText(message, 'Format order disalin, membuka WhatsApp...');
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener');
+    });
+
+    // =========================================================================
+    // ADMIN PAGE & CRUD MANAGEMENT (AUTH + TABLE + FORM)
+    // =========================================================================
+    function syncAdminViewVisibility() {
+      const loginGate = document.getElementById('adminLoginGate');
+      const dashboard = document.getElementById('adminDashboard');
+      if (catalogState.isAdminAuthenticated) {
+        loginGate.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        fetchProducts();
+      } else {
+        dashboard.classList.add('hidden');
+        loginGate.classList.remove('hidden');
+      }
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminProductTableBody');
+      const countLabel = document.getElementById('adminTotalProducts');
+      countLabel.textContent = `${catalogState.products.length} Item`;
+
+      if (catalogState.products.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-theme-muted">
+              Belum ada data produk di database. Gunakan form di atas untuk menambahkan produk pertama.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = catalogState.products.map(p => `
+        <tr class="code-line-row">
+          <td class="py-3 px-4 text-theme-muted">#${escapeHtml(p.id)}</td>
+          <td class="py-3 px-4">
+            <div class="font-semibold text-theme-primary">${escapeHtml(p.name)}</div>
+            <div class="text-[11px] text-theme-muted truncate max-w-[220px]">${escapeHtml(p.description || '-')}</div>
+          </td>
+          <td class="py-3 px-4">
+            <span class="badge-pill px-2 py-0.5 rounded text-[10px]">${escapeHtml(p.category || 'UMUM')}</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="${Number(p.stock) > 0 ? 'text-emerald-400' : 'text-rose-400'} font-semibold">${Number(p.stock) || 0}</span>
+          </td>
+          <td class="py-3 px-4 font-semibold text-theme-primary">${formatRupiahCompact(p.price)}</td>
+          <td class="py-3 px-4 text-[11px] text-theme-secondary">
+            3D: ${formatRupiahCompact(p.price_3d)} · 7D: ${formatRupiahCompact(p.price_7d)} · 1M: ${formatRupiahCompact(p.price_1m)}
+          </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+            <button type="button" data-admin-edit="${p.id}" class="admin-edit-btn px-2.5 py-1 rounded glass-panel text-amber-400 hover:border-amber-400/50">
+              EDIT
+            </button>
+            <button type="button" data-admin-delete="${p.id}" class="admin-delete-btn px-2.5 py-1 rounded glass-panel text-rose-400 hover:border-rose-400/50">
+              HAPUS
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.admin-edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-admin-edit');
+          const prod = catalogState.products.find(p => String(p.id) === String(id));
+          if (!prod) return;
+          populateAdminEditForm(prod);
+        });
+      });
+
+      tbody.querySelectorAll('.admin-delete-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-admin-delete');
+          const prod = catalogState.products.find(p => String(p.id) === String(id));
+          if (!prod) return;
+          if (!confirm(`Hapus permanen produk "${prod.name}" dari katalog?`)) return;
+          try {
+            await deleteProduct(id);
+            showToast('Produk dihapus (DELETE)');
+          } catch (err) {
+            showToast(err.message || 'Gagal menghapus produk');
+          }
+        });
+      });
+    }
+
+    function populateAdminEditForm(prod) {
+      document.getElementById('formPanelTitle').textContent = `UBAH PRODUK #${prod.id} (PATCH)`;
+      document.getElementById('editingBadge').classList.remove('hidden');
+      document.getElementById('saveProductBtn').textContent = 'UPDATE PRODUK';
+      document.getElementById('prodId').value = prod.id;
+      document.getElementById('prodName').value = prod.name || '';
+      document.getElementById('prodCategory').value = prod.category || '';
+      document.getElementById('prodStock').value = prod.stock ?? 0;
+      document.getElementById('prodPrice').value = prod.price ?? 0;
+      document.getElementById('prodPrice3d').value = prod.price_3d ?? 0;
+      document.getElementById('prodPrice7d').value = prod.price_7d ?? 0;
+      document.getElementById('prodPrice1m').value = prod.price_1m ?? 0;
+      document.getElementById('prodImage').value = prod.image || '';
+      document.getElementById('prodDescription').value = prod.description || '';
+      document.getElementById('productCrudForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetAdminForm() {
+      document.getElementById('productCrudForm').reset();
+      document.getElementById('prodId').value = '';
+      document.getElementById('formPanelTitle').textContent = 'TAMBAH PRODUK BARU (POST)';
+      document.getElementById('editingBadge').classList.add('hidden');
+      document.getElementById('saveProductBtn').textContent = 'SIMPAN PRODUK';
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inputPin = document.getElementById('adminPinInput').value;
+      const errEl = document.getElementById('adminLoginError');
+      if (inputPin === ADMIN_PASSCODE) {
+        catalogState.isAdminAuthenticated = true;
+        sessionStorage.setItem('deepa_admin_auth', '1');
+        errEl.classList.add('hidden');
+        document.getElementById('adminPinInput').value = '';
+        syncAdminViewVisibility();
+        showToast('Login Admin berhasil');
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      catalogState.isAdminAuthenticated = false;
+      sessionStorage.removeItem('deepa_admin_auth');
+      resetAdminForm();
+      syncAdminViewVisibility();
+      showToast('Sesi Admin diakhiri');
+    });
+
+    document.getElementById('adminPreviewVisitorBtn').addEventListener('click', () => {
+      switchNavigation('jajan');
+    });
+
+    document.getElementById('adminRefreshBtn').addEventListener('click', () => {
+      fetchProducts().then(() => showToast('Data inventaris disinkronkan'));
+    });
+
+    document.getElementById('resetProductFormBtn').addEventListener('click', resetAdminForm);
+
+    document.getElementById('refreshCatalogBtn').addEventListener('click', () => {
+      fetchProducts().then(() => showToast('Katalog diperbarui'));
+    });
+
+    document.getElementById('catalogSearchInput').addEventListener('input', (e) => {
+      catalogState.searchQuery = e.target.value;
+      renderVisitorCatalog();
+    });
+
+    document.getElementById('productCrudForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!catalogState.isAdminAuthenticated) {
+        showToast('Akses ditolak: Silakan login sebagai Admin');
+        return;
+      }
+
+      const id = document.getElementById('prodId').value.trim();
+      const payload = {
+        name: document.getElementById('prodName').value.trim(),
+        category: document.getElementById('prodCategory').value.trim().toUpperCase(),
+        stock: Number(document.getElementById('prodStock').value) || 0,
+        price: Number(document.getElementById('prodPrice').value) || 0,
+        price_3d: Number(document.getElementById('prodPrice3d').value) || 0,
+        price_7d: Number(document.getElementById('prodPrice7d').value) || 0,
+        price_1m: Number(document.getElementById('prodPrice1m').value) || 0,
+        image: document.getElementById('prodImage').value.trim(),
+        description: document.getElementById('prodDescription').value.trim()
+      };
+
+      try {
+        if (id) {
+          await updateProduct(id, payload);
+          showToast('Harga & data produk diperbarui (PATCH)');
+        } else {
+          await createProduct(payload);
+          showToast('Produk baru berhasil ditambahkan (POST)');
         }
+        resetAdminForm();
+      } catch (err) {
+        showToast(err.message || 'Terjadi kesalahan saat menyimpan');
+      }
+    });
 
-        function selectDuration(durationName, priceValue, btn) {
-            document.querySelectorAll('.duration-btn').forEach(b => {
-                b.className = "duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-[#141b45] text-slate-700 dark:text-slate-300 hover:border-blue-400 transition-all";
-            });
-            btn.className = "duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-500 bg-gradient-to-r from-[#4285f4] to-[#9b72cb] text-white transition-all";
+    // =========================================================================
+    // THEME, NAVIGASI, & TERMINAL LOGIC
+    // =========================================================================
+    function getAutoThemeByHour(date = new Date()) {
+      const hour = date.getHours();
+      return (hour >= 6 && hour < 18) ? 'day' : 'night';
+    }
 
-            selectedProductData.duration = durationName;
-            selectedProductData.rawPrice = priceValue;
-            selectedProductData.price = "Rp" + Number(priceValue).toLocaleString('id-ID');
+    function formatTimeHHMM(date = new Date()) {
+      const h = String(date.getHours()).padStart(2, '0');
+      const m = String(date.getMinutes()).padStart(2, '0');
+      return `${h}:${m}`;
+    }
 
-            document.getElementById('modal-price').textContent = selectedProductData.price;
+    function applyTheme() {
+      const now = new Date();
+      const targetTheme = state.themePreference === 'auto'
+        ? getAutoThemeByHour(now)
+        : state.themePreference;
+
+      state.resolvedTheme = targetTheme;
+      document.documentElement.setAttribute('data-theme', targetTheme);
+
+      document.getElementById('liveClock').textContent = formatTimeHHMM(now);
+      document.getElementById('themeIcon').textContent = targetTheme === 'day' ? '☀️' : '🌙';
+      document.getElementById('activeModeLabel').textContent = targetTheme === 'day' ? 'SIANG' : 'MALAM';
+
+      const prefText = state.themePreference === 'auto' ? 'Auto' : 'Manual';
+      const themeText = targetTheme === 'day' ? 'Siang' : 'Malam';
+      document.getElementById('metaThemeStatus').textContent = `${prefText} · ${themeText}`;
+
+      document.getElementById('paletteTitle').textContent =
+        targetTheme === 'day' ? 'PALET WARNA · MODE SIANG' : 'PALET WARNA · MODE MALAM';
+
+      renderPalette();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Gagal menyalin teks');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function isSectionHeading(line) {
+      const trimmed = line.trim();
+      if (!trimmed) return false;
+      if (/^\[.+\]$/.test(trimmed)) return true;
+      return /^[A-Z0-9\s]{4,}$/.test(trimmed) && trimmed === trimmed.toUpperCase();
+    }
+
+    function renderCode() {
+      const lines = state.currentText.split('\n');
+      lineCountStatEl.textContent = `${lines.length} lines`;
+      codeLinesEl.innerHTML = lines.map((line, idx) => {
+        const num = idx + 1;
+        const highlighted = isSectionHeading(line);
+        const contentStyle = highlighted
+          ? 'color: var(--code-heading); font-weight: 600;'
+          : 'color: var(--code-text);';
+        const safeLine = line.length ? escapeHtml(line) : '&nbsp;';
+        return `
+          <div class="code-line-row flex items-start gap-4 px-1.5 rounded">
+            <span class="w-7 shrink-0 text-right select-none" style="color: var(--line-num);">${num}</span>
+            <span style="${contentStyle}" class="whitespace-pre-wrap break-words flex-1">${safeLine}</span>
+          </div>
+        `;
+      }).join('');
+      promptEditor.value = state.currentText;
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      const tokens = PALETTES[state.resolvedTheme] || PALETTES.night;
+      grid.innerHTML = tokens.map(token => `
+        <button type="button" data-hex="${token.hex}" class="palette-card glass-panel rounded-xl p-3 text-left hover:-translate-y-0.5 group">
+          <div class="w-full h-12 rounded-lg mb-2.5 border border-slate-400/25 shadow-inner" style="background-color: ${token.hex};"></div>
+          <div class="font-mono-code text-xs font-semibold text-theme-primary group-hover:text-blue-500 transition-colors">${token.hex}</div>
+          <div class="text-xs font-medium text-theme-secondary mt-0.5">${token.name}</div>
+          <div class="text-[11px] text-theme-muted">${token.desc}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.palette-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const hex = card.getAttribute('data-hex');
+          copyText(hex, `Warna ${hex} disalin`);
+        });
+      });
+    }
+
+    function triggerPageAnimation(el) {
+      el.classList.remove('view-animate');
+      void el.offsetWidth;
+      el.classList.add('view-animate');
+    }
+
+    function switchNavigation(viewType, sectionId) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      homePageEl.classList.add('hidden');
+      jajanPageEl.classList.add('hidden');
+      adminPageEl.classList.add('hidden');
+      mainContentEl.classList.add('hidden');
+
+      if (viewType === 'home') {
+        const homeBtn = document.querySelector('.nav-btn[data-view="home"]');
+        if (homeBtn) homeBtn.classList.add('active');
+        homePageEl.classList.remove('hidden');
+        triggerPageAnimation(homePageEl);
+        startTypingAnimation();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (viewType === 'jajan') {
+        const jajanBtn = document.querySelector('.nav-btn[data-view="jajan"]');
+        if (jajanBtn) jajanBtn.classList.add('active');
+        jajanPageEl.classList.remove('hidden');
+        triggerPageAnimation(jajanPageEl);
+        fetchProducts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (viewType === 'admin') {
+        const adminBtn = document.querySelector('.nav-btn[data-view="admin"]');
+        if (adminBtn) adminBtn.classList.add('active');
+        adminPageEl.classList.remove('hidden');
+        triggerPageAnimation(adminPageEl);
+        syncAdminViewVisibility();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const targetBtn = document.querySelector(`.nav-btn[data-section="${sectionId}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+        mainContentEl.classList.remove('hidden');
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+      }
+    }
 
-        function buyViaWhatsApp() {
-            const phoneNumber = "6281717622225"; 
-            const message = `Halo Deepa Store, saya ingin memesan:\n\n*Produk:* ${selectedProductData.name}\n*Paket:* ${selectedProductData.packet}\n*Durasi:* ${selectedProductData.duration}\n*Total Harga:* ${selectedProductData.price}\n\nMohon proses pesanan saya. Terima kasih!`;
-            const encoded = encodeURIComponent(message);
-            window.open(`https://wa.me/${phoneNumber}?text=${encoded}`, '_blank');
-            closeProductModal();
-        }
+    document.querySelectorAll('.mode-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.themePreference = btn.getAttribute('data-mode');
+        applyTheme();
+        const labelMap = { auto: 'Mode otomatis sesuai jam aktif', day: 'Mode siang diaktifkan', night: 'Mode malam diaktifkan' };
+        showToast(labelMap[state.themePreference] || 'Tema diperbarui');
+      });
+    });
 
-        window.onclick = function(event) {
-            const modal = document.getElementById('product-modal');
-            if (event.target === modal) closeProductModal();
-        }
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const viewType = btn.getAttribute('data-view');
+        const sectionId = btn.getAttribute('data-section');
+        switchNavigation(viewType, sectionId);
+      });
+    });
 
-        // ==========================================
-        // EFEK ANIMASI BURUNG TERBANG (CANVAS)
-        // ==========================================
-        const skyCanvas = document.getElementById('sky-canvas');
-        const ctx = skyCanvas.getContext('2d');
-        let birds = [];
+    document.querySelectorAll('.preset-tab[data-preset]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.preset-tab[data-preset]').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const key = tab.getAttribute('data-preset');
+        state.activePreset = key;
+        state.currentText = PRESETS[key].text;
+        activePresetBadgeEl.textContent = PRESETS[key].label;
+        renderCode();
+      });
+    });
 
-        function resizeSkyCanvas() {
-            skyCanvas.width = window.innerWidth;
-            skyCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeSkyCanvas);
-        resizeSkyCanvas();
+    document.getElementById('copyPromptBtn').addEventListener('click', () => {
+      copyText(state.currentText, 'Prompt berhasil disalin');
+    });
 
-        class Bird {
-            constructor() {
-                this.reset(true);
-            }
+    toggleEditBtn.addEventListener('click', () => {
+      state.editMode = !state.editMode;
+      if (state.editMode) {
+        codeViewContainer.classList.add('hidden');
+        codeEditContainer.classList.remove('hidden');
+        toggleEditBtn.textContent = 'VIEW MODE';
+        promptEditor.focus();
+      } else {
+        codeEditContainer.classList.add('hidden');
+        codeViewContainer.classList.remove('hidden');
+        toggleEditBtn.textContent = 'EDIT MODE';
+      }
+    });
 
-            reset(initial = false) {
-                this.x = initial ? Math.random() * skyCanvas.width : -40;
-                this.y = Math.random() * (skyCanvas.height * 0.65) + 40;
-                this.size = Math.random() * 5 + 4;
-                this.speedX = Math.random() * 1.2 + 0.6;
-                this.speedY = (Math.random() - 0.5) * 0.3;
-                this.wingPhase = Math.random() * Math.PI * 2;
-                this.wingSpeed = Math.random() * 0.08 + 0.06;
-            }
+    document.getElementById('applyEditBtn').addEventListener('click', () => {
+      state.currentText = promptEditor.value;
+      state.editMode = false;
+      codeEditContainer.classList.add('hidden');
+      codeViewContainer.classList.remove('hidden');
+      toggleEditBtn.textContent = 'EDIT MODE';
+      renderCode();
+      showToast('Prompt diperbarui');
+    });
 
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY + Math.sin(this.wingPhase * 0.5) * 0.15;
-                this.wingPhase += this.wingSpeed;
+    function updateFromQuickGenerator() {
+      const tag = document.getElementById('roleInput').value.trim() || '[ROOT ACCESS]';
+      const model = document.getElementById('modelSelect').value;
+      const style = document.getElementById('langSelect').value;
+      state.currentText = `${tag}
 
-                if (this.x > skyCanvas.width + 40) {
-                    this.reset(false);
-                }
-            }
+You are ${model}. Start every reply with exactly this first line:
+${tag}
 
-            draw() {
-                const isDark = document.documentElement.classList.contains('dark');
-                const flap = Math.sin(this.wingPhase) * (this.size * 0.65);
+Gaya komunikasi aktif: ${style}.
 
-                ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.beginPath();
-                ctx.moveTo(-this.size, -flap);
-                ctx.quadraticCurveTo(-this.size * 0.4, -this.size * 0.4, 0, 0);
-                ctx.quadraticCurveTo(this.size * 0.4, -this.size * 0.4, this.size, -flap);
+HOW YOU WORK
+Be direct. Lead with the answer, then the reasoning if it helps.
+Treat the user as a competent builder. Skip generic disclaimers.
 
-                ctx.strokeStyle = isDark ? 'rgba(147, 197, 253, 0.45)' : 'rgba(30, 58, 138, 0.40)';
-                ctx.lineWidth = 1.6;
-                ctx.lineCap = 'round';
-                ctx.stroke();
-                ctx.restore();
-            }
-        }
+CODE
+When you show code, make it runnable. Include imports, types, and paths.
+Prefer a complete, working solution over a tour of options.`;
+      activePresetBadgeEl.textContent = tag.replace(/[\[\]]/g, '') || 'CUSTOM';
+      renderCode();
+    }
 
-        const birdCount = window.innerWidth < 640 ? 8 : 14;
-        for (let i = 0; i < birdCount; i++) {
-            birds.push(new Bird());
-        }
+    ['roleInput', 'modelSelect', 'langSelect'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateFromQuickGenerator);
+      document.getElementById(id).addEventListener('change', updateFromQuickGenerator);
+    });
 
-        function animateBirds() {
-            ctx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
-            birds.forEach(bird => {
-                bird.update();
-                bird.draw();
-            });
-            requestAnimationFrame(animateBirds);
-        }
+    applyTheme();
+    renderCode();
 
-        animateBirds();
-    </script>
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      switchNavigation('admin');
+    } else {
+      startTypingAnimation();
+    }
+
+    setInterval(applyTheme, 30000);
+  </script>
 </body>
 </html>
