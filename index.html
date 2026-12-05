@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" class="transition-colors duration-1000 bg-blue-200 dark:bg-slate-900">
+<html lang="id" class="transition-colors duration-1000">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
-    <title>DEEPA STORE</title>
+    <title>Deepa Store - Selected Work</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -34,6 +34,37 @@
         .curtain-up { transform: translateY(-100%); }
         .curtain-down { transform: translateY(100%); }
 
+        /* Cosmic Neon Day & Night Backgrounds */
+        #bg-day {
+            background-color: #f4f7fc;
+            background-image:
+                radial-gradient(ellipse 75% 55% at 12% 8%, rgba(59, 130, 246, 0.18) 0%, transparent 65%),
+                radial-gradient(ellipse 65% 50% at 88% 12%, rgba(168, 85, 247, 0.15) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 55% at 80% 72%, rgba(244, 140, 85, 0.13) 0%, transparent 65%),
+                radial-gradient(ellipse 80% 60% at 18% 88%, rgba(56, 189, 248, 0.15) 0%, transparent 65%);
+        }
+        #bg-night {
+            background-color: #121738;
+            background-image:
+                radial-gradient(ellipse 75% 55% at 12% 8%, rgba(25, 65, 138, 0.88) 0%, transparent 65%),
+                radial-gradient(ellipse 65% 50% at 88% 12%, rgba(92, 42, 118, 0.75) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 55% at 80% 72%, rgba(56, 30, 88, 0.58) 0%, transparent 65%),
+                radial-gradient(ellipse 80% 60% at 18% 88%, rgba(20, 40, 95, 0.88) 0%, transparent 65%);
+        }
+
+        .neon-gradient-text {
+            background: linear-gradient(90deg, #2563eb 0%, #7c3aed 35%, #db2777 68%, #ea580c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dark .neon-gradient-text {
+            background: linear-gradient(90deg, #4285f4 0%, #9b72cb 35%, #d96570 68%, #f48c55 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
         .typing-cursor {
             display: inline-block; width: 8px; height: 1.2em;
             background-color: currentColor; vertical-align: middle;
@@ -50,24 +81,30 @@
         }
 
         .futuristic-card {
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(59, 130, 246, 0.18);
+            box-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
         }
         .dark .futuristic-card {
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(56, 189, 248, 0.12);
+            background: rgba(13, 15, 38, 0.88);
+            border: 1px solid rgba(120, 140, 195, 0.24);
+            box-shadow: 0 24px 60px -15px rgba(5, 8, 25, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
-        /* CLEAN FLAT OBSIDIAN & GOLD ROYAL CARD */
+        /* CLEAN FLAT OBSIDIAN & GOLD ROYAL CARD (ADAPTIVE DAY/NIGHT) */
         .royal-card-frame {
-            background: linear-gradient(160deg, rgba(15, 23, 42, 0.94) 0%, rgba(23, 37, 84, 0.92) 55%, rgba(15, 23, 42, 0.96) 100%);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(239, 246, 255, 0.95) 55%, rgba(245, 243, 255, 0.96) 100%);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(251, 191, 36, 0.3);
+            border: 1px solid rgba(217, 119, 6, 0.32);
+            box-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.15);
+        }
+        .dark .royal-card-frame {
+            background: linear-gradient(160deg, rgba(13, 15, 38, 0.94) 0%, rgba(25, 34, 82, 0.92) 55%, rgba(13, 15, 38, 0.96) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            box-shadow: 0 24px 60px -15px rgba(5, 8, 25, 0.8);
         }
 
         .royal-gold-shimmer {
@@ -89,7 +126,7 @@
         }
         .platform-item::before {
             content: ''; position: absolute; inset: 0;
-            background: linear-gradient(120deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+            background: linear-gradient(120deg, transparent, rgba(66, 133, 244, 0.12), transparent);
             transform: translateX(-100%); transition: transform 0.6s ease;
         }
         .platform-item:hover::before { transform: translateX(100%); }
@@ -107,38 +144,46 @@
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 4px; }
     </style>
 </head>
-<body class="antialiased overflow-x-hidden font-sans select-none text-slate-800 dark:text-slate-200 min-h-dvh w-full flex flex-col justify-between bg-gradient-to-b from-blue-400 to-blue-200 dark:from-slate-900 dark:via-indigo-950 dark:to-slate-900">
+<body class="antialiased overflow-x-hidden font-sans select-none text-slate-900 dark:text-slate-100 min-h-dvh w-full flex flex-col justify-between bg-[#f4f7fc] dark:bg-[#121738]">
 
     <!-- Loading Screen Curtains -->
-    <div id="loader-top" class="fixed top-0 left-0 w-full h-1/2 bg-black z-[100] curtain flex items-end justify-center pb-1 shadow-2xl">
+    <div id="loader-top" class="fixed top-0 left-0 w-full h-1/2 bg-[#0d0f26] z-[100] curtain flex items-end justify-center pb-1 shadow-2xl">
         <span class="text-white font-futuristic font-bold text-4xl sm:text-5xl tracking-[0.2em] sm:tracking-[0.3em] overflow-hidden translate-y-[50%]">DEEPA</span>
     </div>
-    <div id="loader-bottom" class="fixed bottom-0 left-0 w-full h-1/2 bg-black z-[100] curtain flex items-start justify-center pt-1 shadow-2xl">
-        <span class="text-white font-futuristic font-bold text-4xl sm:text-5xl tracking-[0.2em] sm:tracking-[0.3em] overflow-hidden -translate-y-[50%]">STORE</span>
+    <div id="loader-bottom" class="fixed bottom-0 left-0 w-full h-1/2 bg-[#0d0f26] z-[100] curtain flex items-start justify-center pt-1 shadow-2xl">
+        <span class="neon-gradient-text font-futuristic font-bold text-4xl sm:text-5xl tracking-[0.2em] sm:tracking-[0.3em] overflow-hidden -translate-y-[50%]">STORE</span>
     </div>
 
-    <!-- Background Gradients -->
-    <div id="bg-day" class="bg-layer fixed inset-0 min-h-[100lvh] bg-gradient-to-b from-blue-400 to-blue-200 opacity-100 dark:opacity-0 -z-30"></div>
-    <div id="bg-night" class="bg-layer fixed inset-0 min-h-[100lvh] bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 opacity-0 dark:opacity-100 -z-30"></div>
-    <div id="ambient-glow" class="fixed inset-0 min-h-[100lvh] pointer-events-none opacity-0 transition-opacity duration-700 -z-20 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.15)_0%,transparent_70%)]"></div>
+    <!-- Background Gradients (Auto Day / Night) -->
+    <div id="bg-day" class="bg-layer fixed inset-0 min-h-[100lvh] opacity-100 dark:opacity-0 -z-30"></div>
+    <div id="bg-night" class="bg-layer fixed inset-0 min-h-[100lvh] opacity-0 dark:opacity-100 -z-30"></div>
+    <div id="ambient-glow" class="fixed inset-0 min-h-[100lvh] pointer-events-none opacity-0 transition-opacity duration-700 -z-20 bg-[radial-gradient(circle_at_center,rgba(66,133,244,0.16)_0%,transparent_70%)]"></div>
 
     <!-- Canvas Efek Burung Terbang -->
     <canvas id="sky-canvas" class="fixed inset-0 min-h-[100lvh] pointer-events-none -z-10"></canvas>
 
     <!-- Header Navigation -->
-    <header class="w-full pt-4 pb-2 px-4 md:p-8 flex justify-between items-center z-50 font-mono text-[10px] md:text-xs uppercase tracking-widest transition-colors duration-1000 pointer-events-auto shrink-0">
-        <div class="hidden lg:block w-1/4 text-left">INDONESIA</div>
+    <header class="w-full pt-4 pb-2 px-4 md:p-8 flex justify-between items-center z-50 font-mono text-[10px] md:text-xs uppercase tracking-widest transition-colors duration-1000 pointer-events-auto shrink-0 gap-2">
+        <div class="hidden lg:flex items-center gap-2 w-1/4 text-left text-slate-600 dark:text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+            <span>INDONESIA</span>
+        </div>
         
         <div class="w-full lg:w-2/4 flex justify-center">
-            <nav id="main-nav" class="flex items-center gap-3.5 sm:gap-6 md:gap-7 w-full sm:w-auto justify-center bg-white/25 dark:bg-black/25 backdrop-blur-xl border border-white/35 dark:border-white/10 px-5 sm:px-8 py-2 md:py-2.5 rounded-full shadow-[0_8px_32px_0_rgba(31,38,135,0.1)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] transition-all duration-300">
-                <a href="javascript:void(0)" onclick="switchView('home')" data-nav="home" class="nav-link font-sans text-xs md:text-sm font-semibold text-sky-400 hover:text-white dark:hover:text-white transition-colors">Home</a>
-                <a href="javascript:void(0)" onclick="switchView('about')" data-nav="about" class="nav-link font-sans text-xs md:text-sm font-medium hover:text-white dark:hover:text-white transition-colors">About</a>
-                <a href="javascript:void(0)" onclick="switchView('jajan')" data-nav="jajan" class="nav-link font-sans text-xs md:text-sm font-medium hover:text-white dark:hover:text-white transition-colors">Jajan</a>
-                <a href="javascript:void(0)" onclick="switchView('contact')" data-nav="contact" class="nav-link font-sans text-xs md:text-sm font-medium hover:text-white dark:hover:text-white transition-colors">Contact</a>
+            <nav id="main-nav" class="flex items-center gap-3.5 sm:gap-6 md:gap-7 w-full sm:w-auto justify-center bg-white/75 dark:bg-[#0d0f26]/80 backdrop-blur-xl border border-blue-200/60 dark:border-slate-700/60 px-5 sm:px-8 py-2 md:py-2.5 rounded-full shadow-[0_8px_32px_0_rgba(30,58,138,0.12)] dark:shadow-[0_8px_32px_0_rgba(5,8,25,0.6)] transition-all duration-300">
+                <a href="javascript:void(0)" onclick="switchView('home')" data-nav="home" class="nav-link font-sans text-xs md:text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-white transition-colors">Home</a>
+                <a href="javascript:void(0)" onclick="switchView('about')" data-nav="about" class="nav-link font-sans text-xs md:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors">About</a>
+                <a href="javascript:void(0)" onclick="switchView('jajan')" data-nav="jajan" class="nav-link font-sans text-xs md:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors">Jajan</a>
+                <a href="javascript:void(0)" onclick="switchView('contact')" data-nav="contact" class="nav-link font-sans text-xs md:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors">Contact</a>
             </nav>
         </div>
         
-        <div class="hidden lg:block w-1/4 text-right current-date-display"></div>
+        <div class="hidden lg:flex items-center justify-end gap-2.5 w-1/4 text-right text-slate-600 dark:text-slate-300">
+            <span class="current-date-display"></span>
+            <button type="button" id="theme-cycle-btn" onclick="cycleManualTheme()" title="Klik untuk ganti mode (Auto / Siang / Malam)" class="px-2 py-1 rounded-md bg-white/70 dark:bg-[#0d0f26]/80 border border-blue-200/70 dark:border-slate-700/70 text-[10px] font-bold tracking-wider hover:border-blue-400 transition-colors">
+                AUTO
+            </button>
+        </div>
     </header>
 
     <!-- MAIN VIEW CONTAINER -->
@@ -146,21 +191,30 @@
 
         <!-- 1. HOME VIEW -->
         <main id="home-view" class="view-section flex flex-col items-center justify-center text-center">
-            <div class="flex items-center gap-1 mb-2 md:mb-4 font-mono text-[10px] sm:text-xs md:text-sm tracking-widest uppercase transition-colors duration-1000 h-6">
+            <div class="flex items-center gap-1 mb-3 md:mb-4 font-mono text-[10px] sm:text-xs md:text-sm tracking-widest uppercase transition-colors duration-1000 h-6 text-blue-700 dark:text-blue-300">
                 <span id="typing-text"></span><span class="typing-cursor"></span>
             </div>
             
-            <h1 class="font-futuristic font-black text-4xl sm:text-6xl md:text-8xl lg:text-9xl leading-[1.1] text-center text-[#f8fafc] drop-shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-colors duration-1000 tracking-wide sm:tracking-wider">
-                DEEPA STORE
+            <h1 class="font-futuristic font-black text-4xl sm:text-6xl md:text-8xl lg:text-9xl leading-[1.1] text-center tracking-wide sm:tracking-wider">
+                <span class="text-slate-900 dark:text-white">DEEPA</span>
+                <span class="neon-gradient-text">STORE</span>
             </h1>
+
+            <!-- 4-Color Neon Accent Bar -->
+            <div class="flex items-center gap-2 mt-5" aria-hidden="true">
+                <span class="w-6 h-1 rounded-full bg-[#4285f4]"></span>
+                <span class="w-6 h-1 rounded-full bg-[#ea4335]"></span>
+                <span class="w-6 h-1 rounded-full bg-[#fbbc05]"></span>
+                <span class="w-6 h-1 rounded-full bg-[#34a853]"></span>
+            </div>
         </main>
 
         <!-- 2. ABOUT VIEW (ROYAL LOYALTY CARD & TESTIMONI) -->
         <section id="about-view" class="view-section hidden w-full mx-auto font-mono py-2 flex flex-col items-center max-h-[82vh] overflow-y-auto px-0">
             
             <!-- A. GERBANG LOGIN MEMBER -->
-            <div id="member-auth-card" class="royal-card-frame w-full max-w-[320px] mx-auto rounded-2xl p-5 relative overflow-hidden text-center text-slate-100 shrink-0">
-                <div class="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+            <div id="member-auth-card" class="royal-card-frame w-full max-w-[320px] mx-auto rounded-2xl p-5 relative overflow-hidden text-center text-slate-900 dark:text-slate-100 shrink-0">
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#4285f4] via-[#9b72cb] to-[#f48c55]"></div>
 
                 <div class="w-10 h-10 rounded-xl royal-gold-shimmer text-slate-950 flex items-center justify-center mx-auto mb-3 border border-amber-200/50">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -168,49 +222,49 @@
                     </svg>
                 </div>
 
-                <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[8px] font-bold uppercase tracking-[0.2em] mb-1.5">
+                <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-[8px] font-bold uppercase tracking-[0.2em] mb-1.5">
                     DEEPA LOYALTY
                 </div>
 
-                <h2 class="text-sm font-black text-white uppercase tracking-wider font-futuristic mb-4">Member Access</h2>
+                <h2 class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic mb-4">Member Access</h2>
 
                 <form onsubmit="handleMemberLogin(event)" class="space-y-3 text-left text-xs">
                     <div>
-                        <label class="block font-bold mb-1 text-amber-200/90 uppercase text-[9px] tracking-widest">Username</label>
+                        <label class="block font-bold mb-1 text-amber-700 dark:text-amber-200/90 uppercase text-[9px] tracking-widest">Username</label>
                         <div class="relative">
                             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">@</span>
-                            <input type="text" id="member-login-user" required autocomplete="off" placeholder="username" class="w-full pl-8 pr-3.5 py-2 rounded-xl bg-slate-950/75 border border-slate-700/80 text-[11px] focus:outline-none focus:border-amber-400 text-white placeholder-slate-500 transition-colors">
+                            <input type="text" id="member-login-user" required autocomplete="off" placeholder="username" class="w-full pl-8 pr-3.5 py-2 rounded-xl bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700/80 text-[11px] focus:outline-none focus:border-blue-500 dark:focus:border-amber-400 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition-colors">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block font-bold mb-1 text-amber-200/90 uppercase text-[9px] tracking-widest">Password</label>
+                        <label class="block font-bold mb-1 text-amber-700 dark:text-amber-200/90 uppercase text-[9px] tracking-widest">Password</label>
                         <div class="relative">
-                            <input type="password" id="member-login-pass" required autocomplete="off" placeholder="••••••••" class="w-full px-3.5 py-2 pr-9 rounded-xl bg-slate-950/75 border border-slate-700/80 text-[11px] focus:outline-none focus:border-amber-400 text-white placeholder-slate-500 transition-colors">
-                            <button type="button" onclick="toggleMemberPass('member-login-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-400 transition-colors">
+                            <input type="password" id="member-login-pass" required autocomplete="off" placeholder="••••••••" class="w-full px-3.5 py-2 pr-9 rounded-xl bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700/80 text-[11px] focus:outline-none focus:border-blue-500 dark:focus:border-amber-400 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition-colors">
+                            <button type="button" onclick="toggleMemberPass('member-login-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-500 transition-colors">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                         </div>
                     </div>
 
-                    <div id="member-login-error" class="text-rose-300 text-[9px] hidden font-bold text-center bg-rose-500/20 border border-rose-500/40 py-1.5 px-2.5 rounded-lg"></div>
+                    <div id="member-login-error" class="text-rose-600 dark:text-rose-300 text-[9px] hidden font-bold text-center bg-rose-500/15 border border-rose-500/35 py-1.5 px-2.5 rounded-lg"></div>
 
                     <button type="submit" id="member-login-btn" class="w-full py-2.5 royal-gold-shimmer hover:brightness-105 text-slate-950 font-black uppercase tracking-widest rounded-xl transition-all text-[10px]">
                         MASUK
                     </button>
                 </form>
 
-                <div class="mt-4 pt-3 border-t border-slate-700/60 text-[9px] text-slate-400">
+                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700/60 text-[9px] text-slate-500 dark:text-slate-400">
                     Belum terdaftar member? 
-                    <a href="https://wa.me/6281717622225?text=Halo%20Admin%20Deepa%20Store,%20saya%20ingin%20membuat%20akun%20member%20Royal%20Stamp%20Card." target="_blank" class="text-amber-300 font-bold hover:underline">Daftar via Admin</a>
+                    <a href="https://wa.me/6281717622225?text=Halo%20Admin%20Deepa%20Store,%20saya%20ingin%20membuat%20akun%20member%20Royal%20Stamp%20Card." target="_blank" class="text-amber-600 dark:text-amber-300 font-bold hover:underline">Daftar via Admin</a>
                 </div>
             </div>
 
             <!-- B. ROYAL STAMP CARD PRIBADI MEMBER -->
-            <div id="member-stamp-dashboard" class="hidden royal-card-frame w-full max-w-[360px] mx-auto rounded-2xl p-4 relative overflow-hidden text-slate-100 shrink-0">
-                <div class="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+            <div id="member-stamp-dashboard" class="hidden royal-card-frame w-full max-w-[360px] mx-auto rounded-2xl p-4 relative overflow-hidden text-slate-900 dark:text-slate-100 shrink-0">
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#4285f4] via-[#9b72cb] to-[#f48c55]"></div>
 
-                <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-700/70">
+                <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-200 dark:border-slate-700/70">
                     <div class="flex items-center gap-2 text-left min-w-0">
                         <div class="w-8 h-8 rounded-lg royal-gold-shimmer text-slate-950 flex items-center justify-center shrink-0 border border-amber-200/50">
                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -219,45 +273,45 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
-                                <h2 class="text-[11px] font-black text-white uppercase tracking-wide font-futuristic whitespace-nowrap">Royal Card</h2>
-                                <span class="px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 text-[7px] font-bold uppercase border border-amber-400/30 shrink-0">LOYALTY</span>
+                                <h2 class="text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wide font-futuristic whitespace-nowrap">Royal Card</h2>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[7px] font-bold uppercase border border-amber-500/30 shrink-0">LOYALTY</span>
                             </div>
-                            <p class="text-[9px] text-amber-200/90 font-bold truncate">
+                            <p class="text-[9px] text-amber-700 dark:text-amber-200/90 font-bold truncate">
                                 @<span id="active-member-username">member</span>
                             </p>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-1 shrink-0">
-                        <button onclick="toggleMemberChangePassModal(true)" title="Ubah Password" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-amber-300 text-[8px] font-bold border border-amber-400/25 transition-colors whitespace-nowrap">
+                        <button onclick="toggleMemberChangePassModal(true)" title="Ubah Password" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-amber-700 dark:text-amber-300 text-[8px] font-bold border border-amber-500/25 transition-colors whitespace-nowrap">
                             Ubah Pass
                         </button>
-                        <button onclick="handleMemberLogout()" title="Keluar Akun" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[8px] font-bold border border-rose-500/30 transition-colors whitespace-nowrap">
+                        <button onclick="handleMemberLogout()" title="Keluar Akun" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-300 text-[8px] font-bold border border-rose-500/30 transition-colors whitespace-nowrap">
                             Keluar
                         </button>
                     </div>
                 </div>
 
                 <div class="flex items-center justify-between text-[8px] mb-1">
-                    <span class="text-slate-400 font-bold uppercase tracking-wider">Koleksi Lencana</span>
-                    <span class="font-black text-white">
-                        <span id="stamp-count-text" class="text-amber-400 text-[11px]">0</span><span class="text-slate-400">/10</span>
+                    <span class="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Koleksi Lencana</span>
+                    <span class="font-black text-slate-900 dark:text-white">
+                        <span id="stamp-count-text" class="text-amber-600 dark:text-amber-400 text-[11px]">0</span><span class="text-slate-400">/10</span>
                     </span>
                 </div>
 
-                <div class="w-full h-1 bg-slate-950/80 rounded-full overflow-hidden mb-3 border border-slate-800">
+                <div class="w-full h-1 bg-slate-200 dark:bg-slate-950/80 rounded-full overflow-hidden mb-3 border border-slate-300 dark:border-slate-800">
                     <div id="stamp-progress-bar" class="h-full royal-gold-shimmer rounded-full transition-all duration-500" style="width: 0%;"></div>
                 </div>
 
                 <div id="stamp-grid" class="grid grid-cols-5 gap-1.5 mb-3"></div>
 
-                <p class="text-[8px] text-slate-400 text-center mb-2.5 leading-snug">
-                    Masukkan kode <span class="text-amber-300 font-bold">DEEPA-XXXXXX</span> dari transaksi Anda.
+                <p class="text-[8px] text-slate-500 dark:text-slate-400 text-center mb-2.5 leading-snug">
+                    Masukkan kode <span class="text-amber-600 dark:text-amber-300 font-bold">DEEPA-XXXXXX</span> dari transaksi Anda.
                 </p>
 
                 <div class="space-y-1.5 text-xs">
                     <div class="flex gap-1.5">
-                        <input type="text" id="claim-stamp-input" autocomplete="off" placeholder="DEEPA-XXXXXX" class="w-full px-3 py-1.5 rounded-lg bg-slate-950/75 border border-slate-700/80 text-[10px] uppercase tracking-widest focus:outline-none focus:border-amber-400 text-white placeholder-slate-500">
+                        <input type="text" id="claim-stamp-input" autocomplete="off" placeholder="DEEPA-XXXXXX" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700/80 text-[10px] uppercase tracking-widest focus:outline-none focus:border-blue-500 dark:focus:border-amber-400 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500">
                         <button onclick="claimCustomerStamp()" id="claim-stamp-btn" class="px-3 py-1.5 royal-gold-shimmer hover:brightness-105 text-slate-950 font-black rounded-lg transition-all text-[9px] uppercase tracking-wider shrink-0">
                             Redeem
                         </button>
@@ -272,15 +326,15 @@
                     </button>
                 </div>
 
-                <div id="member-change-pass-panel" class="hidden mt-3 pt-2.5 border-t border-slate-700/70 text-left">
+                <div id="member-change-pass-panel" class="hidden mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700/70 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                        <h3 class="text-[9px] font-bold text-amber-300 uppercase tracking-wider">Ubah Password</h3>
-                        <button type="button" onclick="toggleMemberChangePassModal(false)" class="text-[8px] text-slate-400 hover:text-rose-400 font-bold">Batal ✕</button>
+                        <h3 class="text-[9px] font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">Ubah Password</h3>
+                        <button type="button" onclick="toggleMemberChangePassModal(false)" class="text-[8px] text-slate-400 hover:text-rose-500 font-bold">Batal ✕</button>
                     </div>
                     <form onsubmit="handleMemberChangePassword(event)" class="space-y-1.5 text-xs">
-                        <input type="password" id="member-old-pass" required autocomplete="off" placeholder="Password lama..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/75 border border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-white">
-                        <input type="password" id="member-new-pass" required autocomplete="off" placeholder="Password baru (min 4 karakter)..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/75 border border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-white">
-                        <input type="password" id="member-confirm-pass" required autocomplete="off" placeholder="Konfirmasi password baru..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/75 border border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-white">
+                        <input type="password" id="member-old-pass" required autocomplete="off" placeholder="Password lama..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-slate-900 dark:text-white">
+                        <input type="password" id="member-new-pass" required autocomplete="off" placeholder="Password baru (min 4 karakter)..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-slate-900 dark:text-white">
+                        <input type="password" id="member-confirm-pass" required autocomplete="off" placeholder="Konfirmasi password baru..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#090b1d] border border-slate-300 dark:border-slate-700 text-[10px] focus:outline-none focus:border-amber-400 text-slate-900 dark:text-white">
                         <div id="member-cp-msg" class="text-[8px] font-bold hidden py-1 px-2 rounded-lg text-center"></div>
                         <button type="submit" class="w-full py-1.5 royal-gold-shimmer text-slate-950 font-black uppercase tracking-wider rounded-lg text-[9px] transition-all">
                             Simpan Password
@@ -292,7 +346,7 @@
             <!-- C. TANDA PANAH KE BAWAH TANPA LINGKARAN (TEKS: TESTIMONI) -->
             <div class="mt-4 flex flex-col items-center shrink-0">
                 <button type="button" onclick="toggleTestimonialsSection()" id="testi-arrow-btn" title="TESTIMONI" class="group flex flex-col items-center gap-1 focus:outline-none">
-                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-800/75 dark:text-slate-200/75 group-hover:text-slate-950 dark:group-hover:text-white transition-colors">
+                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-700/80 dark:text-slate-200/75 group-hover:text-blue-600 dark:group-hover:text-white transition-colors">
                         TESTIMONI
                     </span>
                     <div class="flex items-center justify-center text-slate-800 dark:text-white transition-all duration-300 animate-float-down pt-0.5">
@@ -303,12 +357,12 @@
                 </button>
             </div>
 
-            <!-- D. GALERI TESTIMONI GOOGLE DRIVE (JARAK GRID & FRAME TIPIS) -->
+            <!-- D. GALERI TESTIMONI GOOGLE DRIVE -->
             <div id="testimoni-section" class="hidden w-full max-w-4xl mx-auto mt-3.5 transition-all duration-500">
                 <div class="futuristic-card rounded-xl p-2 sm:p-2.5">
-                    <div class="flex items-center justify-between px-1 mb-2 pb-1.5 border-b border-slate-300/50 dark:border-slate-700/60">
+                    <div class="flex items-center justify-between px-1 mb-2 pb-1.5 border-b border-slate-200/80 dark:border-slate-700/60">
                         <h3 class="text-[11px] sm:text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic">TESTIMONI</h3>
-                        <span id="testi-count-badge" class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-[9px] font-bold">
+                        <span id="testi-count-badge" class="px-2 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-700 dark:text-blue-300 text-[9px] font-bold">
                             0 Foto
                         </span>
                     </div>
@@ -326,21 +380,22 @@
         <!-- 4. CONTACT VIEW -->
         <div id="contact-view" class="view-section hidden w-full max-w-[460px] mx-auto font-mono text-center">
             <div class="futuristic-card rounded-xl p-5 sm:p-6 relative overflow-hidden">
-                <div class="absolute -top-14 -right-14 w-32 h-32 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-14 -left-14 w-32 h-32 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#4285f4] via-[#9b72cb] to-[#f48c55]"></div>
+                <div class="absolute -top-14 -right-14 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-14 -left-14 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="relative flex items-center justify-center mb-4">
                     <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white uppercase tracking-wider font-futuristic">Hubungi Kami</h2>
                     
-                    <a href="admin.html" title="Admin Panel" class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-300/40 dark:border-sky-500/30 transition-all hover:scale-105 z-20">
+                    <button type="button" onclick="window.location.href='admin.html'" title="Admin Panel" class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-300/40 dark:border-blue-500/30 transition-all hover:scale-105 z-20">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                         </svg>
-                    </a>
+                    </button>
                 </div>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <a href="https://wa.me/6281717622225" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-emerald-500/10 dark:bg-emerald-950/20 border border-emerald-500/30 hover:border-emerald-400 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-all text-left group">
+                    <a href="https://wa.me/6281717622225" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-emerald-500/10 dark:bg-emerald-950/25 border border-emerald-500/30 hover:border-emerald-400 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-all text-left group">
                         <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/25 group-hover:scale-105 transition-transform">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                         </div>
@@ -350,7 +405,7 @@
                         </div>
                     </a>
 
-                    <a href="https://instagram.com/deepastore_id" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-pink-500/10 dark:bg-pink-950/20 border border-pink-500/30 hover:border-pink-400 hover:shadow-[0_0_15px_rgba(236,72,153,0.2)] transition-all text-left group">
+                    <a href="https://instagram.com/deepastore_id" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-pink-500/10 dark:bg-pink-950/25 border border-pink-500/30 hover:border-pink-400 hover:shadow-[0_0_15px_rgba(236,72,153,0.2)] transition-all text-left group">
                         <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-pink-500/25 group-hover:scale-105 transition-transform">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                         </div>
@@ -360,23 +415,23 @@
                         </div>
                     </a>
 
-                    <a href="https://x.com/yondezz" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-slate-500/10 dark:bg-slate-800/30 border border-slate-500/20 hover:border-slate-400 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all text-left group">
-                        <div class="w-9 h-9 rounded-lg bg-black dark:bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-md shadow-black/25 border border-slate-700 group-hover:scale-105 transition-transform">
+                    <a href="https://x.com/yondezz" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-slate-500/10 dark:bg-slate-800/40 border border-slate-400/25 hover:border-slate-400 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all text-left group">
+                        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-md shadow-black/25 border border-slate-700 group-hover:scale-105 transition-transform">
                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                         </div>
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-slate-900 dark:text-white leading-tight">X (Twitter)</div>
-                            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate">@yondezz</div>
+                            <div class="text-[10px] text-slate-600 dark:text-slate-400 font-medium truncate">@yondezz</div>
                         </div>
                     </a>
 
-                    <a href="https://deeaps.store" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-sky-500/10 dark:bg-sky-950/20 border border-sky-500/30 hover:border-sky-400 hover:shadow-[0_0_15px_rgba(56,189,248,0.2)] transition-all text-left group">
-                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-sky-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform">
+                    <a href="https://deeaps.store" target="_blank" class="platform-item flex items-center gap-3 p-3 rounded-lg bg-blue-500/10 dark:bg-blue-950/25 border border-blue-500/30 hover:border-blue-400 hover:shadow-[0_0_15px_rgba(66,133,244,0.2)] transition-all text-left group">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zM4 12c0-.968.182-1.895.512-2.75h3.045c-.195.856-.307 1.765-.307 2.75s.112 1.894.307 2.75H4.512C4.182 13.895 4 12.968 4 12zm2.072 4.75h3.195c.571 1.253 1.343 2.373 2.269 3.298C7.94 19.349 6.368 18.283 6.072 16.75zm3.195-9.5H6.072c.296-1.533 1.868-2.599 5.464-3.298-.926.925-1.698 2.045-2.269 3.298zm2.733 9.75c-.88-.946-1.611-2.072-2.135-3.25h4.27c-.524 1.178-1.255 2.304-2.135 3.25zm0-10c.88.946 1.611 2.072 2.135 3.25H9.805c.524-1.178 1.255-2.304 2.135-3.25zm3.928 6.75c0-.985-.112-1.894-.307-2.75h3.045c.33.855.512 1.782.512 2.75s-.182 1.895-.512 2.75h-3.045c.195-.856.307-1.765.307-2.75zm.307-4.75h3.195c-.296-1.533-1.868-2.599-5.464-3.298.926.925 1.698 2.045 2.269 3.298zm2.269 6.75h-3.195c.571 1.253 1.343 2.373 2.269 3.298 1.596-.599 3.168-1.665 3.464-3.198z"/></svg>
                         </div>
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-slate-900 dark:text-white leading-tight">Website</div>
-                            <div class="text-[10px] text-sky-600 dark:text-sky-400 font-medium truncate">deeaps.store</div>
+                            <div class="text-[10px] text-blue-600 dark:text-blue-400 font-medium truncate">deeaps.store</div>
                         </div>
                     </a>
                 </div>
@@ -385,8 +440,13 @@
 
     </div>
 
-    <!-- Footer Tanggal Mobile -->
-    <footer class="lg:hidden w-full py-3 text-center z-40 font-mono text-[9px] uppercase tracking-widest current-date-display opacity-70 pointer-events-none shrink-0"></footer>
+    <!-- Footer Tanggal Mobile + Switcher Mode -->
+    <footer class="lg:hidden w-full py-3 px-4 flex items-center justify-center gap-3 z-40 font-mono text-[9px] uppercase tracking-widest opacity-80 shrink-0">
+        <span class="current-date-display"></span>
+        <button type="button" id="theme-cycle-btn-mobile" onclick="cycleManualTheme()" class="px-2 py-0.5 rounded bg-white/70 dark:bg-[#0d0f26]/80 border border-blue-200/70 dark:border-slate-700/70 text-[9px] font-bold">
+            AUTO
+        </button>
+    </footer>
 
     <!-- LIGHTBOX PREVIEW MODAL UNTUK FOTO TESTIMONI -->
     <div id="testi-preview-modal" onclick="closeTestiPreview()" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 hidden">
@@ -394,29 +454,29 @@
             <button type="button" onclick="closeTestiPreview()" class="self-end mb-2 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
-            <img id="testi-preview-img" src="" alt="TESTIMONI" class="max-h-[75vh] w-auto rounded-2xl border border-white/20 shadow-2xl object-contain bg-slate-900">
+            <img id="testi-preview-img" src="" alt="TESTIMONI" class="max-h-[75vh] w-auto rounded-2xl border border-white/20 shadow-2xl object-contain bg-[#0d0f26]">
         </div>
     </div>
 
     <!-- PRODUCT VARIANT MODAL POP-UP -->
     <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 hidden">
-        <div id="modal-box" class="bg-sky-50 dark:bg-slate-900 w-full max-w-md rounded-xl p-5 sm:p-6 shadow-2xl border border-sky-200 dark:border-slate-800 relative font-mono modal-enter max-h-[90vh] overflow-y-auto overflow-x-hidden">
+        <div id="modal-box" class="bg-white/95 dark:bg-[#0d0f26]/95 backdrop-blur-xl w-full max-w-md rounded-xl p-5 sm:p-6 shadow-2xl border border-blue-200/70 dark:border-slate-700/70 relative font-mono modal-enter max-h-[90vh] overflow-y-auto overflow-x-hidden">
             
             <button onclick="closeProductModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors p-1.5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
 
             <div class="flex items-center gap-3.5 mb-3.5">
-                <div id="modal-icon-container" class="w-12 h-12 shrink-0 bg-white dark:bg-slate-800 rounded-lg flex items-center justify-center overflow-hidden border border-sky-100 dark:border-slate-700"></div>
+                <div id="modal-icon-container" class="w-12 h-12 shrink-0 bg-blue-50 dark:bg-[#141b45] rounded-lg flex items-center justify-center overflow-hidden border border-blue-100 dark:border-slate-700"></div>
                 <div class="min-w-0">
                     <h3 id="modal-title" class="font-mono font-bold text-xl text-slate-900 dark:text-white tracking-tight leading-none truncate">Produk</h3>
-                    <span id="modal-category" class="inline-block bg-sky-200/70 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[9px] font-mono uppercase px-2 py-0.5 rounded-md mt-1 tracking-wider">Kategori</span>
+                    <span id="modal-category" class="inline-block bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-400/25 text-[9px] font-mono uppercase px-2 py-0.5 rounded-md mt-1 tracking-wider">Kategori</span>
                 </div>
             </div>
 
-            <div class="mb-4 bg-white/60 dark:bg-slate-800/50 border border-sky-100 dark:border-slate-700/70 rounded-lg p-3 overflow-hidden">
+            <div class="mb-4 bg-slate-50/90 dark:bg-[#121738]/70 border border-slate-200/80 dark:border-slate-700/70 rounded-lg p-3 overflow-hidden">
                 <p id="modal-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line break-words">Layanan digital siap pakai kualitas terbaik dari Deepa Store.</p>
-                <button id="toggle-desc-btn" onclick="toggleDescription()" class="hidden mt-1.5 text-[10px] font-bold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 focus:outline-none">
+                <button id="toggle-desc-btn" onclick="toggleDescription()" class="hidden mt-1.5 text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 focus:outline-none">
                     <span id="toggle-desc-text">Lihat semua</span>
                     <svg id="toggle-desc-icon" class="w-3 h-3 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </button>
@@ -425,7 +485,7 @@
             <div class="mb-3.5">
                 <label class="block text-[10px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest mb-1.5">Pilih Paket</label>
                 <div id="packet-options" class="flex flex-wrap gap-2">
-                    <button class="packet-btn px-4 py-1.5 text-xs font-bold rounded-lg border border-pink-400 bg-pink-400 text-white cursor-default">1P 1U</button>
+                    <button class="packet-btn px-4 py-1.5 text-xs font-bold rounded-lg border border-blue-500 bg-gradient-to-r from-[#4285f4] to-[#9b72cb] text-white cursor-default">1P 1U</button>
                 </div>
             </div>
 
@@ -434,9 +494,9 @@
                 <div id="duration-options" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <div class="bg-pink-100/70 dark:bg-slate-800/80 border border-pink-200 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between mb-4">
+            <div class="bg-blue-500/10 dark:bg-[#141b45]/80 border border-blue-400/25 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between mb-4">
                 <span class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">Harga</span>
-                <span id="modal-price" class="text-lg sm:text-xl font-black text-pink-500 dark:text-pink-400 tracking-tight">Rp3.000</span>
+                <span id="modal-price" class="text-lg sm:text-xl font-black neon-gradient-text tracking-tight">Rp3.000</span>
             </div>
 
             <div>
@@ -485,7 +545,7 @@
                 }
 
                 grid.innerHTML = photos.map((photo) => `
-                    <div onclick="openTestiPreview('${photo.url}')" class="group relative aspect-[3/4] rounded-lg overflow-hidden bg-slate-900/20 dark:bg-slate-950/60 border border-white/40 dark:border-slate-700/70 cursor-pointer">
+                    <div onclick="openTestiPreview('${photo.url}')" class="group relative aspect-[3/4] rounded-lg overflow-hidden bg-slate-900/20 dark:bg-slate-950/60 border border-blue-200/60 dark:border-slate-700/70 cursor-pointer">
                         <img src="${photo.url}" alt="TESTIMONI" loading="lazy" referrerpolicy="no-referrer"
                              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                     </div>
@@ -527,8 +587,17 @@
         }
 
         // ==========================================
-        // WAKTU & TEMA OTOMATIS
+        // WAKTU & TEMA OTOMATIS (WIB + PREVIEW SWITCHER)
         // ==========================================
+        let manualThemeOverride = 'auto'; // 'auto' | 'day' | 'night'
+
+        function cycleManualTheme() {
+            const order = ['auto', 'day', 'night'];
+            const nextIdx = (order.indexOf(manualThemeOverride) + 1) % order.length;
+            manualThemeOverride = order[nextIdx];
+            updateThemeBasedOnTime();
+        }
+
         function updateThemeBasedOnTime() {
             const options = { timeZone: 'Asia/Jakarta', hour: 'numeric', hour12: false };
             const formatter = new Intl.DateTimeFormat('en-US', options);
@@ -538,11 +607,22 @@
             let hourInWIB = parseInt(hourPart.value, 10);
             if (hourInWIB === 24) hourInWIB = 0;
 
-            const isDay = hourInWIB >= 6 && hourInWIB < 18;
+            const isDayByClock = hourInWIB >= 6 && hourInWIB < 18;
+            const isDay = manualThemeOverride === 'auto' ? isDayByClock : (manualThemeOverride === 'day');
             const htmlElement = document.documentElement;
 
             if (isDay) htmlElement.classList.remove('dark');
             else htmlElement.classList.add('dark');
+
+            const labelMap = {
+                auto: `AUTO · ${isDay ? 'SIANG' : 'MALAM'}`,
+                day: 'SIANG',
+                night: 'MALAM'
+            };
+            const btnDesktop = document.getElementById('theme-cycle-btn');
+            const btnMobile = document.getElementById('theme-cycle-btn-mobile');
+            if (btnDesktop) btnDesktop.textContent = labelMap[manualThemeOverride];
+            if (btnMobile) btnMobile.textContent = labelMap[manualThemeOverride];
 
             const dateOptions = { timeZone: 'Asia/Jakarta', year: 'numeric', month: 'short', day: 'numeric' };
             const dateString = new Intl.DateTimeFormat('en-US', dateOptions).format(new Date());
@@ -616,13 +696,13 @@
 
                 activeProducts.forEach(p => {
                     const card = document.createElement('div');
-                    card.className = "bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-[1.75rem] p-4 sm:p-5 relative flex flex-col justify-between border border-white/60 dark:border-slate-800 transition-all duration-300 hover:-translate-y-1";
+                    card.className = "futuristic-card rounded-[1.75rem] p-4 sm:p-5 relative flex flex-col justify-between transition-all duration-300 hover:-translate-y-1";
                     
-                    let mediaHTML = `<span class="font-bold text-sky-600 text-lg">${p.name.charAt(0)}</span>`;
+                    let mediaHTML = `<span class="font-bold text-blue-600 dark:text-blue-400 text-lg">${p.name.charAt(0)}</span>`;
                     if (p.image) {
-                        mediaHTML = `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='<span class=\\'font-bold text-sky-600 text-lg\\'>${p.name.charAt(0)}</span>'" class="w-full h-full object-cover">`;
+                        mediaHTML = `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='<span class=\\'font-bold text-blue-600 dark:text-blue-400 text-lg\\'>${p.name.charAt(0)}</span>'" class="w-full h-full object-cover">`;
                     }
-                    let mediaContainerClass = "w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-sky-100 dark:bg-slate-800 rounded-xl flex items-center justify-center p-0 overflow-hidden border border-slate-200 dark:border-slate-700";
+                    let mediaContainerClass = "w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-blue-50 dark:bg-[#141b45] rounded-xl flex items-center justify-center p-0 overflow-hidden border border-blue-100 dark:border-slate-700";
                     
                     card.innerHTML = `
                         <div class="absolute top-3 right-4 text-amber-400 text-sm">★</div>
@@ -633,12 +713,12 @@
                             </div>
                             <div>
                                 <h3 class="font-mono font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight leading-snug">${p.name}</h3>
-                                <span class="inline-block bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-300 text-[9px] font-mono uppercase px-2 py-0.5 rounded-full my-0.5 tracking-wider">${p.category}</span>
+                                <span class="inline-block bg-blue-500/15 border border-blue-400/25 text-blue-700 dark:text-blue-300 text-[9px] font-mono uppercase px-2 py-0.5 rounded-full my-0.5 tracking-wider">${p.category}</span>
                                 <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tracking-wider">Mulai <span class="font-bold text-slate-900 dark:text-white">Rp${Number(p.price).toLocaleString('id-ID')}</span></div>
                             </div>
                         </div>
 
-                        <button onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "'")})' class="w-full py-2.5 sm:py-3 bg-sky-200 hover:bg-sky-300 dark:bg-sky-950/70 dark:hover:bg-sky-900 text-sky-900 dark:text-sky-200 font-mono font-bold text-[11px] uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 transition-colors">
+                        <button onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="w-full py-2.5 sm:py-3 bg-blue-600/10 hover:bg-blue-600/20 dark:bg-blue-500/15 dark:hover:bg-blue-500/25 border border-blue-500/25 text-blue-700 dark:text-blue-300 font-mono font-bold text-[11px] uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 transition-colors">
                             Pilih Varian 
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
@@ -649,8 +729,8 @@
                 console.error("Load Products Error:", err);
                 grid.innerHTML = `
                     <div class="col-span-2 text-center py-12 space-y-1 px-4">
-                        <div class="text-xs font-bold text-rose-600">Gagal terhubung ke database produk.</div>
-                        <div class="text-[10px] text-slate-700 dark:text-slate-300 break-words">${err.message}</div>
+                        <div class="text-xs font-bold text-rose-500">Gagal terhubung ke database produk.</div>
+                        <div class="text-[10px] text-slate-600 dark:text-slate-300 break-words">${err.message}</div>
                     </div>
                 `;
             }
@@ -684,11 +764,11 @@
 
             navLinks.forEach(link => {
                 if (link.dataset.nav === viewName) {
-                    link.classList.add('text-sky-400', 'font-semibold');
-                    link.classList.remove('font-medium');
+                    link.classList.add('text-blue-600', 'dark:text-blue-400', 'font-semibold');
+                    link.classList.remove('font-medium', 'text-slate-600', 'dark:text-slate-300');
                 } else {
-                    link.classList.remove('text-sky-400', 'font-semibold');
-                    link.classList.add('font-medium');
+                    link.classList.remove('text-blue-600', 'dark:text-blue-400', 'font-semibold');
+                    link.classList.add('font-medium', 'text-slate-600', 'dark:text-slate-300');
                 }
             });
 
@@ -735,22 +815,26 @@
         let memberSessionInterval = null;
 
         function getActiveMemberUsername() {
-            return localStorage.getItem('deepa_logged_in_member') || '';
+            try {
+                return localStorage.getItem('deepa_logged_in_member') || '';
+            } catch (e) {
+                return '';
+            }
         }
 
         function toggleMemberPass(inputId, btn) {
             const input = document.getElementById(inputId);
             if (input.type === 'password') {
                 input.type = 'text';
-                btn.classList.add('text-amber-400');
+                btn.classList.add('text-amber-500');
             } else {
                 input.type = 'password';
-                btn.classList.remove('text-amber-400');
+                btn.classList.remove('text-amber-500');
             }
         }
 
         function forceClearMemberSession(reasonMsg = "") {
-            localStorage.removeItem('deepa_logged_in_member');
+            try { localStorage.removeItem('deepa_logged_in_member'); } catch (e) {}
             if (memberSessionInterval) {
                 clearInterval(memberSessionInterval);
                 memberSessionInterval = null;
@@ -850,7 +934,7 @@
                     throw new Error(data.error || 'Username atau password salah!');
                 }
 
-                localStorage.setItem('deepa_logged_in_member', data.username);
+                try { localStorage.setItem('deepa_logged_in_member', data.username); } catch (e) {}
                 document.getElementById('member-login-user').value = '';
                 document.getElementById('member-login-pass').value = '';
                 await checkMemberSession(false);
@@ -894,14 +978,14 @@
             const msgBox = document.getElementById('member-cp-msg');
 
             if (newPass.length < 4) {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-300";
+                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-500 dark:text-rose-300";
                 msgBox.textContent = "Password baru minimal 4 karakter!";
                 msgBox.classList.remove('hidden');
                 return;
             }
 
             if (newPass !== confirmPass) {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-300";
+                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-500 dark:text-rose-300";
                 msgBox.textContent = "Konfirmasi password baru tidak cocok!";
                 msgBox.classList.remove('hidden');
                 return;
@@ -923,7 +1007,7 @@
                     throw new Error(data.error || 'Gagal mengganti password');
                 }
 
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-emerald-500/20 text-emerald-300";
+                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-emerald-500/20 text-emerald-600 dark:text-emerald-300";
                 msgBox.textContent = "Password berhasil diperbarui!";
                 msgBox.classList.remove('hidden');
 
@@ -931,7 +1015,7 @@
                     toggleMemberChangePassModal(false);
                 }, 1200);
             } catch (err) {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-300";
+                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-500 dark:text-rose-300";
                 msgBox.textContent = err.message;
                 msgBox.classList.remove('hidden');
             }
@@ -964,9 +1048,9 @@
                     `;
                 } else {
                     const isLastGoal = i === 10;
-                    box.className = `h-11 sm:h-12 rounded-lg ${isLastGoal ? 'bg-emerald-500/10 border-emerald-400/45 text-emerald-300' : 'bg-slate-950/65 border-slate-700/80 text-slate-500'} border border-dashed flex flex-col items-center justify-center py-1 transition-all`;
+                    box.className = `h-11 sm:h-12 rounded-lg ${isLastGoal ? 'bg-emerald-500/10 border-emerald-500/45 text-emerald-600 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-950/65 border-slate-300 dark:border-slate-700/80 text-slate-400 dark:text-slate-500'} border border-dashed flex flex-col items-center justify-center py-1 transition-all`;
                     box.innerHTML = `
-                        <div class="w-4 h-4 rounded-full ${isLastGoal ? 'bg-emerald-500/15' : 'bg-slate-800/80'} flex items-center justify-center">
+                        <div class="w-4 h-4 rounded-full ${isLastGoal ? 'bg-emerald-500/15' : 'bg-slate-200 dark:bg-slate-800/80'} flex items-center justify-center">
                             <svg class="w-2.5 h-2.5 fill-current opacity-40" viewBox="0 0 24 24">${config.svg}</svg>
                         </div>
                         <span class="text-[5.5px] font-bold uppercase tracking-wider mt-0.5 opacity-60 leading-none">${config.label}</span>
@@ -995,11 +1079,11 @@
             msgBox.textContent = text;
             
             if (type === "emerald") {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-emerald-500/20 text-emerald-300 border border-emerald-500/35";
+                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/35";
             } else if (type === "amber") {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-amber-500/20 text-amber-300 border border-amber-500/35";
+                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/35";
             } else {
-                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-300 border border-rose-500/35";
+                msgBox.className = "text-[8px] font-bold py-1 px-2 rounded-lg text-center bg-rose-500/20 text-rose-600 dark:text-rose-300 border border-rose-500/35";
             }
         }
 
@@ -1147,17 +1231,17 @@
 
             const durationContainer = document.getElementById('duration-options');
             durationContainer.innerHTML = `
-                <button onclick="selectDuration('1 Hari', ${price1d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-pink-400 bg-pink-400 text-white transition-all">1 Hari</button>
-                <button onclick="selectDuration('3 Hari', ${price3d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">3 Hari</button>
-                <button onclick="selectDuration('7 Hari', ${price7d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">7 Hari</button>
-                <button onclick="selectDuration('1 Bulan', ${price1m}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">1 Bulan</button>
+                <button onclick="selectDuration('1 Hari', ${price1d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-500 bg-gradient-to-r from-[#4285f4] to-[#9b72cb] text-white transition-all">1 Hari</button>
+                <button onclick="selectDuration('3 Hari', ${price3d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-[#141b45] text-slate-700 dark:text-slate-300 hover:border-blue-400 transition-all">3 Hari</button>
+                <button onclick="selectDuration('7 Hari', ${price7d}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-[#141b45] text-slate-700 dark:text-slate-300 hover:border-blue-400 transition-all">7 Hari</button>
+                <button onclick="selectDuration('1 Bulan', ${price1m}, this)" class="duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-[#141b45] text-slate-700 dark:text-slate-300 hover:border-blue-400 transition-all">1 Bulan</button>
             `;
 
             const iconContainer = document.getElementById('modal-icon-container');
             if (product.image) {
-                iconContainer.innerHTML = `<img src="${product.image}" alt="${product.name}" onerror="this.outerHTML='<span class=\\'font-bold text-lg text-sky-600\\'>${product.name.charAt(0)}</span>'" class="w-full h-full object-cover">`;
+                iconContainer.innerHTML = `<img src="${product.image}" alt="${product.name}" onerror="this.outerHTML='<span class=\\'font-bold text-lg text-blue-600 dark:text-blue-400\\'>${product.name.charAt(0)}</span>'" class="w-full h-full object-cover">`;
             } else {
-                iconContainer.innerHTML = `<span class="font-bold text-lg text-sky-600">${product.name.charAt(0)}</span>`;
+                iconContainer.innerHTML = `<span class="font-bold text-lg text-blue-600 dark:text-blue-400">${product.name.charAt(0)}</span>`;
             }
 
             const modal = document.getElementById('product-modal');
@@ -1173,9 +1257,9 @@
 
         function selectDuration(durationName, priceValue, btn) {
             document.querySelectorAll('.duration-btn').forEach(b => {
-                b.className = "duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all";
+                b.className = "duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-[#141b45] text-slate-700 dark:text-slate-300 hover:border-blue-400 transition-all";
             });
-            btn.className = "duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-pink-400 bg-pink-400 text-white transition-all";
+            btn.className = "duration-btn px-3 py-1.5 text-xs font-bold rounded-lg border border-blue-500 bg-gradient-to-r from-[#4285f4] to-[#9b72cb] text-white transition-all";
 
             selectedProductData.duration = durationName;
             selectedProductData.rawPrice = priceValue;
@@ -1247,7 +1331,7 @@
                 ctx.quadraticCurveTo(-this.size * 0.4, -this.size * 0.4, 0, 0);
                 ctx.quadraticCurveTo(this.size * 0.4, -this.size * 0.4, this.size, -flap);
 
-                ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(15, 23, 42, 0.45)';
+                ctx.strokeStyle = isDark ? 'rgba(147, 197, 253, 0.45)' : 'rgba(30, 58, 138, 0.40)';
                 ctx.lineWidth = 1.6;
                 ctx.lineCap = 'round';
                 ctx.stroke();
