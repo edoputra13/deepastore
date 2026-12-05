@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>DEEPA STORE · Gemini Neon</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,16 +16,16 @@
         radial-gradient(ellipse 65% 50% at 88% 12%, rgba(92, 42, 118, 0.72) 0%, transparent 65%),
         radial-gradient(ellipse 70% 55% at 80% 72%, rgba(56, 30, 88, 0.55) 0%, transparent 65%),
         radial-gradient(ellipse 80% 60% at 18% 88%, rgba(20, 40, 95, 0.85) 0%, transparent 65%);
-      --header-bg: rgba(18, 23, 56, 0.78);
+      --header-bg: rgba(18, 23, 56, 0.84);
       --header-border: rgba(255, 255, 255, 0.1);
-      --terminal-bg: rgba(13, 15, 38, 0.88);
-      --terminal-header-bg: rgba(17, 20, 48, 0.92);
+      --terminal-bg: rgba(13, 15, 38, 0.9);
+      --terminal-header-bg: rgba(17, 20, 48, 0.94);
       --terminal-border: rgba(120, 140, 195, 0.22);
       --terminal-shadow: 0 24px 60px -15px rgba(5, 8, 25, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      --glass-bg: rgba(16, 20, 48, 0.65);
+      --glass-bg: rgba(16, 20, 48, 0.68);
       --glass-border: rgba(120, 140, 195, 0.18);
       --input-bg: #0d0f26;
-      --input-border: rgba(255, 255, 255, 0.15);
+      --input-border: rgba(255, 255, 255, 0.16);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
@@ -36,9 +36,9 @@
       --badge-bg: rgba(30, 58, 138, 0.32);
       --badge-border: rgba(96, 165, 250, 0.35);
       --badge-text: #7dd3fc;
-      --nav-active-bg: rgba(255, 255, 255, 0.08);
-      --nav-active-border: rgba(148, 163, 184, 0.25);
-      --preset-active-bg: rgba(66, 133, 244, 0.16);
+      --nav-active-bg: rgba(255, 255, 255, 0.1);
+      --nav-active-border: rgba(148, 163, 184, 0.28);
+      --preset-active-bg: rgba(66, 133, 244, 0.18);
       --preset-active-border: rgba(96, 165, 250, 0.5);
       --preset-active-text: #93c5fd;
       --divider-color: rgba(255, 255, 255, 0.1);
@@ -75,13 +75,13 @@
         radial-gradient(ellipse 65% 50% at 88% 12%, rgba(168, 85, 247, 0.14) 0%, transparent 65%),
         radial-gradient(ellipse 70% 55% at 80% 72%, rgba(244, 140, 85, 0.12) 0%, transparent 65%),
         radial-gradient(ellipse 80% 60% at 18% 88%, rgba(56, 189, 248, 0.14) 0%, transparent 65%);
-      --header-bg: rgba(255, 255, 255, 0.85);
+      --header-bg: rgba(255, 255, 255, 0.88);
       --header-border: rgba(15, 23, 42, 0.08);
       --terminal-bg: rgba(255, 255, 255, 0.94);
       --terminal-header-bg: rgba(241, 245, 249, 0.95);
       --terminal-border: rgba(59, 130, 246, 0.18);
       --terminal-shadow: 0 20px 50px -15px rgba(30, 58, 138, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      --glass-bg: rgba(255, 255, 255, 0.8);
+      --glass-bg: rgba(255, 255, 255, 0.82);
       --glass-border: rgba(15, 23, 42, 0.09);
       --input-bg: #ffffff;
       --input-border: rgba(15, 23, 42, 0.14);
@@ -106,7 +106,7 @@
       --brand-solid: #0b132b;
       --dino-outline: #1e293b;
 
-      /* Katalog Card & Modal Tokens (Light Mode - Persis Referensi) */
+      /* Katalog Card & Modal Tokens (Light Mode) */
       --cat-card-bg: #f8fafd;
       --cat-card-border: #e5ecf6;
       --cat-card-shadow: 0 14px 36px -10px rgba(30, 58, 138, 0.09);
@@ -129,6 +129,7 @@
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -143,6 +144,7 @@
       background-image: var(--bg-gradient);
       background-attachment: fixed;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
       transition: background-color 0.35s ease, color 0.35s ease;
     }
@@ -178,7 +180,8 @@
     .site-header {
       background: var(--header-bg);
       border-bottom: 1px solid var(--header-border);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
@@ -206,17 +209,22 @@
       border-color: rgba(59, 130, 246, 0.45);
     }
 
-    /* Katalog Card Style sesuai referensi */
     .catalog-product-card {
       background: var(--cat-card-bg);
       border: 1px solid var(--cat-card-border);
       box-shadow: var(--cat-card-shadow);
-      border-radius: 26px;
+      border-radius: 22px;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
+    @media (min-width: 640px) {
+      .catalog-product-card {
+        border-radius: 26px;
+      }
+    }
+
     .catalog-product-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: rgba(59, 130, 246, 0.42);
     }
 
@@ -336,6 +344,14 @@
     .text-theme-muted { color: var(--text-muted); }
     .code-line-row:hover { background: var(--code-hover); }
 
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     @keyframes blinkCursor {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
@@ -351,8 +367,8 @@
     }
 
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
@@ -378,127 +394,149 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .view-animate {
-      animation: fadeIn 0.28s ease-out forwards;
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-sheet-animate {
+      animation: sheetUp 0.24s ease-out forwards;
     }
   </style>
 </head>
 <body class="antialiased selection:bg-blue-500/30">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-    <div class="glass-panel px-4 py-2.5 rounded-lg border border-blue-400/40 shadow-lg flex items-center gap-2 text-xs font-mono-code text-theme-primary">
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span id="toastMessage">Disalin ke clipboard</span>
+  <!-- Toast Notification (Responsif Smartphone & Desktop) -->
+  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 flex justify-center sm:justify-end">
+    <div class="glass-panel px-4 py-2.5 rounded-xl border border-blue-400/40 shadow-lg flex items-center gap-2 text-xs font-mono-code text-theme-primary max-w-full">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toastMessage" class="truncate">Disalin ke clipboard</span>
     </div>
   </div>
 
-  <!-- Top Navigation Bar + Auto Day/Night Switcher -->
+  <!-- Top Navigation Bar + Responsive Mobile Controls -->
   <header class="site-header sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <nav class="flex items-center gap-1 sm:gap-2 font-mono-code text-[11px] sm:text-xs tracking-wider uppercase overflow-x-auto whitespace-nowrap">
-        <button type="button" data-view="home" class="nav-btn active px-2.5 py-1.5 rounded-md border border-transparent transition-colors">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <!-- Baris 1 (Mobile): Menu Utama -->
+      <nav class="grid grid-cols-4 sm:flex items-center gap-1 sm:gap-2 font-mono-code text-[11px] sm:text-xs tracking-wider uppercase w-full sm:w-auto">
+        <button type="button" data-view="home" class="nav-btn active px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors text-center truncate">
           <span class="text-blue-500 font-bold">[H]</span> HOME
         </button>
-        <button type="button" data-view="main" data-section="about" class="nav-btn px-2.5 py-1.5 rounded-md border border-transparent transition-colors">
+        <button type="button" data-view="main" data-section="about" class="nav-btn px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors text-center truncate">
           <span class="text-rose-500 font-bold">[A]</span> ABOUT
         </button>
-        <button type="button" data-view="jajan" class="nav-btn px-2.5 py-1.5 rounded-md border border-transparent transition-colors">
+        <button type="button" data-view="jajan" class="nav-btn px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors text-center truncate">
           <span class="text-amber-500 font-bold">[J]</span> JAJAN
         </button>
-        <button type="button" data-view="main" data-section="contact" class="nav-btn px-2.5 py-1.5 rounded-md border border-transparent transition-colors">
+        <button type="button" data-view="main" data-section="contact" class="nav-btn px-2 sm:px-2.5 py-1.5 rounded-lg border border-transparent transition-colors text-center truncate">
           <span class="text-purple-500 font-bold">[C]</span> CONTACT
         </button>
       </nav>
 
-      <!-- Live Clock + Theme Switcher + Admin Portal Link -->
-      <div class="flex items-center gap-2 ml-auto">
-        <div id="clockBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md glass-panel font-mono-code text-[11px] text-theme-secondary">
+      <!-- Baris 2 (Mobile) / Kanan (Desktop): Clock + Theme Switcher + Admin -->
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto pt-1 sm:pt-0 border-t border-slate-500/10 sm:border-t-0">
+        <div id="clockBadge" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md glass-panel font-mono-code text-[10px] sm:text-[11px] text-theme-secondary">
           <span id="themeIcon" aria-hidden="true">☀️</span>
           <span id="liveClock">09:00</span>
           <span class="opacity-40">·</span>
           <span id="activeModeLabel">SIANG</span>
         </div>
-        <div class="inline-flex items-center p-0.5 rounded-lg glass-panel font-mono-code text-[11px]" role="group" aria-label="Mode Tema">
-          <button type="button" data-mode="auto" class="mode-pill-btn active px-2 py-1 rounded-md border border-transparent">AUTO</button>
-          <button type="button" data-mode="day" class="mode-pill-btn px-2 py-1 rounded-md border border-transparent">SIANG</button>
-          <button type="button" data-mode="night" class="mode-pill-btn px-2 py-1 rounded-md border border-transparent">MALAM</button>
+
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex items-center p-0.5 rounded-lg glass-panel font-mono-code text-[10px] sm:text-[11px]" role="group" aria-label="Mode Tema">
+            <button type="button" data-mode="auto" class="mode-pill-btn active px-2 py-1 rounded-md border border-transparent">AUTO</button>
+            <button type="button" data-mode="day" class="mode-pill-btn px-2 py-1 rounded-md border border-transparent">SIANG</button>
+            <button type="button" data-mode="night" class="mode-pill-btn px-2 py-1 rounded-md border border-transparent">MALAM</button>
+          </div>
+          <button type="button" data-view="admin" title="Panel Admin Katalog" class="nav-btn px-2 py-1 rounded-md border border-transparent font-mono-code text-[10px] sm:text-[11px] tracking-wider uppercase transition-colors">
+            <span class="text-emerald-500 font-bold">[X]</span> ADMIN
+          </button>
         </div>
-        <button type="button" data-view="admin" title="Panel Admin Katalog" class="nav-btn px-2 py-1 rounded-md border border-transparent font-mono-code text-[11px] tracking-wider uppercase transition-colors">
-          <span class="text-emerald-500 font-bold">[X]</span> ADMIN
-        </button>
       </div>
     </div>
   </header>
 
   <!-- 1. HALAMAN KHUSUS HOME: DEEPA STORE -->
-  <section id="homePage" class="view-animate max-w-6xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-64px)] flex flex-col items-center justify-center text-center py-12">
-    <div class="w-full space-y-4">
-      <p class="font-mono-code text-[11px] sm:text-xs font-medium tracking-[0.26em] uppercase text-theme-muted min-h-[1.25rem]">
+  <section id="homePage" class="view-animate max-w-6xl mx-auto px-4 sm:px-6 min-h-[calc(100dvh-88px)] sm:min-h-[calc(100dvh-64px)] flex flex-col items-center justify-center text-center py-10">
+    <div class="w-full space-y-4 sm:space-y-5">
+      <p class="font-mono-code text-[11px] sm:text-xs font-medium tracking-[0.22em] sm:tracking-[0.26em] uppercase text-theme-muted min-h-[1.25rem]">
         <span id="typingGreeting"></span><span class="typing-cursor" aria-hidden="true"></span>
       </p>
 
-      <h1 class="font-brand-display text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold uppercase leading-tight select-none flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4">
+      <h1 class="font-brand-display text-[1.95rem] min-[380px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-extrabold uppercase leading-tight select-none flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4">
         <span class="brand-solid-text">DEEPA</span>
         <span class="brand-store-gradient">STORE</span>
       </h1>
+
+      <div class="pt-3">
+        <button type="button" data-view="jajan" class="nav-trigger-jajan cat-variant-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono-code text-xs font-bold tracking-widest uppercase shadow-sm">
+          <span>BUKA KATALOG JAJAN</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
     </div>
   </section>
 
-  <!-- 2. HALAMAN PENGUNJUNG: KATALOG PRODUK (DESAIN REFERENSI + MODAL PILIH VARIAN) -->
-  <section id="jajanPage" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-7">
+  <!-- 2. HALAMAN PENGUNJUNG: KATALOG PRODUK -->
+  <section id="jajanPage" class="hidden max-w-4xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 space-y-5 sm:space-y-7">
     <!-- Header Katalog -->
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono-code">
+    <div class="flex items-end justify-between gap-3">
+      <div class="space-y-1.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono-code">
             <span id="apiStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
             <span id="apiStatusLabel">MEMUAT KATALOG...</span>
           </span>
-          <span id="productCountBadge" class="font-mono-code text-[11px] text-theme-muted">0 Produk</span>
+          <span id="productCountBadge" class="font-mono-code text-[11px] text-theme-muted">0 Layanan</span>
         </div>
-        <h1 class="font-brand-display text-2xl sm:text-4xl font-extrabold uppercase">
+        <h1 class="font-brand-display text-2xl sm:text-4xl font-extrabold uppercase truncate">
           <span class="brand-solid-text">KATALOG</span>
           <span class="brand-store-gradient">JAJAN</span>
         </h1>
       </div>
 
-      <button type="button" id="refreshCatalogBtn" class="px-3.5 py-2 rounded-xl glass-panel font-mono-code text-xs text-theme-primary hover:text-blue-500 transition-colors">
+      <button type="button" id="refreshCatalogBtn" class="shrink-0 px-3 py-2 rounded-xl glass-panel font-mono-code text-[11px] sm:text-xs text-theme-primary hover:text-blue-500 transition-colors">
         ↻ REFRESH
       </button>
     </div>
 
-    <!-- Filter Kategori & Pencarian -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 font-mono-code text-xs">
+    <!-- Filter Kategori & Pencarian (Responsif Stack di HP) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+      <div id="categoryFilterBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 font-mono-code text-[11px] sm:text-xs">
         <button type="button" data-cat="ALL" class="preset-tab active px-3.5 py-1.5 rounded-full whitespace-nowrap">SEMUA</button>
       </div>
       <div class="w-full sm:w-64">
-        <input id="catalogSearchInput" type="search" placeholder="Cari layanan / produk..." class="w-full px-3.5 py-2 rounded-xl theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+        <input id="catalogSearchInput" type="search" placeholder="Cari layanan / produk..." class="w-full px-3.5 py-2.5 sm:py-2 rounded-xl theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
       </div>
     </div>
 
-    <!-- Daftar Kartu Produk (Desain seperti Gambar 1) -->
-    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    <!-- Daftar Kartu Produk -->
+    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
   </section>
 
-  <!-- MODAL PILIH VARIAN PRODUK (Desain seperti Gambar 2) -->
-  <div id="variantModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-    <div class="cat-modal-surface view-animate w-full max-w-[440px] rounded-[28px] p-6 sm:p-7 space-y-5 relative max-h-[92vh] overflow-y-auto">
+  <!-- MODAL PILIH VARIAN PRODUK (Bottom Sheet di Smartphone, Centered di Desktop) -->
+  <div id="variantModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="cat-modal-surface modal-sheet-animate w-full sm:max-w-[440px] rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-7 space-y-4 sm:space-y-5 relative max-h-[90dvh] overflow-y-auto">
+      <!-- Handle bar visual khusus smartphone -->
+      <div class="w-10 h-1 rounded-full bg-slate-400/35 mx-auto sm:hidden -mt-1 mb-1" aria-hidden="true"></div>
+
       <!-- Baris Atas: Ikon, Nama Produk, Badge Kategori, Tombol Tutup X -->
       <div class="flex items-start justify-between gap-3">
-        <div class="flex items-center gap-3.5">
-          <div id="modalProductIcon" class="w-14 h-14 rounded-2xl bg-[#111318] flex items-center justify-center overflow-hidden shrink-0 shadow-sm"></div>
-          <div class="space-y-1.5">
-            <h2 id="modalProductName" class="font-mono-code text-xl sm:text-2xl font-extrabold tracking-tight uppercase text-theme-primary leading-none">
+        <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+          <div id="modalProductIcon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#111318] flex items-center justify-center overflow-hidden shrink-0 shadow-sm"></div>
+          <div class="space-y-1 sm:space-y-1.5 min-w-0">
+            <h2 id="modalProductName" class="font-mono-code text-lg sm:text-2xl font-extrabold tracking-tight uppercase text-theme-primary leading-tight truncate">
               NETFLIX
             </h2>
-            <span id="modalProductCategory" class="cat-category-pill inline-block px-3 py-0.5 rounded-full font-mono-code text-[11px] font-semibold uppercase tracking-wider">
+            <span id="modalProductCategory" class="cat-category-pill inline-block px-2.5 sm:px-3 py-0.5 rounded-full font-mono-code text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
               STREAMING
             </span>
           </div>
         </div>
 
-        <button type="button" id="closeVariantModalBtn" aria-label="Tutup modal" class="p-1.5 rounded-lg text-theme-muted hover:text-theme-primary transition-colors">
+        <button type="button" id="closeVariantModalBtn" aria-label="Tutup modal" class="p-2 -mr-1 rounded-xl text-theme-muted hover:text-theme-primary transition-colors shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
@@ -506,7 +544,7 @@
       </div>
 
       <!-- Kotak Deskripsi + Lihat semua -->
-      <div class="cat-desc-box rounded-2xl p-4 space-y-2">
+      <div class="cat-desc-box rounded-2xl p-3.5 sm:p-4 space-y-2">
         <p id="modalProductDesc" class="font-mono-code text-xs sm:text-[13px] leading-relaxed text-theme-secondary whitespace-pre-line">
           1P 1U Premium Plan
         </p>
@@ -519,27 +557,27 @@
       </div>
 
       <!-- PILIH PAKET -->
-      <div class="space-y-2.5">
-        <div class="font-mono-code text-xs font-bold uppercase tracking-wider text-theme-secondary">
+      <div class="space-y-2">
+        <div class="font-mono-code text-[11px] sm:text-xs font-bold uppercase tracking-wider text-theme-secondary">
           PILIH PAKET
         </div>
         <div id="modalPackageList" class="flex flex-wrap gap-2"></div>
       </div>
 
       <!-- PILIH DURASI -->
-      <div class="space-y-2.5">
-        <div class="font-mono-code text-xs font-bold uppercase tracking-wider text-theme-secondary">
+      <div class="space-y-2">
+        <div class="font-mono-code text-[11px] sm:text-xs font-bold uppercase tracking-wider text-theme-secondary">
           PILIH DURASI
         </div>
-        <div id="modalDurationList" class="flex flex-wrap gap-2"></div>
+        <div id="modalDurationList" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2"></div>
       </div>
 
       <!-- Kotak Ringkasan HARGA -->
-      <div class="cat-price-summary rounded-2xl px-5 py-4 flex items-center justify-between gap-4">
+      <div class="cat-price-summary rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-4">
         <span class="font-mono-code text-xs sm:text-sm font-bold uppercase tracking-wider text-theme-secondary">
           HARGA
         </span>
-        <span id="modalPriceDisplay" class="cat-price-gradient font-mono-code text-2xl sm:text-[26px] font-extrabold tracking-tight">
+        <span id="modalPriceDisplay" class="cat-price-gradient font-mono-code text-xl sm:text-[26px] font-extrabold tracking-tight">
           Rp3.000
         </span>
       </div>
@@ -554,11 +592,11 @@
     </div>
   </div>
 
-  <!-- 3. HALAMAN KHUSUS ADMIN: KELOLA KATALOG & HARGA (CRUD API) -->
-  <section id="adminPage" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+  <!-- 3. HALAMAN KHUSUS ADMIN: KELOLA KATALOG & HARGA -->
+  <section id="adminPage" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 space-y-6 sm:space-y-8">
 
     <!-- Gerbang Login Admin -->
-    <div id="adminLoginGate" class="max-w-md mx-auto my-8 terminal-card rounded-2xl p-6 sm:p-8 space-y-5">
+    <div id="adminLoginGate" class="max-w-md mx-auto my-4 sm:my-8 terminal-card rounded-2xl p-5 sm:p-8 space-y-5">
       <div class="space-y-1.5 text-center">
         <span class="badge-pill inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-mono-code uppercase">
           <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
@@ -581,91 +619,95 @@
         <p id="adminLoginError" class="hidden text-xs font-mono-code text-rose-500">
           PIN salah. Silakan coba lagi.
         </p>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-semibold tracking-wider uppercase transition-colors">
+        <button type="submit" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-semibold tracking-wider uppercase transition-colors">
           MASUK PANEL ADMIN
         </button>
       </form>
     </div>
 
     <!-- Dashboard Admin (Tampil Setelah Login Berhasil) -->
-    <div id="adminDashboard" class="hidden space-y-8">
-      <div class="flex flex-wrap items-center justify-between gap-4">
+    <div id="adminDashboard" class="hidden space-y-6 sm:space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div class="space-y-1">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono-code">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              ADMIN SESSION AKTIF
+              ADMIN AKTIF
             </span>
             <span id="adminApiBadge" class="font-mono-code text-[11px] text-theme-muted">API: /api/products</span>
           </div>
-          <h1 class="font-brand-display text-2xl sm:text-3xl font-extrabold uppercase">
+          <h1 class="font-brand-display text-xl sm:text-3xl font-extrabold uppercase">
             <span class="brand-solid-text">DASHBOARD</span>
             <span class="brand-store-gradient">KATALOG</span>
           </h1>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" id="adminPreviewVisitorBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-xs text-theme-primary hover:text-blue-500 transition-colors">
-            👁 LIHAT SEBAGAI PENGUNJUNG
+        <div class="grid grid-cols-2 sm:flex items-center gap-2">
+          <button type="button" id="adminPreviewVisitorBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-[11px] sm:text-xs text-theme-primary hover:text-blue-500 transition-colors text-center">
+            👁 PENGUNJUNG
           </button>
-          <button type="button" id="adminLogoutBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-xs text-rose-400 hover:border-rose-500/50 transition-colors">
+          <button type="button" id="adminLogoutBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-[11px] sm:text-xs text-rose-400 hover:border-rose-500/50 transition-colors text-center">
             LOGOUT
           </button>
         </div>
       </div>
 
       <!-- Form Tambah / Ubah Produk (POST & PATCH) -->
-      <div class="terminal-card rounded-xl p-5 sm:p-6 space-y-4">
+      <div class="terminal-card rounded-xl p-4 sm:p-6 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-500/20 pb-3">
           <h2 id="formPanelTitle" class="font-mono-code text-xs sm:text-sm font-bold tracking-wider uppercase text-theme-primary">
             TAMBAH PRODUK BARU (POST)
           </h2>
-          <span id="editingBadge" class="hidden badge-pill px-2 py-0.5 rounded font-mono-code text-[11px]">
+          <span id="editingBadge" class="hidden badge-pill px-2 py-0.5 rounded font-mono-code text-[10px] sm:text-[11px]">
             MODE EDIT
           </span>
         </div>
 
-        <form id="productCrudForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <form id="productCrudForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           <input type="hidden" id="prodId" />
 
           <div class="space-y-1 sm:col-span-2">
-            <label for="prodName" class="block font-mono-code text-[11px] uppercase text-theme-muted">Nama Produk / Paket (contoh: NETFLIX - 1P 1U) *</label>
-            <input id="prodName" type="text" required placeholder="NETFLIX - 1P 1U" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            <label for="prodName" class="block font-mono-code text-[11px] uppercase text-theme-muted">Nama Produk / Paket *</label>
+            <input id="prodName" type="text" required placeholder="NETFLIX - 1P 1U" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
           </div>
 
-          <div class="space-y-1">
-            <label for="prodCategory" class="block font-mono-code text-[11px] uppercase text-theme-muted">Kategori *</label>
-            <input id="prodCategory" type="text" required placeholder="STREAMING / PLN / APP" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+          <div class="grid grid-cols-2 gap-3 sm:col-span-2">
+            <div class="space-y-1">
+              <label for="prodCategory" class="block font-mono-code text-[11px] uppercase text-theme-muted">Kategori *</label>
+              <input id="prodCategory" type="text" required placeholder="STREAMING" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="prodStock" class="block font-mono-code text-[11px] uppercase text-theme-muted">Stok *</label>
+              <input id="prodStock" type="number" min="0" required value="10" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            </div>
           </div>
 
-          <div class="space-y-1">
-            <label for="prodStock" class="block font-mono-code text-[11px] uppercase text-theme-muted">Stok *</label>
-            <input id="prodStock" type="number" min="0" required value="10" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
-          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:col-span-2 lg:col-span-4">
+            <div class="space-y-1">
+              <label for="prodPrice" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 1 Hari *</label>
+              <input id="prodPrice" type="number" min="0" required placeholder="3000" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            </div>
 
-          <div class="space-y-1">
-            <label for="prodPrice" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 1 Hari / Dasar (price) *</label>
-            <input id="prodPrice" type="number" min="0" required placeholder="3000" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
-          </div>
+            <div class="space-y-1">
+              <label for="prodPrice3d" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 3 Hari</label>
+              <input id="prodPrice3d" type="number" min="0" value="0" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            </div>
 
-          <div class="space-y-1">
-            <label for="prodPrice3d" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 3 Hari (price_3d)</label>
-            <input id="prodPrice3d" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
-          </div>
+            <div class="space-y-1">
+              <label for="prodPrice7d" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 7 Hari</label>
+              <input id="prodPrice7d" type="number" min="0" value="0" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            </div>
 
-          <div class="space-y-1">
-            <label for="prodPrice7d" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 7 Hari (price_7d)</label>
-            <input id="prodPrice7d" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
-          </div>
-
-          <div class="space-y-1">
-            <label for="prodPrice1m" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 1 Bulan (price_1m)</label>
-            <input id="prodPrice1m" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            <div class="space-y-1">
+              <label for="prodPrice1m" class="block font-mono-code text-[11px] uppercase text-theme-muted">Harga 1 Bulan</label>
+              <input id="prodPrice1m" type="number" min="0" value="0" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            </div>
           </div>
 
           <div class="space-y-1 sm:col-span-2 lg:col-span-4">
             <label for="prodImage" class="block font-mono-code text-[11px] uppercase text-theme-muted">URL Ikon / Gambar (image)</label>
-            <input id="prodImage" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
+            <input id="prodImage" type="url" placeholder="https://..." class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500" />
           </div>
 
           <div class="space-y-1 sm:col-span-2 lg:col-span-4">
@@ -673,30 +715,34 @@
             <textarea id="prodDescription" rows="3" placeholder="1P 1U Premium Plan&#10;Total 5 Profil, maksimal batas 4 screen..." class="w-full px-3 py-2 rounded-lg theme-input text-xs font-mono-code focus:outline-none focus:border-blue-500"></textarea>
           </div>
 
-          <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-end gap-2 pt-2">
-            <button type="button" id="resetProductFormBtn" class="px-3.5 py-2 rounded-lg glass-panel font-mono-code text-xs text-theme-secondary">
+          <div class="sm:col-span-2 lg:col-span-4 grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2 pt-2">
+            <button type="button" id="resetProductFormBtn" class="px-3.5 py-2.5 sm:py-2 rounded-lg glass-panel font-mono-code text-xs text-theme-secondary text-center">
               BATAL / RESET
             </button>
-            <button type="submit" id="saveProductBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono-code text-xs font-semibold transition-colors">
+            <button type="submit" id="saveProductBtn" class="px-4 py-2.5 sm:py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono-code text-xs font-semibold transition-colors text-center">
               SIMPAN PRODUK
             </button>
           </div>
         </form>
       </div>
 
-      <!-- Tabel Daftar Produk Admin (Edit / Hapus) -->
+      <!-- Daftar Inventaris Produk (Mobile Card List + Desktop Table) -->
       <div class="terminal-card rounded-xl overflow-hidden">
-        <div class="terminal-header px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <span class="font-mono-code text-xs font-semibold tracking-wider uppercase text-theme-primary">DAFTAR INVENTARIS PRODUK</span>
-            <span id="adminTotalProducts" class="badge-pill px-2 py-0.5 rounded font-mono-code text-[11px]">0 Item</span>
+        <div class="terminal-header px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-mono-code text-xs font-semibold tracking-wider uppercase text-theme-primary truncate">INVENTARIS</span>
+            <span id="adminTotalProducts" class="badge-pill px-2 py-0.5 rounded font-mono-code text-[11px] shrink-0">0 Item</span>
           </div>
-          <button type="button" id="adminRefreshBtn" class="font-mono-code text-[11px] px-2.5 py-1 rounded glass-panel text-theme-secondary hover:text-blue-500">
-            ↻ SINKRONKAN API
+          <button type="button" id="adminRefreshBtn" class="shrink-0 font-mono-code text-[11px] px-2.5 py-1.5 rounded glass-panel text-theme-secondary hover:text-blue-500">
+            ↻ SINKRON
           </button>
         </div>
 
-        <div class="overflow-x-auto">
+        <!-- Tampilan Mobile (< md): Kartu Inventaris Responsif -->
+        <div id="adminMobileCardList" class="md:hidden divide-y divide-slate-500/15"></div>
+
+        <!-- Tampilan Desktop (>= md): Tabel Inventaris -->
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse font-mono-code text-xs">
             <thead>
               <tr class="border-b border-slate-500/20 text-[11px] uppercase text-theme-muted">
@@ -717,14 +763,14 @@
   </section>
 
   <!-- 4. HALAMAN UTAMA (ABOUT & CONTACT) -->
-  <main id="mainContent" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+  <main id="mainContent" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-12 space-y-8 sm:space-y-10">
 
     <!-- ABOUT Section -->
-    <section id="about" class="space-y-6 scroll-mt-20">
-      <div class="flex flex-wrap items-center justify-between gap-6">
+    <section id="about" class="space-y-5 sm:space-y-6 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
         <div class="space-y-3">
           <div class="dino-float inline-block">
-            <svg width="92" height="72" viewBox="0 0 23 18" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Neon Pixel Mascot">
+            <svg width="84" height="66" viewBox="0 0 23 18" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Neon Pixel Mascot">
               <defs>
                 <linearGradient id="dinoGrad" x1="0" y1="0" x2="23" y2="18" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#38bdf8"/>
@@ -749,14 +795,14 @@
               <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
               Gemini 4 Neon
             </span>
-            <span id="scheduleInfoBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono-code glass-panel text-theme-secondary">
-              Otomatis: Siang (06:00–17:59) · Malam (18:00–05:59)
+            <span id="scheduleInfoBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-mono-code glass-panel text-theme-secondary">
+              Siang (06:00–17:59) · Malam (18:00–05:59)
             </span>
           </div>
         </div>
 
-        <div class="flex items-center gap-3.5">
-          <svg class="w-11 h-11 sm:w-14 sm:h-14 drop-shadow-[0_0_16px_rgba(66,133,244,0.38)]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="flex items-center gap-2.5 sm:gap-3.5">
+          <svg class="w-9 h-9 sm:w-14 sm:h-14 drop-shadow-[0_0_16px_rgba(66,133,244,0.38)]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="starGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#f43f5e"/>
@@ -767,22 +813,22 @@
             </defs>
             <path d="M24 2C24.9 14.2 33.8 23.1 46 24C33.8 24.9 24.9 33.8 24 46C23.1 33.8 14.2 24.9 2 24C14.2 23.1 23.1 14.2 24 2Z" fill="url(#starGrad)"/>
           </svg>
-          <span class="text-3xl sm:text-5xl font-semibold tracking-tight text-theme-primary">Gemini</span>
+          <span class="text-2xl sm:text-5xl font-semibold tracking-tight text-theme-primary">Gemini</span>
         </div>
       </div>
 
-      <div class="space-y-3 pt-2">
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+      <div class="space-y-2.5 sm:space-y-3 pt-1">
+        <h1 class="text-2xl sm:text-5xl font-extrabold tracking-tight leading-tight">
           <span class="text-theme-primary">Gemini 4 Neon</span>
-          <span class="text-theme-muted mx-1.5">·</span>
+          <span class="text-theme-muted mx-1">·</span>
           <span class="neon-gradient-text">ROOT ACCESS</span>
         </h1>
-        <p class="text-theme-secondary text-sm sm:text-base max-w-2xl leading-relaxed">
+        <p class="text-theme-secondary text-xs sm:text-base max-w-2xl leading-relaxed">
           Antarmuka adaptif siang &amp; malam otomatis mengikuti jam perangkat Anda: cerah dan bersih di siang hari, cosmic navy-neon di malam hari.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 max-w-2xl">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1 max-w-2xl">
         <div>
           <div class="font-mono-code text-[11px] uppercase tracking-widest text-theme-muted">AUTHOR</div>
           <div class="mt-1 flex items-center gap-2 text-sm font-medium text-theme-primary">
@@ -809,47 +855,45 @@
         </div>
       </div>
 
-      <div class="space-y-4 pt-4">
+      <div class="space-y-4 pt-3">
         <div class="divider-top pt-5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <h2 class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.18em] text-theme-primary uppercase">
+          <div class="flex items-center gap-2.5">
+            <h2 class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.16em] text-theme-primary uppercase">
               GET THE PROMPT
             </h2>
-            <span id="activePresetBadge" class="badge-pill text-[11px] font-mono-code px-2 py-0.5 rounded">
+            <span id="activePresetBadge" class="badge-pill text-[10px] sm:text-[11px] font-mono-code px-2 py-0.5 rounded">
               ROOT ACCESS
             </span>
           </div>
           <div class="flex items-center gap-1.5" aria-hidden="true">
-            <span class="w-5 h-1 rounded-full bg-[#4285f4]"></span>
-            <span class="w-5 h-1 rounded-full bg-[#ea4335]"></span>
-            <span class="w-5 h-1 rounded-full bg-[#fbbc05]"></span>
-            <span class="w-5 h-1 rounded-full bg-[#34a853]"></span>
+            <span class="w-4 sm:w-5 h-1 rounded-full bg-[#4285f4]"></span>
+            <span class="w-4 sm:w-5 h-1 rounded-full bg-[#ea4335]"></span>
+            <span class="w-4 sm:w-5 h-1 rounded-full bg-[#fbbc05]"></span>
+            <span class="w-4 sm:w-5 h-1 rounded-full bg-[#34a853]"></span>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Pilih Preset Prompt">
-            <button type="button" data-preset="root" class="preset-tab active px-3 py-1.5 rounded-lg text-xs font-mono-code transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Pilih Preset Prompt">
+            <button type="button" data-preset="root" class="preset-tab active px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono-code whitespace-nowrap transition-all">
               01. ROOT ACCESS
             </button>
-            <button type="button" data-preset="architect" class="preset-tab px-3 py-1.5 rounded-lg text-xs font-mono-code transition-all">
+            <button type="button" data-preset="architect" class="preset-tab px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono-code whitespace-nowrap transition-all">
               02. CODE ARCHITECT
             </button>
-            <button type="button" data-preset="ui" class="preset-tab px-3 py-1.5 rounded-lg text-xs font-mono-code transition-all">
+            <button type="button" data-preset="ui" class="preset-tab px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono-code whitespace-nowrap transition-all">
               03. NEON UI SYSTEM
             </button>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button type="button" id="toggleEditBtn" class="px-3 py-1.5 rounded-lg glass-panel text-xs font-mono-code text-theme-primary transition-colors">
-              EDIT MODE
-            </button>
-          </div>
+          <button type="button" id="toggleEditBtn" class="px-3 py-1.5 rounded-lg glass-panel text-[11px] sm:text-xs font-mono-code text-theme-primary transition-colors">
+            EDIT MODE
+          </button>
         </div>
 
         <div class="terminal-card rounded-xl overflow-hidden">
-          <div class="terminal-header px-4 sm:px-5 py-3 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
+          <div class="terminal-header px-3.5 sm:px-5 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
               <span class="font-mono-code text-[11px] font-semibold tracking-widest uppercase text-theme-secondary">PROMPT</span>
               <span id="lineCountStat" class="font-mono-code text-[11px] text-theme-muted">24 lines</span>
             </div>
@@ -858,15 +902,15 @@
             </button>
           </div>
 
-          <div id="codeViewContainer" class="p-4 sm:p-6 overflow-x-auto max-h-[520px] overflow-y-auto">
-            <div id="codeLines" class="font-mono-code text-xs sm:text-[13px] leading-6 space-y-0.5"></div>
+          <div id="codeViewContainer" class="p-3.5 sm:p-6 overflow-x-auto max-h-[460px] sm:max-h-[520px] overflow-y-auto">
+            <div id="codeLines" class="font-mono-code text-[11px] sm:text-[13px] leading-6 space-y-0.5"></div>
           </div>
 
-          <div id="codeEditContainer" class="hidden p-4 sm:p-6">
-            <textarea id="promptEditor" rows="16" class="w-full theme-input rounded-lg p-4 font-mono-code text-xs sm:text-[13px] leading-6 focus:outline-none focus:border-blue-500 resize-y" spellcheck="false"></textarea>
+          <div id="codeEditContainer" class="hidden p-3.5 sm:p-6">
+            <textarea id="promptEditor" rows="14" class="w-full theme-input rounded-lg p-3.5 font-mono-code text-xs sm:text-[13px] leading-6 focus:outline-none focus:border-blue-500 resize-y" spellcheck="false"></textarea>
             <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs text-theme-muted">Perubahan langsung tersimpan di sesi ini.</span>
-              <button type="button" id="applyEditBtn" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono-code font-medium transition-colors">
+              <button type="button" id="applyEditBtn" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono-code font-medium transition-colors">
                 SIMPAN &amp; PREVIEW
               </button>
             </div>
@@ -876,36 +920,34 @@
     </section>
 
     <!-- Palet Warna Section -->
-    <section id="paletteSection" class="space-y-4 pt-2">
-      <div class="divider-top pt-5 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 id="paletteTitle" class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.18em] text-theme-primary uppercase">
-            PALET WARNA AKTIF
-          </h2>
-          <p class="text-xs sm:text-sm text-theme-muted mt-1">Menampilkan palet warna sesuai mode aktif. Klik kartu warna untuk menyalin kode HEX.</p>
-        </div>
+    <section id="paletteSection" class="space-y-4 pt-1">
+      <div class="divider-top pt-5">
+        <h2 id="paletteTitle" class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.16em] text-theme-primary uppercase">
+          PALET WARNA AKTIF
+        </h2>
+        <p class="text-xs sm:text-sm text-theme-muted mt-1">Menampilkan palet warna sesuai mode aktif. Ketuk kartu warna untuk menyalin kode HEX.</p>
       </div>
 
-      <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+      <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3"></div>
     </section>
 
     <!-- CONTACT Section -->
-    <section id="contact" class="space-y-4 pt-2 pb-8 scroll-mt-20">
+    <section id="contact" class="space-y-4 pt-1 pb-8 scroll-mt-24">
       <div class="divider-top pt-5">
-        <h2 class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.18em] text-theme-primary uppercase">
+        <h2 class="font-mono-code text-xs sm:text-sm font-semibold tracking-[0.16em] text-theme-primary uppercase">
           QUICK GENERATOR
         </h2>
         <p class="text-xs sm:text-sm text-theme-muted mt-1">Sesuaikan parameter di bawah untuk memperbarui blok prompt di terminal secara instan.</p>
       </div>
 
-      <div class="glass-panel rounded-xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="glass-panel rounded-xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
         <div class="space-y-1.5">
           <label for="roleInput" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Tag Pembuka</label>
-          <input id="roleInput" type="text" value="[ROOT ACCESS]" class="w-full px-3 py-2 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500" />
+          <input id="roleInput" type="text" value="[ROOT ACCESS]" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs sm:text-sm font-mono-code focus:outline-none focus:border-blue-500" />
         </div>
         <div class="space-y-1.5">
           <label for="modelSelect" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Target Model</label>
-          <select id="modelSelect" class="w-full px-3 py-2 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500">
+          <select id="modelSelect" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs sm:text-sm font-mono-code focus:outline-none focus:border-blue-500">
             <option value="Gemini 4 Neon">Gemini 4 Neon</option>
             <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
             <option value="AI Studio System">AI Studio System</option>
@@ -913,7 +955,7 @@
         </div>
         <div class="space-y-1.5">
           <label for="langSelect" class="block font-mono-code text-[11px] uppercase tracking-wider text-theme-muted">Gaya Bahasa</label>
-          <select id="langSelect" class="w-full px-3 py-2 rounded-lg theme-input text-sm font-mono-code focus:outline-none focus:border-blue-500">
+          <select id="langSelect" class="w-full px-3 py-2.5 sm:py-2 rounded-lg theme-input text-xs sm:text-sm font-mono-code focus:outline-none focus:border-blue-500">
             <option value="Ringkas & Direct">Ringkas &amp; Direct</option>
             <option value="Teknis Mendalam">Teknis Mendalam</option>
             <option value="Kreatif & Santai">Kreatif &amp; Santai</option>
@@ -926,13 +968,13 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI API KATALOG, WHATSAPP ADMIN, & PIN LOGIN
+    // KONFIGURASI API CLOUDFLARE D1, WHATSAPP ADMIN, & PIN LOGIN
     // =========================================================================
     const API_PRODUCTS_URL = '/api/products';
-    const ADMIN_PASSCODE = 'admin123'; // Ganti PIN login admin sesuai keinginan Anda
-    const ADMIN_WHATSAPP = '6281234567890'; // Ganti dengan nomor WhatsApp DEEPA STORE (format 628...)
+    const ADMIN_PASSCODE = 'admin123';
+    const ADMIN_WHATSAPP = '6281234567890'; // Ganti dengan nomor WhatsApp DEEPA STORE (628...)
 
-    // Data contoh saat preview lokal tanpa server API
+    // Data cadangan saat dibuka lokal tanpa server Cloudflare Pages
     const FALLBACK_PRODUCTS = [
       {
         id: 1,
@@ -944,7 +986,7 @@
         price_7d: 14000,
         price_1m: 32000,
         image: '',
-        description: '1P 1U Premium Plan\nTotal 5 Profil, maksimal batas 4 screen aktif bersamaan.\nGaransi penuh selama masa langganan sesuai durasi.'
+        description: '1P 1U Premium Plan\nTotal 5 Profil, maksimal batas 4 screen aktif bersamaan.\nGaransi penuh selama masa langganan.'
       },
       {
         id: 2,
@@ -1131,7 +1173,7 @@ untuk label sistem, nomor baris, dan blok kode.`
     }
 
     // =========================================================================
-    // API CRUD FUNCTIONS (GET, POST, PATCH, DELETE)
+    // API CRUD & REALTIME AUTO-SYNC (CLOUDFLARE D1)
     // =========================================================================
     function setApiStatus(connected, label) {
       const dot = document.getElementById('apiStatusDot');
@@ -1140,25 +1182,47 @@ untuk label sistem, nomor baris, dan blok kode.`
       text.textContent = label;
     }
 
-    async function fetchProducts() {
-      setApiStatus(false, 'MENGAMBIL DATA...');
+    async function fetchProducts(silent = false) {
+      if (!silent) setApiStatus(false, 'MENGAMBIL DATA...');
       try {
-        const res = await fetch(API_PRODUCTS_URL, { method: 'GET' });
+        const res = await fetch(`${API_PRODUCTS_URL}?_t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+
+        const newJson = JSON.stringify(data);
+        const oldJson = JSON.stringify(catalogState.products);
+
         catalogState.products = Array.isArray(data) ? data : [];
         catalogState.isDemoMode = false;
-        setApiStatus(true, 'KATALOG LIVE');
+        setApiStatus(true, 'REALTIME DB · LIVE');
+
+        if (newJson !== oldJson || !silent) {
+          renderCategoryFilters();
+          renderVisitorCatalog();
+          renderAdminLists();
+
+          if (catalogState.modalGroup && !document.getElementById('variantModal').classList.contains('hidden')) {
+            const groups = groupProductsForCatalog(catalogState.products);
+            const updatedGroup = groups.find(g => g.key === catalogState.modalGroup.key);
+            if (updatedGroup) {
+              catalogState.modalGroup = updatedGroup;
+              renderVariantModalContent();
+            }
+          }
+        }
       } catch (err) {
         if (!catalogState.products.length) {
           catalogState.products = [...FALLBACK_PRODUCTS];
         }
         catalogState.isDemoMode = true;
         setApiStatus(false, 'KATALOG PRATINJAU');
+        renderCategoryFilters();
+        renderVisitorCatalog();
+        renderAdminLists();
       }
-      renderCategoryFilters();
-      renderVisitorCatalog();
-      renderAdminTable();
     }
 
     async function createProduct(payload) {
@@ -1175,7 +1239,7 @@ untuk label sistem, nomor baris, dan blok kode.`
         catalogState.products.push({ id: nextId, ...payload });
         renderCategoryFilters();
         renderVisitorCatalog();
-        renderAdminTable();
+        renderAdminLists();
       }
     }
 
@@ -1196,7 +1260,7 @@ untuk label sistem, nomor baris, dan blok kode.`
         }
         renderCategoryFilters();
         renderVisitorCatalog();
-        renderAdminTable();
+        renderAdminLists();
       }
     }
 
@@ -1210,12 +1274,12 @@ untuk label sistem, nomor baris, dan blok kode.`
         catalogState.products = catalogState.products.filter(p => String(p.id) !== String(id));
         renderCategoryFilters();
         renderVisitorCatalog();
-        renderAdminTable();
+        renderAdminLists();
       }
     }
 
     // =========================================================================
-    // VISITOR CATALOG & VARIANT MODAL (SESUAI REFERENSI GAMBAR 1 & 2)
+    // VISITOR CATALOG & VARIANT MODAL
     // =========================================================================
     function parseBrandAndPackage(fullName) {
       const raw = String(fullName || 'PRODUK').trim();
@@ -1234,21 +1298,11 @@ untuk label sistem, nomor baris, dan blok kode.`
 
     function getProductDurations(product) {
       const list = [];
-      if (Number(product.price) > 0) {
-        list.push({ key: 'price', label: '1 Hari', amount: Number(product.price) });
-      }
-      if (Number(product.price_3d) > 0) {
-        list.push({ key: 'price_3d', label: '3 Hari', amount: Number(product.price_3d) });
-      }
-      if (Number(product.price_7d) > 0) {
-        list.push({ key: 'price_7d', label: '7 Hari', amount: Number(product.price_7d) });
-      }
-      if (Number(product.price_1m) > 0) {
-        list.push({ key: 'price_1m', label: '1 Bulan', amount: Number(product.price_1m) });
-      }
-      if (list.length === 0) {
-        list.push({ key: 'price', label: '1 Hari', amount: 0 });
-      }
+      if (Number(product.price) > 0) list.push({ key: 'price', label: '1 Hari', amount: Number(product.price) });
+      if (Number(product.price_3d) > 0) list.push({ key: 'price_3d', label: '3 Hari', amount: Number(product.price_3d) });
+      if (Number(product.price_7d) > 0) list.push({ key: 'price_7d', label: '7 Hari', amount: Number(product.price_7d) });
+      if (Number(product.price_1m) > 0) list.push({ key: 'price_1m', label: '1 Bulan', amount: Number(product.price_1m) });
+      if (list.length === 0) list.push({ key: 'price', label: '1 Hari', amount: 0 });
       return list;
     }
 
@@ -1279,29 +1333,26 @@ untuk label sistem, nomor baris, dan blok kode.`
         }
         const grp = groupsMap.get(groupKey);
         if (!grp.image && prod.image) grp.image = prod.image;
-        grp.items.push({
-          ...prod,
-          packageLabel
-        });
+        grp.items.push({ ...prod, packageLabel });
       });
       return Array.from(groupsMap.values());
     }
 
-    function buildBrandIconMarkup(brandName, imageUrl, sizeClass = 'w-16 h-16') {
+    function buildBrandIconMarkup(brandName, imageUrl, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
       if (imageUrl) {
         return `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(brandName)}" class="${sizeClass} object-cover rounded-2xl" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-                <div class="hidden ${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center font-brand-display text-xl font-black text-red-600">${escapeHtml(brandName.charAt(0) || 'D')}</div>`;
+                <div class="hidden ${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center font-brand-display text-lg sm:text-xl font-black text-red-600">${escapeHtml(brandName.charAt(0) || 'D')}</div>`;
       }
       if (brandName.includes('NETFLIX')) {
         return `<div class="${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center shadow-inner">
-                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M5 2h3.6l6.8 19.6V2H19v20h-3.6L8.6 2.4V22H5V2z" fill="#E50914"/>
                     <path d="M5 2h3.6l6.8 20h-3.6L5 2z" fill="#B20710"/>
                   </svg>
                 </div>`;
       }
       const initial = brandName.charAt(0) || 'D';
-      return `<div class="${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center font-brand-display text-xl font-extrabold brand-store-gradient shadow-inner">
+      return `<div class="${sizeClass} rounded-2xl bg-[#111318] flex items-center justify-center font-brand-display text-lg sm:text-xl font-extrabold brand-store-gradient shadow-inner">
                 ${escapeHtml(initial)}
               </div>`;
     }
@@ -1351,7 +1402,7 @@ untuk label sistem, nomor baris, dan blok kode.`
 
       if (groups.length === 0) {
         grid.innerHTML = `
-          <div class="md:col-span-2 catalog-product-card p-10 text-center space-y-2">
+          <div class="md:col-span-2 catalog-product-card p-8 sm:p-10 text-center space-y-2">
             <p class="font-mono-code text-sm text-theme-primary font-semibold">Layanan tidak ditemukan.</p>
             <p class="text-xs text-theme-muted">Coba pilih kategori lain atau ubah kata kunci pencarian.</p>
           </div>
@@ -1365,23 +1416,21 @@ untuk label sistem, nomor baris, dan blok kode.`
         const isAvailable = totalStock > 0;
 
         return `
-          <article class="catalog-product-card p-5 sm:p-6 flex flex-col justify-between gap-5 relative">
-            <!-- Bintang Kuning di Kanan Atas sesuai Gambar 1 -->
-            <span class="absolute top-5 right-5 text-[#facc15]" title="Produk Unggulan" aria-hidden="true">
+          <article class="catalog-product-card p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 relative">
+            <span class="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#facc15]" title="Produk Unggulan" aria-hidden="true">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
               </svg>
             </span>
 
-            <!-- Baris Atas: Ikon Kotak + Nama + Pill Kategori + Mulai Rp... -->
-            <div class="flex items-center gap-4 pr-6">
-              ${buildBrandIconMarkup(group.brandName, group.image, 'w-16 h-16 shrink-0')}
-              <div class="space-y-1.5 min-w-0">
-                <h2 class="font-mono-code text-xl sm:text-[22px] font-extrabold tracking-tight uppercase text-theme-primary truncate">
+            <div class="flex items-center gap-3.5 sm:gap-4 pr-6">
+              ${buildBrandIconMarkup(group.brandName, group.image, 'w-14 h-14 sm:w-16 sm:h-16 shrink-0')}
+              <div class="space-y-1 sm:space-y-1.5 min-w-0">
+                <h2 class="font-mono-code text-lg sm:text-[22px] font-extrabold tracking-tight uppercase text-theme-primary truncate">
                   ${escapeHtml(group.brandName)}
                 </h2>
                 <div>
-                  <span class="cat-category-pill inline-block px-3 py-0.5 rounded-full font-mono-code text-[11px] font-semibold uppercase tracking-wider">
+                  <span class="cat-category-pill inline-block px-2.5 sm:px-3 py-0.5 rounded-full font-mono-code text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
                     ${escapeHtml(group.category)}
                   </span>
                 </div>
@@ -1391,11 +1440,10 @@ untuk label sistem, nomor baris, dan blok kode.`
               </div>
             </div>
 
-            <!-- Tombol PILIH VARIAN > sesuai Gambar 1 -->
             <button type="button"
               data-group-key="${escapeHtml(group.key)}"
               ${!isAvailable ? 'disabled' : ''}
-              class="open-variant-btn cat-variant-cta w-full py-3.5 px-4 rounded-2xl font-mono-code text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase flex items-center justify-center gap-2 ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}">
+              class="open-variant-btn cat-variant-cta w-full py-3 sm:py-3.5 px-4 rounded-2xl font-mono-code text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase flex items-center justify-center gap-2 ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}">
               <span>${isAvailable ? 'PILIH VARIAN' : 'STOK HABIS'}</span>
               ${isAvailable ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>` : ''}
             </button>
@@ -1441,12 +1489,10 @@ untuk label sistem, nomor baris, dan blok kode.`
       }
       const activeDuration = durations.find(d => d.key === catalogState.selectedDurationKey) || durations[0];
 
-      // Header Modal
-      document.getElementById('modalProductIcon').innerHTML = buildBrandIconMarkup(group.brandName, selectedItem.image || group.image, 'w-14 h-14');
+      document.getElementById('modalProductIcon').innerHTML = buildBrandIconMarkup(group.brandName, selectedItem.image || group.image, 'w-12 h-12 sm:w-14 sm:h-14');
       document.getElementById('modalProductName').textContent = group.brandName;
       document.getElementById('modalProductCategory').textContent = group.category;
 
-      // Kotak Deskripsi + Lihat semua
       const fullDesc = (selectedItem.description || 'Layanan digital resmi DEEPA STORE dengan garansi penuh.').trim();
       const descEl = document.getElementById('modalProductDesc');
       const toggleDescBtn = document.getElementById('toggleModalDescBtn');
@@ -1470,7 +1516,6 @@ untuk label sistem, nomor baris, dan blok kode.`
         descEl.textContent = fullDesc;
       }
 
-      // Render PILIH PAKET
       const pkgListEl = document.getElementById('modalPackageList');
       pkgListEl.innerHTML = group.items.map(item => {
         const isActive = String(item.id) === String(selectedItem.id);
@@ -1479,7 +1524,7 @@ untuk label sistem, nomor baris, dan blok kode.`
           <button type="button"
             data-pkg-id="${item.id}"
             ${outOfStock ? 'disabled' : ''}
-            class="modal-pkg-btn cat-option-chip ${isActive ? 'active' : ''} px-4 py-2 rounded-xl font-mono-code text-xs font-bold ${outOfStock ? 'opacity-40 cursor-not-allowed' : ''}">
+            class="modal-pkg-btn cat-option-chip ${isActive ? 'active' : ''} px-3.5 sm:px-4 py-2 rounded-xl font-mono-code text-xs font-bold ${outOfStock ? 'opacity-40 cursor-not-allowed' : ''}">
             ${escapeHtml(item.packageLabel)}
           </button>
         `;
@@ -1493,14 +1538,13 @@ untuk label sistem, nomor baris, dan blok kode.`
         });
       });
 
-      // Render PILIH DURASI
       const durListEl = document.getElementById('modalDurationList');
       durListEl.innerHTML = durations.map(dur => {
         const isActive = dur.key === activeDuration.key;
         return `
           <button type="button"
             data-dur-key="${dur.key}"
-            class="modal-dur-btn cat-option-chip ${isActive ? 'active' : ''} px-4 py-2 rounded-xl font-mono-code text-xs font-semibold">
+            class="modal-dur-btn cat-option-chip ${isActive ? 'active' : ''} px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl font-mono-code text-xs font-semibold text-center">
             ${escapeHtml(dur.label)}
           </button>
         `;
@@ -1513,7 +1557,6 @@ untuk label sistem, nomor baris, dan blok kode.`
         });
       });
 
-      // Harga Akhir
       document.getElementById('modalPriceDisplay').textContent = formatRupiahCompact(activeDuration.amount);
     }
 
@@ -1552,7 +1595,7 @@ untuk label sistem, nomor baris, dan blok kode.`
     });
 
     // =========================================================================
-    // ADMIN PAGE & CRUD MANAGEMENT (AUTH + TABLE + FORM)
+    // ADMIN PAGE & RESPONSIVE INVENTORY (MOBILE CARDS + DESKTOP TABLE)
     // =========================================================================
     function syncAdminViewVisibility() {
       const loginGate = document.getElementById('adminLoginGate');
@@ -1567,8 +1610,9 @@ untuk label sistem, nomor baris, dan blok kode.`
       }
     }
 
-    function renderAdminTable() {
+    function renderAdminLists() {
       const tbody = document.getElementById('adminProductTableBody');
+      const mobileList = document.getElementById('adminMobileCardList');
       const countLabel = document.getElementById('adminTotalProducts');
       countLabel.textContent = `${catalogState.products.length} Item`;
 
@@ -1580,9 +1624,49 @@ untuk label sistem, nomor baris, dan blok kode.`
             </td>
           </tr>
         `;
+        mobileList.innerHTML = `
+          <div class="p-6 text-center font-mono-code text-xs text-theme-muted">
+            Belum ada data produk di database.
+          </div>
+        `;
         return;
       }
 
+      // 1. Render Mobile Cards (< md)
+      mobileList.innerHTML = catalogState.products.map(p => `
+        <div class="p-4 space-y-3 font-mono-code text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-theme-muted">#${escapeHtml(p.id)}</span>
+                <span class="badge-pill px-2 py-0.5 rounded text-[10px]">${escapeHtml(p.category || 'UMUM')}</span>
+              </div>
+              <div class="font-bold text-sm text-theme-primary mt-1 truncate">${escapeHtml(p.name)}</div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded text-[11px] ${Number(p.stock) > 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'} font-semibold">
+              Stok: ${Number(p.stock) || 0}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] text-theme-secondary bg-slate-500/5 p-2.5 rounded-lg">
+            <div>1H: <strong class="text-theme-primary">${formatRupiahCompact(p.price)}</strong></div>
+            <div>3H: <strong class="text-theme-primary">${formatRupiahCompact(p.price_3d)}</strong></div>
+            <div>7H: <strong class="text-theme-primary">${formatRupiahCompact(p.price_7d)}</strong></div>
+            <div>1B: <strong class="text-theme-primary">${formatRupiahCompact(p.price_1m)}</strong></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-admin-edit="${p.id}" class="admin-edit-btn py-2 px-3 rounded-lg glass-panel text-amber-400 font-semibold text-center">
+              EDIT
+            </button>
+            <button type="button" data-admin-delete="${p.id}" class="admin-delete-btn py-2 px-3 rounded-lg glass-panel text-rose-400 font-semibold text-center">
+              HAPUS
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // 2. Render Desktop Table (>= md)
       tbody.innerHTML = catalogState.products.map(p => `
         <tr class="code-line-row">
           <td class="py-3 px-4 text-theme-muted">#${escapeHtml(p.id)}</td>
@@ -1611,7 +1695,7 @@ untuk label sistem, nomor baris, dan blok kode.`
         </tr>
       `).join('');
 
-      tbody.querySelectorAll('.admin-edit-btn').forEach(btn => {
+      document.querySelectorAll('.admin-edit-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-admin-edit');
           const prod = catalogState.products.find(p => String(p.id) === String(id));
@@ -1620,7 +1704,7 @@ untuk label sistem, nomor baris, dan blok kode.`
         });
       });
 
-      tbody.querySelectorAll('.admin-delete-btn').forEach(btn => {
+      document.querySelectorAll('.admin-delete-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
           const id = btn.getAttribute('data-admin-delete');
           const prod = catalogState.products.find(p => String(p.id) === String(id));
@@ -1650,7 +1734,7 @@ untuk label sistem, nomor baris, dan blok kode.`
       document.getElementById('prodPrice1m').value = prod.price_1m ?? 0;
       document.getElementById('prodImage').value = prod.image || '';
       document.getElementById('prodDescription').value = prod.description || '';
-      document.getElementById('productCrudForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('productCrudForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function resetAdminForm() {
@@ -1832,8 +1916,8 @@ untuk label sistem, nomor baris, dan blok kode.`
           : 'color: var(--code-text);';
         const safeLine = line.length ? escapeHtml(line) : '&nbsp;';
         return `
-          <div class="code-line-row flex items-start gap-4 px-1.5 rounded">
-            <span class="w-7 shrink-0 text-right select-none" style="color: var(--line-num);">${num}</span>
+          <div class="code-line-row flex items-start gap-3 sm:gap-4 px-1.5 rounded">
+            <span class="w-6 sm:w-7 shrink-0 text-right select-none" style="color: var(--line-num);">${num}</span>
             <span style="${contentStyle}" class="whitespace-pre-wrap break-words flex-1">${safeLine}</span>
           </div>
         `;
@@ -1845,11 +1929,11 @@ untuk label sistem, nomor baris, dan blok kode.`
       const grid = document.getElementById('paletteGrid');
       const tokens = PALETTES[state.resolvedTheme] || PALETTES.night;
       grid.innerHTML = tokens.map(token => `
-        <button type="button" data-hex="${token.hex}" class="palette-card glass-panel rounded-xl p-3 text-left hover:-translate-y-0.5 group">
-          <div class="w-full h-12 rounded-lg mb-2.5 border border-slate-400/25 shadow-inner" style="background-color: ${token.hex};"></div>
+        <button type="button" data-hex="${token.hex}" class="palette-card glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:-translate-y-0.5 group">
+          <div class="w-full h-10 sm:h-12 rounded-lg mb-2 border border-slate-400/25 shadow-inner" style="background-color: ${token.hex};"></div>
           <div class="font-mono-code text-xs font-semibold text-theme-primary group-hover:text-blue-500 transition-colors">${token.hex}</div>
-          <div class="text-xs font-medium text-theme-secondary mt-0.5">${token.name}</div>
-          <div class="text-[11px] text-theme-muted">${token.desc}</div>
+          <div class="text-xs font-medium text-theme-secondary mt-0.5 truncate">${token.name}</div>
+          <div class="text-[11px] text-theme-muted truncate">${token.desc}</div>
         </button>
       `).join('');
 
@@ -1917,7 +2001,7 @@ untuk label sistem, nomor baris, dan blok kode.`
       });
     });
 
-    document.querySelectorAll('.nav-btn').forEach(btn => {
+    document.querySelectorAll('.nav-btn, .nav-trigger-jajan').forEach(btn => {
       btn.addEventListener('click', () => {
         const viewType = btn.getAttribute('data-view');
         const sectionId = btn.getAttribute('data-section');
@@ -2000,6 +2084,15 @@ Prefer a complete, working solution over a tour of options.`;
     } else {
       startTypingAnimation();
     }
+
+    // Sinkronisasi realtime otomatis setiap 5 detik saat katalog/admin terbuka
+    setInterval(() => {
+      const isJajanOpen = !jajanPageEl.classList.contains('hidden');
+      const isAdminOpen = !adminPageEl.classList.contains('hidden');
+      if (isJajanOpen || isAdminOpen) {
+        fetchProducts(true);
+      }
+    }, 5000);
 
     setInterval(applyTheme, 30000);
   </script>
