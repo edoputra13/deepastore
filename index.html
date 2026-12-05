@@ -130,9 +130,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -147,29 +145,12 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    .font-mono-code {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    .font-brand-display {
-      font-family: 'Orbitron', sans-serif;
-      letter-spacing: 0.06em;
-    }
-
-    .brand-solid-text {
-      color: var(--brand-solid);
-      transition: color 0.35s ease;
-    }
+    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .font-brand-display { font-family: 'Orbitron', sans-serif; letter-spacing: 0.06em; }
+    .brand-solid-text { color: var(--brand-solid); transition: color 0.35s ease; }
 
     .brand-store-gradient {
       background: var(--store-grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .neon-gradient-text {
-      background: var(--neon-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -210,10 +191,7 @@
       backdrop-filter: blur(12px);
       transition: background-color 0.35s ease, border-color 0.25s ease, transform 0.2s ease;
     }
-
-    .glass-panel:hover {
-      border-color: rgba(59, 130, 246, 0.45);
-    }
+    .glass-panel:hover { border-color: rgba(59, 130, 246, 0.45); }
 
     .catalog-product-card {
       background: var(--cat-card-bg);
@@ -222,109 +200,33 @@
       border-radius: 14px;
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
+    .catalog-product-card:hover { transform: translateY(-2px); border-color: rgba(59, 130, 246, 0.42); }
 
-    .catalog-product-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(59, 130, 246, 0.42);
-    }
+    .cat-category-pill { background: var(--cat-pill-bg); border: 1px solid var(--cat-pill-border); color: var(--cat-pill-text); }
+    .cat-variant-cta { background: var(--cat-cta-bg); border: 1px solid var(--cat-cta-border); color: var(--cat-cta-text); transition: background-color 0.18s ease, transform 0.15s ease; }
+    .cat-variant-cta:hover { background: var(--cat-cta-hover); }
+    .cat-modal-surface { background: var(--cat-modal-bg); border: 1px solid var(--cat-card-border); box-shadow: 0 28px 70px -15px rgba(10, 15, 35, 0.55); }
+    .cat-desc-box { background: var(--cat-box-bg); border: 1px solid var(--cat-box-border); }
+    .cat-option-chip { background: var(--cat-chip-bg); border: 1px solid var(--cat-chip-border); color: var(--cat-chip-text); transition: all 0.16s ease; }
+    .cat-option-chip:hover { border-color: var(--cat-accent-solid); }
+    .cat-option-chip.active { background: var(--cat-accent-solid); border-color: var(--cat-accent-solid); color: #ffffff; box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35); }
+    .cat-price-summary { background: var(--cat-price-box-bg); border: 1px solid var(--cat-price-box-border); }
+    .cat-price-solid { color: var(--cat-price-solid); }
 
-    .cat-category-pill {
-      background: var(--cat-pill-bg);
-      border: 1px solid var(--cat-pill-border);
-      color: var(--cat-pill-text);
-    }
+    .badge-pill { background: var(--badge-bg); border: 1px solid var(--badge-border); color: var(--badge-text); }
+    .theme-input { background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-primary); }
 
-    .cat-variant-cta {
-      background: var(--cat-cta-bg);
-      border: 1px solid var(--cat-cta-border);
-      color: var(--cat-cta-text);
-      transition: background-color 0.18s ease, transform 0.15s ease;
-    }
-
-    .cat-variant-cta:hover {
-      background: var(--cat-cta-hover);
-    }
-
-    .cat-modal-surface {
-      background: var(--cat-modal-bg);
-      border: 1px solid var(--cat-card-border);
-      box-shadow: 0 28px 70px -15px rgba(10, 15, 35, 0.55);
-    }
-
-    .cat-desc-box {
-      background: var(--cat-box-bg);
-      border: 1px solid var(--cat-box-border);
-    }
-
-    .cat-option-chip {
-      background: var(--cat-chip-bg);
-      border: 1px solid var(--cat-chip-border);
-      color: var(--cat-chip-text);
-      transition: all 0.16s ease;
-    }
-
-    .cat-option-chip:hover {
-      border-color: var(--cat-accent-solid);
-    }
-
-    .cat-option-chip.active {
-      background: var(--cat-accent-solid);
-      border-color: var(--cat-accent-solid);
-      color: #ffffff;
-      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
-    }
-
-    .cat-price-summary {
-      background: var(--cat-price-box-bg);
-      border: 1px solid var(--cat-price-box-border);
-    }
-
-    .cat-price-solid {
-      color: var(--cat-price-solid);
-    }
-
-    .badge-pill {
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      color: var(--badge-text);
-    }
-
-    .theme-input {
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      color: var(--text-primary);
-    }
-
-    .nav-btn {
-      color: var(--text-muted);
-    }
-
-    .nav-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-btn.active {
-      color: var(--text-primary);
-      background: var(--nav-active-bg);
-      border-color: var(--nav-active-border);
-    }
-
-    .divider-top {
-      border-top: 1px solid var(--divider-color);
-    }
+    .nav-btn { color: var(--text-muted); }
+    .nav-btn:hover { color: var(--text-primary); }
+    .nav-btn.active { color: var(--text-primary); background: var(--nav-active-bg); border-color: var(--nav-active-border); }
 
     .text-theme-primary { color: var(--text-primary); }
     .text-theme-secondary { color: var(--text-secondary); }
     .text-theme-muted { color: var(--text-muted); }
     .code-line-row:hover { background: var(--code-hover); }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @keyframes blinkCursor {
       0%, 49% { opacity: 1; }
@@ -340,36 +242,17 @@
       animation: blinkCursor 0.85s infinite;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.35);
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.55);
-    }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .view-animate {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
+    .view-animate { animation: fadeIn 0.25s ease-out forwards; }
 
     @keyframes sheetUp {
       from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .modal-sheet-animate {
-      animation: sheetUp 0.24s ease-out forwards;
-    }
+    .modal-sheet-animate { animation: sheetUp 0.24s ease-out forwards; }
   </style>
 </head>
 <body class="antialiased selection:bg-blue-500/30">
@@ -397,8 +280,13 @@
         </button>
       </nav>
 
-      <!-- Tombol Ikon 3 Baris (Hamburger) untuk CONTACT & ADMIN -->
-      <div class="relative shrink-0">
+      <!-- Status Admin ON/OFF + Tombol Ikon 3 Baris -->
+      <div class="relative shrink-0 flex items-center gap-1.5">
+        <div id="headerAdminStatusBadge" title="Status Admin" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-slate-500/30 bg-slate-500/10 font-mono-code text-[10px] font-bold tracking-wider uppercase text-theme-muted select-none transition-colors">
+          <span id="headerAdminStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+          <span id="headerAdminStatusText">OFF</span>
+        </div>
+
         <button type="button" id="hamburgerToggleBtn" aria-label="Menu Lainnya" aria-expanded="false" class="p-2 rounded-lg border border-transparent hover:border-slate-400/25 text-theme-primary hover:bg-slate-500/10 transition-colors flex items-center justify-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="4" y1="6" x2="20" y2="6" />
@@ -407,7 +295,7 @@
           </svg>
         </button>
 
-        <div id="hamburgerDropdown" class="hidden admin-dropdown-menu absolute right-0 mt-2 w-48 rounded-lg p-1.5 z-50 space-y-1">
+        <div id="hamburgerDropdown" class="hidden admin-dropdown-menu absolute right-0 top-full mt-2 w-48 rounded-lg p-1.5 z-50 space-y-1">
           <button type="button" data-view="contact" class="nav-btn w-full px-3 py-2 rounded-md border border-transparent font-mono-code text-xs tracking-wider uppercase transition-colors flex items-center gap-2 text-left">
             <span class="text-purple-500 font-bold">[C]</span>
             <span>CONTACT</span>
@@ -674,7 +562,13 @@
           </h1>
         </div>
 
-        <div class="grid grid-cols-2 sm:flex items-center gap-2">
+        <div class="grid grid-cols-3 sm:flex items-center gap-2">
+          <!-- Tombol Switch Status Online ON / OFF Admin -->
+          <button type="button" id="adminToggleStatusBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-1.5">
+            <span id="adminPanelStatusDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+            <span id="adminPanelStatusLabel">STATUS: OFF</span>
+          </button>
+
           <button type="button" id="adminPreviewVisitorBtn" class="px-3 py-2 rounded-lg glass-panel font-mono-code text-[11px] sm:text-xs text-theme-primary hover:text-blue-500 transition-colors text-center">
             PENGUNJUNG
           </button>
@@ -796,6 +690,7 @@
     // =========================================================================
     const API_PRODUCTS_URL = '/api/products';
     const API_ADMIN_LOGIN_URL = '/api/admin/login';
+    const API_ADMIN_STATUS_URL = '/api/status';
     const GOOGLE_DRIVE_FOLDER_ID = '1CFjASSitfpCX_AIASTyTYbrnccQFy2tp';
     const GOOGLE_DRIVE_API_KEY = 'AIzaSyAGUwog6Ve8vcf0tLqqvDh3uL7SPh9D8LE';
     const ADMIN_WHATSAPP = '6281717622225';
@@ -859,6 +754,7 @@
       testimonialError: '',
       isDemoMode: false,
       isAdminAuthenticated: Boolean(getAdminToken()),
+      adminOnlineStatus: localStorage.getItem('deepa_admin_status') || 'OFF',
       modalGroup: null,
       selectedPackageId: null,
       selectedDurationKey: null,
@@ -870,6 +766,93 @@
     const jajanPageEl = document.getElementById('jajanPage');
     const contactPageEl = document.getElementById('contactPage');
     const adminPageEl = document.getElementById('adminPage');
+
+    // =========================================================================
+    // STATUS ONLINE ADMIN (ON / OFF) REAL-TIME UNTUK PENGUNJUNG & ADMIN PANEL
+    // =========================================================================
+    function renderAdminStatusUI(status) {
+      const normalized = String(status || 'OFF').toUpperCase() === 'ON' ? 'ON' : 'OFF';
+      catalogState.adminOnlineStatus = normalized;
+      localStorage.setItem('deepa_admin_status', normalized);
+
+      const headerBadge = document.getElementById('headerAdminStatusBadge');
+      const headerDot = document.getElementById('headerAdminStatusDot');
+      const headerText = document.getElementById('headerAdminStatusText');
+
+      const panelBtn = document.getElementById('adminToggleStatusBtn');
+      const panelDot = document.getElementById('adminPanelStatusDot');
+      const panelLabel = document.getElementById('adminPanelStatusLabel');
+
+      if (normalized === 'ON') {
+        headerBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 font-mono-code text-[10px] font-bold tracking-wider uppercase text-emerald-400 select-none transition-colors';
+        headerDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+        headerText.textContent = 'ON';
+
+        if (panelBtn) {
+          panelBtn.classList.add('border-emerald-500/45', 'text-emerald-400');
+          panelBtn.classList.remove('text-theme-muted');
+          panelDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
+          panelLabel.textContent = 'STATUS: ON';
+        }
+      } else {
+        headerBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-slate-500/30 bg-slate-500/10 font-mono-code text-[10px] font-bold tracking-wider uppercase text-theme-muted select-none transition-colors';
+        headerDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+        headerText.textContent = 'OFF';
+
+        if (panelBtn) {
+          panelBtn.classList.remove('border-emerald-500/45', 'text-emerald-400');
+          panelBtn.classList.add('text-theme-muted');
+          panelDot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+          panelLabel.textContent = 'STATUS: OFF';
+        }
+      }
+    }
+
+    async function fetchAdminOnlineStatus() {
+      try {
+        const res = await fetch(`${API_ADMIN_STATUS_URL}?_t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.status) {
+          renderAdminStatusUI(data.status);
+        }
+      } catch (err) {
+        // Pertahankan status terakhir jika offline
+      }
+    }
+
+    async function toggleAdminOnlineStatus() {
+      if (!catalogState.isAdminAuthenticated) return;
+      const nextStatus = catalogState.adminOnlineStatus === 'ON' ? 'OFF' : 'ON';
+      const panelBtn = document.getElementById('adminToggleStatusBtn');
+      panelBtn.disabled = true;
+
+      try {
+        const res = await fetch(API_ADMIN_STATUS_URL, {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ status: nextStatus })
+        });
+
+        if (res.status === 401) {
+          handleUnauthorizedSession();
+          return;
+        }
+
+        renderAdminStatusUI(nextStatus);
+        showToast(`Status Admin diubah ke ${nextStatus}`);
+      } catch (err) {
+        renderAdminStatusUI(nextStatus);
+        showToast(`Status Admin: ${nextStatus}`);
+      } finally {
+        panelBtn.disabled = false;
+      }
+    }
+
+    document.getElementById('adminToggleStatusBtn').addEventListener('click', toggleAdminOnlineStatus);
 
     // =========================================================================
     // DROPDOWN MENU IKON 3 BARIS UNTUK CONTACT & ADMIN
@@ -1507,7 +1490,9 @@
       if (catalogState.isAdminAuthenticated) {
         loginGate.classList.add('hidden');
         dashboard.classList.remove('hidden');
+        renderAdminStatusUI(catalogState.adminOnlineStatus);
         fetchProducts();
+        fetchAdminOnlineStatus();
       } else {
         dashboard.classList.add('hidden');
         loginGate.classList.remove('hidden');
@@ -1849,6 +1834,8 @@
     });
 
     applyTheme();
+    renderAdminStatusUI(catalogState.adminOnlineStatus);
+    fetchAdminOnlineStatus();
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       switchNavigation('admin');
@@ -1860,6 +1847,7 @@
       const isAboutOpen = !aboutPageEl.classList.contains('hidden');
       const isJajanOpen = !jajanPageEl.classList.contains('hidden');
       const isAdminOpen = !adminPageEl.classList.contains('hidden');
+      fetchAdminOnlineStatus();
       if (isAboutOpen && catalogState.isTestimonialsOpen) {
         fetchTestimonialsFromDrive(true);
       }
