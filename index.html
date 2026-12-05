@@ -356,14 +356,6 @@
       background: rgba(148, 163, 184, 0.55);
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .dino-float {
-      animation: floatSlow 4s ease-in-out infinite;
-    }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -444,110 +436,14 @@
     </div>
   </section>
 
-  <!-- 2. HALAMAN TERPISAH ABOUT: PROFIL & GALERI TESTIMONI GOOGLE DRIVE (TANPA LOGIN) -->
-  <section id="aboutPage" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
-    <div class="terminal-card rounded-xl p-5 sm:p-7 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="badge-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono-code uppercase">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              VERIFIED DIGITAL STORE
-            </span>
-            <span class="font-mono-code text-[11px] text-theme-muted">EST. 2026</span>
-          </div>
-          <h1 class="font-brand-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight">
-            <span class="brand-solid-text">ABOUT</span>
-            <span class="brand-store-gradient">DEEPA STORE</span>
-          </h1>
-        </div>
-
-        <div class="dino-float">
-          <svg width="72" height="56" viewBox="0 0 23 18" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Neon Pixel Mascot">
-            <defs>
-              <linearGradient id="dinoGradAbout" x1="0" y1="0" x2="23" y2="18" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="45%" stop-color="#a855f7"/>
-                <stop offset="75%" stop-color="#f43f5e"/>
-                <stop offset="100%" stop-color="#fb923c"/>
-              </linearGradient>
-            </defs>
-            <path d="M10 1h8v1h1v4h-1v1h-5v2h2v1h-2v3h-1v2h2v1h-3v-2h-1v-1H8v2h2v1H7v-3H5v-1H3v-2H1V8h1v1h2v1h2V8h2V6h1V2h1V1z" style="fill: var(--dino-outline);"/>
-            <path d="M11 2h6v1h1v2h-6v1h-1v3h2v3h-2v2h-1v-1H7v2H6v-3H4v-1H2v-1h2v1h2V9h2V7h2V3h1V2z" fill="url(#dinoGradAbout)"/>
-            <rect x="13" y="3" width="1" height="1" fill="#0f172a"/>
-            <rect x="12" y="2" width="1" height="1" fill="#facc15"/>
-            <rect x="14" y="5" width="1" height="1" fill="#f8fafc"/>
-            <rect x="16" y="5" width="1" height="1" fill="#f8fafc"/>
-          </svg>
-        </div>
-      </div>
-
-      <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed max-w-3xl">
-        DEEPA STORE menyediakan layanan berlangganan aplikasi premium, top-up digital, dan kebutuhan harian dengan proses cepat, harga transparan, serta garansi penuh selama masa aktif.
-      </p>
-    </div>
-
-    <!-- Galeri Testimoni Google Drive Tanpa Login -->
-    <div class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div>
-          <div class="flex items-center gap-2">
-            <h2 class="font-mono-code text-sm sm:text-base font-bold tracking-wider uppercase text-theme-primary">
-              GALERI TESTIMONI PELANGGAN
-            </h2>
-            <span id="testimonialCountBadge" class="badge-pill px-2 py-0.5 rounded font-mono-code text-[10px] uppercase">
-              23 BUKTI
-            </span>
-          </div>
-          <p class="text-xs text-theme-muted mt-0.5">
-            Preview langsung bukti transaksi &amp; testimoni dari Google Drive tanpa perlu login akun Google. Klik gambar untuk memperbesar.
-          </p>
-        </div>
-
-        <a id="openGdriveFolderLink" href="https://drive.google.com/drive/folders/1CFjASSitfpCX_AIASTyTYbrnccQFy2tp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg glass-panel font-mono-code text-[11px] font-semibold text-blue-500 hover:text-blue-400 shrink-0">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm1.73 0l6.56 11.5h6.85L16.29 3.5H9.44zm5.99 12.5H2.31l-1.15 2 2.28 4h13.14l2.28-4-3.43-2z"/>
-          </svg>
-          <span>FOLDER GOOGLE DRIVE</span>
-        </a>
-      </div>
-
-      <div id="testimonialGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
-    </div>
+  <!-- 2. HALAMAN TERPISAH ABOUT: GALERI FOTO BERSIH TANPA TEKS & KOTAK INFO -->
+  <section id="aboutPage" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
+    <div id="testimonialGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
   </section>
 
-  <!-- MODAL LIGHTBOX TESTIMONI GOOGLE DRIVE (TANPA LOGIN) -->
-  <div id="testimonialLightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm">
-    <div class="cat-modal-surface modal-sheet-animate w-full max-w-xl rounded-xl p-3.5 sm:p-5 space-y-3 relative">
-      <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <h3 id="lightboxTitle" class="font-mono-code text-xs sm:text-sm font-bold uppercase text-theme-primary truncate">
-            TESTIMONI PELANGGAN
-          </h3>
-          <p id="lightboxSubtitle" class="font-mono-code text-[11px] text-theme-muted truncate">
-            Google Drive Direct Preview
-          </p>
-        </div>
-        <button type="button" id="closeLightboxBtn" aria-label="Tutup preview" class="p-1.5 rounded-lg text-theme-muted hover:text-theme-primary transition-colors shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="rounded-lg overflow-hidden bg-slate-900/60 border border-slate-500/20 flex items-center justify-center min-h-[240px] max-h-[68dvh]">
-        <img id="lightboxImage" src="" alt="Preview Testimoni" class="w-full h-auto max-h-[68dvh] object-contain" />
-      </div>
-
-      <div class="flex items-center justify-between gap-2 pt-0.5">
-        <span id="lightboxBadge" class="badge-pill px-2.5 py-1 rounded font-mono-code text-[10px] uppercase">
-          VERIFIED ORDER
-        </span>
-        <a id="lightboxOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="font-mono-code text-[11px] font-semibold text-blue-500 hover:underline">
-          Buka Resolusi Penuh ↗
-        </a>
-      </div>
-    </div>
+  <!-- MODAL LIGHTBOX FOTO BERSIH (TANPA TEKS & TANPA FRAME) -->
+  <div id="testimonialLightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-slate-950/85 backdrop-blur-sm cursor-zoom-out">
+    <img id="lightboxImage" src="" alt="" class="modal-sheet-animate max-w-full max-h-[90dvh] w-auto h-auto object-contain rounded-lg select-none shadow-2xl" />
   </div>
 
   <!-- 3. HALAMAN PENGUNJUNG: KATALOG PRODUK (JAJAN) -->
@@ -915,31 +811,31 @@
     const ADMIN_PASSCODE = 'admin123';
     const ADMIN_WHATSAPP = '6281717622225';
 
-    // 23 Testimoni langsung dari folder Google Drive DEEPA STORE (Preview publik tanpa login)
-    const GOOGLE_DRIVE_TESTIMONIALS = [
-      { fileId: '1wQh4ZU3G_XTc43lmwYW0UQjq7GgrYdFz', title: 'Testimoni #01 · QRIS Rp6.000', tag: 'NETFLIX · LUNAS' },
-      { fileId: '1YHyS-h9rGkG-cjDqCAgYYDOYm_zIQpmh', title: 'Testimoni #02 · QRIS BCA Rp3.000', tag: 'NETFLIX · LUNAS' },
-      { fileId: '1QshHRSiQ8Oq4_XpTtFDUFsNMsJE4BDUJ', title: 'Testimoni #03 · Login Sukses', tag: 'NETFLIX · AKTIF' },
-      { fileId: '16jpwVqkEFVfUsCLwERGd1Jp6BF5yIC5f', title: 'Testimoni #04 · QRIS Rp3.000', tag: 'NETFLIX · AKTIF' },
-      { fileId: '1uBx4xKOJkbgOBCNXO7hvv1nPylu-Wzd7', title: 'Testimoni #05 · Bantuan Household', tag: 'FULL GARANSI' },
-      { fileId: '1OAYytiE3wWBZ1xXFTzohkkDItZjk2n4Y', title: 'Testimoni #06 · Kode Masuk Cepat', tag: 'NETFLIX · AKTIF' },
-      { fileId: '1wesHAeW7TYuUyZpBawzfRNuSFJIDGrO7', title: 'Testimoni #07 · DANA Rp12.000', tag: 'NETFLIX 7H · LUNAS' },
-      { fileId: '14DQmh60hcxVYoHzCrwzqj6P8TfYEZSvj', title: 'Testimoni #08 · Repeat Order', tag: 'REPEAT ORDER' },
-      { fileId: '1Xcxz64UpVE07wdxltPQtjmp731CjLwdU', title: 'Testimoni #09 · Done Cepat', tag: 'NETFLIX · AKTIF' },
-      { fileId: '1lQFliLkocaOUKQq6L9h-NZ17xumC-NBM', title: 'Testimoni #10 · DANA Rp6.000', tag: 'NETFLIX 3H · LUNAS' },
-      { fileId: '1WT6FYkl5r43AbhNljimKAZ0kG1IbKaqS', title: 'Testimoni #11 · Fast Respon', tag: 'NETFLIX · AKTIF' },
-      { fileId: '11xkg9DgnffV4DUdVQ8xH3Yb-JG9XE01t', title: 'Testimoni #12 · DANA Rp12.000', tag: 'NETFLIX 7H · LUNAS' },
-      { fileId: '1dYCWHakygnMmlRSi9X9BS0oCe2955E3u', title: 'Testimoni #13 · Transaksi Rp12.000', tag: 'NETFLIX 7H · AKTIF' },
-      { fileId: '1LlqChZ37PdDHR2oeNWDX4mxeVEDK5KRN', title: 'Testimoni #14 · Login Via Kode', tag: 'NETFLIX · AKTIF' },
-      { fileId: '1rNKTeJFrhL2Pq67RZPOwig8x_6nzPK3A', title: 'Testimoni #15 · Profil Terkunci', tag: 'PRIVATE PROFIL' },
-      { fileId: '1SbczCItldsl1b6zciO-edMIKq_QKAvDq', title: 'Testimoni #16 · QRIS BCA Rp3.000', tag: 'NETFLIX · LUNAS' },
-      { fileId: '1BhKVRl7D5agKbv6IZtPhdoL_PgnZmfGc', title: 'Testimoni #17 · Login Tablet & HP', tag: 'NETFLIX · AKTIF' },
-      { fileId: '1nComLOJTtmat5cGiB5ss2J2eENY10KAN', title: 'Testimoni #18 · Paket 3 Hari Rp6.000', tag: 'NETFLIX 3H · LUNAS' },
-      { fileId: '1LWfXrDvSFSEn1dc_I3Cce5ijyVKfJ8Gu', title: 'Testimoni #19 · Berhasil Streaming', tag: 'NETFLIX · AKTIF' },
-      { fileId: '1ntdcsnfGIu4oNJ7WldHwlIVrbtPAWgjF', title: 'Testimoni #20 · Smart TV QR Login', tag: 'NETFLIX TV · AKTIF' },
-      { fileId: '1FMufVhaO5jjHWdKHXXhvOLpWZfUBsDWt', title: 'Testimoni #21 · GoPay Rp6.000', tag: 'NETFLIX 3H · LUNAS' },
-      { fileId: '1134NwwK4sgcN0pOLQs9xhNOTv1bYH5iS', title: 'Testimoni #22 · QRIS Rp3.000', tag: 'NETFLIX · LUNAS' },
-      { fileId: '1OgYBzmHvkJfSw_SVaXvbivENRwPlzZGs', title: 'Testimoni #23 · Proses Kilat', tag: 'NETFLIX · AKTIF' }
+    // 23 ID Foto Testimoni Google Drive (Preview publik tanpa login)
+    const GOOGLE_DRIVE_TESTIMONIAL_IDS = [
+      '1wQh4ZU3G_XTc43lmwYW0UQjq7GgrYdFz',
+      '1YHyS-h9rGkG-cjDqCAgYYDOYm_zIQpmh',
+      '1QshHRSiQ8Oq4_XpTtFDUFsNMsJE4BDUJ',
+      '16jpwVqkEFVfUsCLwERGd1Jp6BF5yIC5f',
+      '1uBx4xKOJkbgOBCNXO7hvv1nPylu-Wzd7',
+      '1OAYytiE3wWBZ1xXFTzohkkDItZjk2n4Y',
+      '1wesHAeW7TYuUyZpBawzfRNuSFJIDGrO7',
+      '14DQmh60hcxVYoHzCrwzqj6P8TfYEZSvj',
+      '1Xcxz64UpVE07wdxltPQtjmp731CjLwdU',
+      '1lQFliLkocaOUKQq6L9h-NZ17xumC-NBM',
+      '1WT6FYkl5r43AbhNljimKAZ0kG1IbKaqS',
+      '11xkg9DgnffV4DUdVQ8xH3Yb-JG9XE01t',
+      '1dYCWHakygnMmlRSi9X9BS0oCe2955E3u',
+      '1LlqChZ37PdDHR2oeNWDX4mxeVEDK5KRN',
+      '1rNKTeJFrhL2Pq67RZPOwig8x_6nzPK3A',
+      '1SbczCItldsl1b6zciO-edMIKq_QKAvDq',
+      '1BhKVRl7D5agKbv6IZtPhdoL_PgnZmfGc',
+      '1nComLOJTtmat5cGiB5ss2J2eENY10KAN',
+      '1LWfXrDvSFSEn1dc_I3Cce5ijyVKfJ8Gu',
+      '1ntdcsnfGIu4oNJ7WldHwlIVrbtPAWgjF',
+      '1FMufVhaO5jjHWdKHXXhvOLpWZfUBsDWt',
+      '1134NwwK4sgcN0pOLQs9xhNOTv1bYH5iS',
+      '1OgYBzmHvkJfSw_SVaXvbivENRwPlzZGs'
     ];
 
     const FALLBACK_PRODUCTS = [
@@ -1098,66 +994,29 @@
     }
 
     // =========================================================================
-    // GALERI TESTIMONI GOOGLE DRIVE (PUBLIC THUMBNAIL TANPA LOGIN GOOGLE)
+    // GALERI FOTO TESTIMONI BERSIH (TANPA LABEL, TANPA TEKS, TANPA FRAME)
     // =========================================================================
     function getDrivePublicImageUrl(fileId, width = 800) {
       return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w${width}`;
     }
 
-    function buildTestimoniFallbackSvg(title, tag) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e293b"/>
-            <stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-        </defs>
-        <rect width="600" height="750" fill="url(#g)"/>
-        <rect x="36" y="36" width="528" height="678" rx="24" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="2"/>
-        <text x="300" y="330" text-anchor="middle" fill="#60a5fa" font-family="monospace" font-size="20" font-weight="bold">${escapeHtml(tag)}</text>
-        <text x="300" y="375" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="bold">${escapeHtml(title)}</text>
-        <text x="300" y="420" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="16">DEEPA STORE · GDRIVE PREVIEW</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
     function renderTestimonialGallery() {
       const grid = document.getElementById('testimonialGalleryGrid');
-      const countBadge = document.getElementById('testimonialCountBadge');
       if (!grid) return;
 
-      if (countBadge) {
-        countBadge.textContent = `${GOOGLE_DRIVE_TESTIMONIALS.length} BUKTI`;
-      }
-
-      grid.innerHTML = GOOGLE_DRIVE_TESTIMONIALS.map((item, idx) => {
-        const thumbUrl = getDrivePublicImageUrl(item.fileId, 700);
-        const fallbackUrl = buildTestimoniFallbackSvg(item.title, item.tag);
-
+      grid.innerHTML = GOOGLE_DRIVE_TESTIMONIAL_IDS.map((fileId, idx) => {
+        const thumbUrl = getDrivePublicImageUrl(fileId, 700);
         return `
           <button type="button"
             data-testi-index="${idx}"
-            class="testi-card-btn catalog-product-card overflow-hidden text-left flex flex-col group focus:outline-none">
-            <div class="relative w-full aspect-[4/5] bg-slate-900/50 overflow-hidden">
-              <img
-                src="${thumbUrl}"
-                alt="${escapeHtml(item.title)}"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-                onerror="this.onerror=null; this.src='${fallbackUrl}';"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <span class="absolute top-2 left-2 badge-pill px-2 py-0.5 rounded font-mono-code text-[9px] sm:text-[10px] font-semibold backdrop-blur-md">
-                ${escapeHtml(item.tag)}
-              </span>
-            </div>
-            <div class="p-2.5 sm:p-3 space-y-0.5">
-              <div class="font-mono-code text-[11px] sm:text-xs font-bold text-theme-primary truncate">
-                ${escapeHtml(item.title)}
-              </div>
-              <div class="font-mono-code text-[10px] text-blue-500">
-                Ketuk untuk preview ↗
-              </div>
-            </div>
+            aria-label="Perbesar gambar ${idx + 1}"
+            class="testi-card-btn catalog-product-card overflow-hidden block w-full aspect-[4/5] bg-slate-900/40 focus:outline-none">
+            <img
+              src="${thumbUrl}"
+              alt=""
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
           </button>
         `;
       }).join('');
@@ -1165,29 +1024,17 @@
       grid.querySelectorAll('.testi-card-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-testi-index'));
-          const item = GOOGLE_DRIVE_TESTIMONIALS[idx];
-          if (!item) return;
-          openTestimonialLightbox(item);
+          const fileId = GOOGLE_DRIVE_TESTIMONIAL_IDS[idx];
+          if (!fileId) return;
+          openTestimonialLightbox(fileId);
         });
       });
     }
 
-    function openTestimonialLightbox(item) {
-      const fullImgUrl = getDrivePublicImageUrl(item.fileId, 1400);
-      const fallbackUrl = buildTestimoniFallbackSvg(item.title, item.tag);
-      const driveViewUrl = `https://drive.google.com/file/d/${encodeURIComponent(item.fileId)}/view`;
-
+    function openTestimonialLightbox(fileId) {
+      const fullImgUrl = getDrivePublicImageUrl(fileId, 1600);
       const imgEl = document.getElementById('lightboxImage');
-      imgEl.onerror = function () {
-        this.onerror = null;
-        this.src = fallbackUrl;
-      };
       imgEl.src = fullImgUrl;
-
-      document.getElementById('lightboxTitle').textContent = item.title;
-      document.getElementById('lightboxSubtitle').textContent = 'Google Drive Direct Preview (Tanpa Login)';
-      document.getElementById('lightboxBadge').textContent = item.tag;
-      document.getElementById('lightboxOriginalLink').href = driveViewUrl;
 
       document.getElementById('testimonialLightbox').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -1195,13 +1042,11 @@
 
     function closeTestimonialLightbox() {
       document.getElementById('testimonialLightbox').classList.add('hidden');
+      document.getElementById('lightboxImage').src = '';
       document.body.style.overflow = '';
     }
 
-    document.getElementById('closeLightboxBtn').addEventListener('click', closeTestimonialLightbox);
-    document.getElementById('testimonialLightbox').addEventListener('click', (e) => {
-      if (e.target.id === 'testimonialLightbox') closeTestimonialLightbox();
-    });
+    document.getElementById('testimonialLightbox').addEventListener('click', closeTestimonialLightbox);
 
     // =========================================================================
     // CONTACT COPY HANDLER
