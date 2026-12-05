@@ -681,7 +681,7 @@
         <p id="adminLoginError" class="hidden text-xs font-mono-code text-rose-500">
           PIN salah. Silakan coba lagi.
         </p>
-        <button type="submit" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-semibold tracking-wider uppercase transition-colors">
+        <button type="submit" id="adminLoginSubmitBtn" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono-code text-xs font-semibold tracking-wider uppercase transition-colors">
           MASUK PANEL ADMIN
         </button>
       </form>
@@ -821,13 +821,24 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI API CLOUDFLARE D1 & GOOGLE DRIVE API V3 LANGSUNG
+    // KONFIGURASI API CLOUDFLARE D1, GOOGLE DRIVE API V3 & SHA-256 ADMIN HASH
     // =========================================================================
     const API_PRODUCTS_URL = '/api/products';
     const GOOGLE_DRIVE_FOLDER_ID = '1CFjASSitfpCX_AIASTyTYbrnccQFy2tp';
     const GOOGLE_DRIVE_API_KEY = 'AIzaSyAGUwog6Ve8vcf0tLqqvDh3uL7SPh9D8LE';
-    const ADMIN_PASSCODE = 'admin123';
+
+    // SHA-256 Salted Hash untuk PIN Admin (tidak menyimpan PIN plain-text)
+    const ADMIN_PIN_SALT = 'DEEPA_STORE_ADMIN_SALT_2026';
+    const ADMIN_PIN_HASH = '89c80212d282f6841c2437be9f1288d210772706f6b47b357bbbd60565c8d203';
     const ADMIN_WHATSAPP = '6281717622225';
+
+    async function hashAdminPin(pin) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(`${ADMIN_PIN_SALT}:${pin}`);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
     const FALLBACK_PRODUCTS = [
       {
@@ -875,7 +886,7 @@
       isTestimonialsLoading: false,
       testimonialError: '',
       isDemoMode: false,
-      isAdminAuthenticated: sessionStorage.getItem('deepa_admin_auth') === '1',
+      isAdminAuthenticated: sessionStorage.getItem('deepa_admin_token') === ADMIN_PIN_HASH,
       modalGroup: null,
       selectedPackageId: null,
       selectedDurationKey: null,
@@ -1653,25 +1664,38 @@
       document.getElementById('saveProductBtn').textContent = 'SIMPAN PRODUK';
     }
 
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const inputPin = document.getElementById('adminPinInput').value;
       const errEl = document.getElementById('adminLoginError');
-      if (inputPin === ADMIN_PASSCODE) {
-        catalogState.isAdminAuthenticated = true;
-        sessionStorage.setItem('deepa_admin_auth', '1');
-        errEl.classList.add('hidden');
-        document.getElementById('adminPinInput').value = '';
-        syncAdminViewVisibility();
-        showToast('Login Admin berhasil');
-      } else {
+      const submitBtn = document.getElementById('adminLoginSubmitBtn');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'MEMVERIFIKASI...';
+
+      try {
+        const hashedInput = await hashAdminPin(inputPin);
+        if (hashedInput === ADMIN_PIN_HASH) {
+          catalogState.isAdminAuthenticated = true;
+          sessionStorage.setItem('deepa_admin_token', hashedInput);
+          errEl.classList.add('hidden');
+          document.getElementById('adminPinInput').value = '';
+          syncAdminViewVisibility();
+          showToast('Login Admin berhasil');
+        } else {
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
         errEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'MASUK PANEL ADMIN';
       }
     });
 
     document.getElementById('adminLogoutBtn').addEventListener('click', () => {
       catalogState.isAdminAuthenticated = false;
-      sessionStorage.removeItem('deepa_admin_auth');
+      sessionStorage.removeItem('deepa_admin_token');
       resetAdminForm();
       syncAdminViewVisibility();
       showToast('Sesi Admin diakhiri');
@@ -1799,7 +1823,6 @@
       } else if (viewType === 'about') {
         aboutPageEl.classList.remove('hidden');
         triggerPageAnimation(aboutPageEl);
-        // Reset posisi galeri testimoni menjadi tertutup hingga tombol TESTIMONI diklik
         catalogState.isTestimonialsOpen = false;
         toggleTestimonialsBtn.setAttribute('aria-expanded', 'false');
         testimonialGalleryContainer.classList.add('hidden');
