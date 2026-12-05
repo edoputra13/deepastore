@@ -228,6 +228,25 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Tombol Transparan Back to Top */
+    .scroll-top-transparent {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(5, 10, 28, 0.25);
+    }
+    html[data-theme="day"] .scroll-top-transparent {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+    .scroll-top-transparent:hover {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+
     @keyframes blinkCursor {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
@@ -264,6 +283,15 @@
       <span id="toastMessage" class="truncate">Disalin ke clipboard</span>
     </div>
   </div>
+
+  <!-- Tombol Transparan Simbol Panah Kembali ke Atas -->
+  <button type="button" id="backToTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas"
+    class="scroll-top-transparent fixed bottom-5 right-5 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-200 active:scale-95">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  </button>
 
   <!-- Top Navigation Bar -->
   <header class="site-header sticky top-0 z-40">
@@ -768,6 +796,26 @@
     const adminPageEl = document.getElementById('adminPage');
 
     // =========================================================================
+    // TOMBOL KEMBALI KE ATAS (TRANSPARAN SAAT SCROLL TERLALU JAUH)
+    // =========================================================================
+    const backToTopBtn = document.getElementById('backToTopBtn');
+
+    function updateBackToTopVisibility() {
+      if (window.scrollY > 260) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      }
+    }
+
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // =========================================================================
     // STATUS ONLINE ADMIN (ON / OFF) REAL-TIME UNTUK PENGUNJUNG & ADMIN PANEL
     // =========================================================================
     function renderAdminStatusUI(status) {
@@ -955,11 +1003,24 @@
     }
 
     // =========================================================================
-    // GALERI FOTO TESTIMONI
+    // GALERI FOTO TESTIMONI & UPDATE TEKS TOMBOL MENJADI JUMLAH FOTO
     // =========================================================================
     const toggleTestimonialsBtn = document.getElementById('toggleTestimonialsBtn');
+    const toggleTestimonialsLabel = document.getElementById('toggleTestimonialsLabel');
     const toggleTestimonialsChevron = document.getElementById('toggleTestimonialsChevron');
     const testimonialGalleryContainer = document.getElementById('testimonialGalleryContainer');
+
+    function updateTestimonialsButtonLabel() {
+      if (!catalogState.isTestimonialsOpen) {
+        toggleTestimonialsLabel.textContent = 'TESTIMONI';
+        return;
+      }
+      if (catalogState.isTestimonialsLoading && catalogState.testimonialIds.length === 0) {
+        toggleTestimonialsLabel.textContent = 'MEMUAT...';
+      } else {
+        toggleTestimonialsLabel.textContent = `${catalogState.testimonialIds.length} FOTO`;
+      }
+    }
 
     toggleTestimonialsBtn.addEventListener('click', () => {
       catalogState.isTestimonialsOpen = !catalogState.isTestimonialsOpen;
@@ -969,11 +1030,13 @@
         testimonialGalleryContainer.classList.remove('hidden');
         triggerPageAnimation(testimonialGalleryContainer);
         toggleTestimonialsChevron.style.transform = 'rotate(180deg)';
+        updateTestimonialsButtonLabel();
         renderTestimonialGallery();
         fetchTestimonialsFromDrive();
       } else {
         testimonialGalleryContainer.classList.add('hidden');
         toggleTestimonialsChevron.style.transform = 'rotate(0deg)';
+        updateTestimonialsButtonLabel();
       }
     });
 
@@ -985,6 +1048,7 @@
       if (!silent && catalogState.testimonialIds.length === 0) {
         catalogState.isTestimonialsLoading = true;
         catalogState.testimonialError = '';
+        updateTestimonialsButtonLabel();
         renderTestimonialGallery();
       }
 
@@ -1010,12 +1074,14 @@
 
         if (oldJson !== newJson || !silent) {
           catalogState.testimonialIds = fetchedFiles;
+          updateTestimonialsButtonLabel();
           if (catalogState.isTestimonialsOpen) {
             renderTestimonialGallery();
           }
         }
       } catch (err) {
         catalogState.isTestimonialsLoading = false;
+        updateTestimonialsButtonLabel();
         if (catalogState.testimonialIds.length === 0) {
           catalogState.testimonialError = err.message || 'Gagal memuat foto dari Google Drive API';
           if (catalogState.isTestimonialsOpen) {
@@ -1810,6 +1876,7 @@
         toggleTestimonialsBtn.setAttribute('aria-expanded', 'false');
         testimonialGalleryContainer.classList.add('hidden');
         toggleTestimonialsChevron.style.transform = 'rotate(0deg)';
+        updateTestimonialsButtonLabel();
       } else if (viewType === 'jajan') {
         jajanPageEl.classList.remove('hidden');
         triggerPageAnimation(jajanPageEl);
